@@ -4,36 +4,15 @@ import { setupStatus } from '../setup-validate.js';
 import { updateT } from '../tstate.js';
 import { standings, activityPoints, finalResult, rankingPoints } from '../scoring.js';
 import { GAMES } from '../games/index.js';
+import { catchFlow } from '../catch.js';
 
 const norm = (s) => String(s || '').trim().toLocaleLowerCase('tr');
 
-export function catchSheet(store) {
+export async function catchSheet(store) {
   const t = store.get().tournament;
-  const ps = t.players;
-  return (async () => {
-    const catcher = await pickPlayer(ps, '🤫 Kim yakaladı?');
-    if (!catcher) return;
-    const caught = await pickPlayer(ps, `${nameOf(ps, catcher)} kimi yakaladı?`, { exclude: [catcher] });
-    if (!caught) return;
-    const guess = await sheet(
-      h('h3', {}, `${nameOf(ps, catcher)}, ${nameOf(ps, caught)} hangi kelimeyi söyledi?`),
-      (close) => {
-        const inp = h('input', { placeholder: 'Tahmin ettiğin kelime' });
-        return h('form', { onsubmit: (e) => { e.preventDefault(); if (inp.value.trim()) close(inp.value); } }, inp,
-          h('button', { class: 'block pine', type: 'submit' }, 'Kontrol et'));
-      },
-    );
-    if (!guess) return;
-    const right = norm(guess) === norm(t.setup.words[caught]?.word);
-    updateT(store, (x) => {
-      x.wordScore[catcher] = (x.wordScore[catcher] || 0) + (right ? 1 : -1);
-      if (right) x.wordScore[caught] = (x.wordScore[caught] || 0) - 1;
-    });
-    if (right) confetti();
-    await sheet(h('p', { class: 'big' }, right ? '🎯 Yakaladın!' : '❌ Yanlış'),
-      h('p', { class: 'center' }, right ? `${nameOf(ps, catcher)} +1, ${nameOf(ps, caught)} −1` : `${nameOf(ps, catcher)} −1. Kelime gizli kalıyor.`),
-      (close) => h('button', { class: 'block pine', onclick: () => close() }, 'Tamam'));
-  })();
+  const delta = await catchFlow(t.players, t.setup.words);
+  if (!delta) return;
+  updateT(store, (x) => { for (const [k, v] of Object.entries(delta)) x.wordScore[k] = (x.wordScore[k] || 0) + v; });
 }
 
 function topBar(store, go) {
@@ -112,6 +91,7 @@ function playScreen(root, { store, go }) {
     h('button', { class: 'icon sun', 'aria-label': 'Nasıl oynanır', onclick: () => rulesSheet(id) }, '?')), stage);
   GAMES[id].mount(stage, {
     mode: 'tournament',
+    onLeave: (fn) => { window.__leave = fn; },
     players: t.players,
     setup: t.setup,
     progress: t.progress[id] || null,
@@ -179,8 +159,10 @@ function finalScreen(root, { store, go }) {
   const rows = standings(t);
   const fr = finalResult(t);
   const chosen = t.finalPick || {};
-  const champ = chosen.champion || (fr.champions.length === 1 ? fr.champions[0] : null);
-  const last = chosen.last || (fr.lasts.length === 1 ? fr.lasts[0] : null);
+  const champPool = fr.champions.filter((i) => i !== chosen.last);
+  const champ = chosen.champion || (champPool.length === 1 ? champPool[0] : null);
+  const lastPool = fr.lasts.filter((i) => i !== champ);
+  const last = chosen.last || (lastPool.length === 1 ? lastPool[0] : null);
   confetti();
   const tie = (ids, key, label) => h('div', { class: 'card' },
     h('h3', {}, `Eşitlik: ${label}`),
@@ -191,8 +173,8 @@ function finalScreen(root, { store, go }) {
     } }, nameOf(t.players, i)))));
   root.append(
     h('h1', { class: 'center', style: 'margin-top:10px' }, '🏆 Final'),
-    champ ? h('div', { class: 'card pine center' }, h('p', {}, 'Şampiyon'), h('p', { class: 'big' }, nameOf(t.players, champ))) : tie(fr.champions, 'champion', 'şampiyonluk'),
-    last ? h('div', { class: 'card red center' }, h('p', {}, 'Sonuncu'), h('p', { class: 'big' }, nameOf(t.players, last))) : tie(fr.lasts, 'last', 'sonunculuk (kaybeden sonuncu olur)'),
+    champ ? h('div', { class: 'card pine center' }, h('p', {}, 'Şampiyon'), h('p', { class: 'big' }, nameOf(t.players, champ))) : tie(champPool, 'champion', 'şampiyonluk'),
+    last ? h('div', { class: 'card red center' }, h('p', {}, 'Sonuncu'), h('p', { class: 'big' }, nameOf(t.players, last))) : tie(champ ? lastPool : fr.lasts, 'last', 'sonunculuk (kaybeden sonuncu olur)'),
     h('div', { class: 'card' }, h('h3', {}, '⚖️ Ceza'), h('p', { style: 'font-weight:800' }, t.penalty.text)),
     h('div', { class: 'card' }, h('h3', {}, 'Puan tablosu'),
       h('ul', { class: 'list' }, rows.map((r) => h('li', {}, h('b', {}, `${r.rank}.`), h('span', { class: 'grow' }, r.name), h('span', { class: 'score' }, r.total))))),

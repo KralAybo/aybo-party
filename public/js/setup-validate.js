@@ -21,7 +21,7 @@ export function setupStatus(t) {
   const players = ids.length >= 3;
   const penalty = !!t?.penalty?.text?.trim();
   const dj = players && ids.every((id) => (t.setup?.djSongs || []).filter((s) => s.ownerId === id).length >= DJ_PER_PLAYER);
-  const pool = playable(t?.setup?.pool).length >= MIN_POOL;
+  const pool = (t?.setup?.pool || []).length >= MIN_POOL;
   const words = players && ids.every((id) => t.setup?.words?.[id]?.word?.trim());
   return { players, penalty, dj, pool, words, ready: players && penalty && dj && pool && words };
 }

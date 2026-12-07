@@ -24,6 +24,8 @@ const VIEWS = { ana: homeView, rehber: guideView, hazirlik: setupView, turnuva: 
 function render() {
   const { view, param } = parse(location.hash);
   const fn = VIEWS[view] || homeView;
+  try { window.__leave?.(); } catch { /* ignore */ }
+  window.__leave = null;
   clear(root);
   window.scrollTo(0, 0);
   if (!store.persistent) root.append(h('div', { class: 'warn' }, 'Bu tarayıcı kayıt yapmıyor (gizli sekme olabilir). İlerleme sayfa kapanınca kaybolur.'));

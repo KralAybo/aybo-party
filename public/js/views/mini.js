@@ -31,7 +31,16 @@ export function miniView(root, { store, go, param }) {
   root.append(header(`${g.emoji} ${g.title}`, { back: () => go('ana'), help: id }), body, foot());
 
   (async () => {
-    const players = NO_PLAYERS.has(id) ? [] : await choosePlayers(body, store);
+    let resume = null;
+    if (id === 'gizli-kelime' && store.get().miniWords) {
+      const cont = await new Promise((res) => clear(body).append(h('div', { class: 'card' },
+        h('h3', {}, 'Devam eden bir oyun var'),
+        h('p', {}, store.get().miniWords.players.map((p) => p.name).join(', ')),
+        h('button', { class: 'pine', onclick: () => res(true) }, 'Devam et'),
+        h('button', { class: 'cream', onclick: () => res(false) }, 'Yeni oyun'))));
+      if (cont) resume = store.get().miniWords; else store.set({ miniWords: null });
+    }
+    const players = resume ? resume.players : NO_PLAYERS.has(id) ? [] : await choosePlayers(body, store);
     const setup = { djSongs: [], pool: [], words: {} };
     const t = store.get().tournament;
     if (id === 'dj') setup.djSongs = await djEntry(body, players);
@@ -41,19 +50,24 @@ export function miniView(root, { store, go, param }) {
       store.set({ miniPool: r });
       setup.pool = r.pool;
     }
-    if (id === 'gizli-kelime') setup.words = await wordsEntry(body, players);
-    await rulesSheet(id);
+    if (id === 'gizli-kelime') {
+      setup.words = resume ? resume.words : await wordsEntry(body, players);
+      if (!resume) store.set({ miniWords: { players, words: setup.words, sc: null } });
+    }
+    if (!resume) await rulesSheet(id);
     let progress = null;
     GAMES[id].mount(body, {
       mode: 'mini',
       players,
       setup,
-      progress: null,
-      save: (p) => { progress = p; },
+      onLeave: (fn) => { window.__leave = fn; },
+      progress: resume ? { sc: resume.sc } : null,
+      save: (p) => { progress = p; if (id === 'gizli-kelime') store.set({ miniWords: { ...store.get().miniWords, sc: p.sc } }); },
       santa: () => store.get().santa,
       saveSanta: (m) => store.set({ santa: m }),
       finish: (raw) => {
         clear(body);
+        if (id === 'gizli-kelime') store.set({ miniWords: null });
         if (!raw || !g.scored) { go('ana'); return; }
         const pts = rankingPoints(Object.fromEntries(players.map((p) => [p.id, raw[p.id] || 0])));
         confetti();

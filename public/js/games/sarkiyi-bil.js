@@ -14,6 +14,7 @@ export function mount(root, ctx) {
   audio ||= new Audio();
   let stopTimer;
   const stop = () => { audio.pause(); clearTimeout(stopTimer); };
+  ctx.onLeave?.(stop);
 
   const round = () => {
     stop();
@@ -24,7 +25,8 @@ export function mount(root, ctx) {
     }
     const tr = pool.find((t) => t.id === st.order[st.idx]);
     if (!tr) { st.idx++; save(); round(); return; }
-    const r = { title: null, artist: null, locked: [] };
+    if (!st.cur || st.cur.id !== tr.id) st.cur = { id: tr.id, title: null, artist: null, locked: [] };
+    const r = st.cur;
     const status = h('p', { class: 'center' });
     const panel = h('div', { class: 'playing' }, h('p', { class: 'disp', style: 'font-size:26px' }, '🎵 Hazır'), h('p', {}, 'Çal\'a basınca şarkı başlar.'));
     const answer = h('div');
@@ -52,7 +54,7 @@ export function mount(root, ctx) {
     const wrong = async () => {
       const who = await pickPlayer(ps, 'Kim yanlış tahmin etti?', { exclude: r.locked });
       if (!who) return;
-      r.locked.push(who); drawStatus();
+      r.locked.push(who); save(); drawStatus();
     };
     const btnBox = h('div');
     const btns = () => clear(btnBox).append(

@@ -49,7 +49,7 @@ export function setupView(root, ctx) {
     players: t.players.map((p) => p.name).join(', ') || 'Henüz yok',
     penalty: t.penalty.text ? (t.penalty.text.length > 70 ? t.penalty.text.slice(0, 70) + '…' : t.penalty.text) : 'Yazılmadı',
     dj: `${t.setup.djSongs.length} şarkı girildi`,
-    pool: `${playable(t.setup.pool).length} çalınabilir şarkı`,
+    pool: `${t.setup.pool.length} şarkı (${playable(t.setup.pool).length} çalabilir)`,
     words: `${Object.keys(t.setup.words).length}/${t.players.length} kişi`,
   };
   root.append(

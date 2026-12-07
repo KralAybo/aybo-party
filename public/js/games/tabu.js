@@ -36,6 +36,7 @@ export function mount(root, ctx) {
     const drawCard = () => { word.textContent = card.word; clear(ban).append(...card.banned.map((b) => h('li', {}, b))); };
     const end = () => { tm.stop(); st.turn++; save(); summary(narrator, got); };
     const tm = timer(tEl, ROUND, end);
+    ctx.onLeave?.(() => tm.stop());
     drawCard();
     clear(root).append(
       tEl,

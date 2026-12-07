@@ -112,7 +112,7 @@ test('validatePlayers rejects too few, empty and duplicate names', () => {
   assert.equal(validatePlayers(['Ayberk', 'Emir', 'Yiğit']).ok, true);
 });
 
-test('setupStatus requires 10+ playable pool songs, 5 DJ songs each, words and penalty', () => {
+test('setupStatus requires 10+ pool songs (hand-added count too), 5 DJ songs each, words and penalty', () => {
   const ps = players;
   const pool = Array.from({ length: 9 }, (_, i) => ({ id: 'id' + i, title: 't' + i, artist: 'x', previewUrl: 'u' }));
   const t = {
@@ -126,7 +126,7 @@ test('setupStatus requires 10+ playable pool songs, 5 DJ songs each, words and p
   let s = setupStatus(t);
   assert.equal(s.pool, false);
   assert.equal(s.ready, false);
-  t.setup.pool = [...pool, { id: 'z', title: 'z', artist: 'z', previewUrl: 'u' }];
+  t.setup.pool = [...pool, { id: null, title: 'elle', artist: 'z', previewUrl: null }];
   s = setupStatus(t);
   assert.deepEqual(s, { players: true, penalty: true, dj: true, pool: true, words: true, ready: true });
   t.penalty.text = '  ';

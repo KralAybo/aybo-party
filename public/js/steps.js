@@ -92,9 +92,9 @@ export function poolEntry(root, initial = { pool: [], playlists: [] }) {
     const doneBtn = h('button', { class: 'block pine', type: 'button', onclick: () => resolve({ pool, playlists }) }, 'Kaydet');
     const draw = () => {
       const n = playable(pool).length;
-      count.textContent = `Havuzda ${n} çalınabilir şarkı` + (pool.length > n ? ` (+${pool.length - n} elle eklenen)` : '');
-      doneBtn.disabled = n < MIN_POOL;
-      doneBtn.textContent = n < MIN_POOL ? `En az ${MIN_POOL} şarkı lazım` : 'Kaydet';
+      count.textContent = `Havuzda ${pool.length} şarkı (${n} tanesi Şarkıyı Bil'de çalabilir)`;
+      doneBtn.disabled = pool.length < MIN_POOL;
+      doneBtn.textContent = pool.length < MIN_POOL ? `En az ${MIN_POOL} şarkı lazım` : 'Kaydet';
       clear(listBox).append(...playlists.map((pl, i) => h('li', {}, h('span', { class: 'grow' }, `${pl.name} · ${pl.count} şarkı`),
         h('button', { class: 'small cream', onclick: () => {
           playlists.splice(i, 1);
