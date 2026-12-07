@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aybo Party · Test</title>
+<style>
+body{margin:0;background:#FFC928;color:#2A1A0C;font:16px/1.5 -apple-system,system-ui,sans-serif;padding:20px 16px 40px}
+h1{margin:0 0 4px;font-size:26px;color:#D7262E}
+.card{background:#FFF8E6;border:2.5px solid #2A1A0C;border-radius:16px;box-shadow:3px 3px 0 #2A1A0C;padding:14px;margin:14px 0}
+input{width:100%;box-sizing:border-box;font-size:16px;padding:12px;border:2px solid #2A1A0C;border-radius:12px}
+button{font-size:17px;font-weight:700;min-height:48px;padding:0 18px;border:2.5px solid #2A1A0C;border-radius:999px;background:#D7262E;color:#FFF8E6;margin:10px 8px 0 0}
+button.g{background:#17804A}button:disabled{opacity:.4}
+#cover{display:none;background:#17804A;color:#FFF8E6;border-radius:12px;padding:28px;text-align:center;font-size:22px;font-weight:700}
+#ans{display:none;font-size:20px;font-weight:700;margin-top:10px}
+#emb{position:relative;display:none;margin-top:10px}#emb iframe{width:100%;height:80px;border:0;border-radius:12px}
+#emb .lid{position:absolute;inset:0;background:#17804A;border-radius:12px;pointer-events:none}
+small{display:block;margin-top:6px}
+</style>
+</head>
+<body>
+<h1>Aybo Party · iPhone testi</h1>
+<p>Bu sayfa sadece test için. Üç şeyi kontrol ediyoruz: şarkılar geliyor mu, gizli çalıyor mu, önizleme nereden başlıyor.</p>
+
+<div class="card">
+  <b>1. Playlist linkini yapıştır</b>
+  <input id="url" placeholder="https://open.spotify.com/playlist/..." value="https://open.spotify.com/playlist/4aUQ8sjHUIjwAHG4WOUTXm">
+  <button id="load">Şarkıları çek</button>
+  <p id="info"></p>
+</div>
+
+<div class="card">
+  <b>2. Rastgele şarkı çal</b>
+  <div><button id="play" class="g" disabled>▶︎ Rastgele çal</button><button id="stop" disabled>■ Durdur</button><button id="show" disabled>Cevabı göster</button></div>
+  <div id="cover" style="margin-top:10px">🎵 Çalıyor...</div>
+  <div id="emb"><iframe id="frame" allow="autoplay; encrypted-media"></iframe><div class="lid"></div></div>
+  <div id="ans"></div>
+  <small id="mode"></small>
+</div>
+
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const audio = new Audio();
+audio.preload = 'none';
+let tracks = [], cur = null, timer = null;
+
+$('load').onclick = async () => {
+  $('info').textContent = 'Yükleniyor...';
+  try {
+    const id = encodeURIComponent($('url').value.trim());
+    const res = await fetch('/.netlify/functions/playlist?id=' + id);
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'HATA');
+    tracks = data.tracks;
+    const withPrev = tracks.filter(t => t.previewUrl).length;
+    $('info').textContent = `"${data.name}": ${tracks.length} şarkı geldi (${withPrev} tanesinde önizleme var). İlk 3: ` +
+      tracks.slice(0, 3).map(t => t.title + ' – ' + t.artist).join(' · ');
+    $('play').disabled = false;
+  } catch (e) {
+    $('info').textContent = 'Okunamadı (' + e.message + '). Playlist herkese açık mı?';
+  }
+};
+
+function stop() {
+  audio.pause(); clearTimeout(timer);
+  $('cover').style.display = 'none'; $('emb').style.display = 'none'; $('frame').src = 'about:blank';
+}
+
+$('play').onclick = () => {
+  stop();
+  cur = tracks[Math.floor(Math.random() * tracks.length)];
+  $('ans').style.display = 'none';
+  $('ans').textContent = cur.title + ' – ' + cur.artist;
+  $('show').disabled = false; $('stop').disabled = false;
+  if (cur.previewUrl) {
+    $('mode').textContent = 'Yöntem: gizli ses (önizleme)';
+    audio.src = cur.previewUrl;
+    audio.currentTime = 0;
+    $('cover').style.display = 'block';
+    audio.play().catch(err => { $('mode').textContent = 'Ses çalmadı: ' + err.name; });
+    timer = setTimeout(stop, 30000);
+  } else {
+    $('mode').textContent = 'Yöntem: kapalı Spotify oynatıcısı (önizleme yok). Oynatıcı kapalı olduğu için buradan başlatılamaz, bu şarkıyı atla.';
+    $('frame').src = 'https://open.spotify.com/embed/track/' + cur.id;
+    $('emb').style.display = 'block';
+  }
+};
+
+$('stop').onclick = stop;
+$('show').onclick = () => { $('ans').style.display = 'block'; };
+}
+</script>
+</body>
+</html>
