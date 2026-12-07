@@ -4,7 +4,6 @@ import { SHERLOCK } from '../data/sherlock.js';
 import { AYBO_LOCKED, AYBO_COUNT } from '../data/aybo-locked.js';
 import { unlock } from '../locked.js';
 
-let ayboStories = null; // kept only in memory: after a reload the password is asked again
 
 export function mount(root, ctx) {
   const ps = ctx.players;
@@ -32,7 +31,6 @@ export function mount(root, ctx) {
   );
 
   const ayboGate = () => {
-    if (ayboStories) { start(pick(ayboStories, 'usedA')); return; }
     const inp = h('input', { type: 'password', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', placeholder: 'Şifre' });
     const err = h('p', { class: 'err', role: 'alert' });
     const btn = h('button', { class: 'block pine', type: 'submit' }, 'Kilidi aç');
@@ -43,12 +41,12 @@ export function mount(root, ctx) {
       const text = await unlock(inp.value, AYBO_LOCKED);
       btn.disabled = false; btn.textContent = 'Kilidi aç';
       if (text === null) { err.textContent = 'Şifre yanlış.'; inp.select(); return; }
-      ayboStories = JSON.parse(text);
-      start(pick(ayboStories, 'usedA'));
+      start(pick(JSON.parse(text), 'usedA')); // nothing kept: the next story asks again
     } },
     h('h3', {}, '🔒 Aybo\'nun hikâyeleri'),
     h('p', {}, 'Bu bölüm şifreli. Şifreyi bilmiyorsanız rastgele hikâyelerle devam edin.'),
-    h('p', { class: 'chip', style: 'display:inline-block' }, 'İpucu: sherlock hocam respect'),
+    h('p', { class: 'muted' }, 'Şifre her hikâye için yeniden sorulur. Sadece bu hikâye açılacak.'),
+    h('p', { class: 'chip', style: 'display:inline-block' }, 'İpucu: Kuğunun Rengi'),
     inp, err, btn,
     h('button', { class: 'block cream small', type: 'button', onclick: lobby }, 'Vazgeç, rastgele hikâyelere dön')));
     inp.focus();

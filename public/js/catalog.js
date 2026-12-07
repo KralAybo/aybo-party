@@ -4,6 +4,7 @@ export const AYBO_PENALTY = "Sonuncu, bir hafta boyunca WhatsApp, Instagram ve T
 
 export const CATALOG = {
   bowling: {
+    desc: 'Bowling oynayın, herkesin skorunu girin.',
     title: 'Bowling', emoji: '🎳', scored: true, phone: false,
     rules: [
       'Bowlingi normal şekilde oynayın.',
@@ -13,6 +14,7 @@ export const CATALOG = {
     ],
   },
   tabu: {
+    desc: 'Yasak kelimeleri kullanmadan anlat, 60 saniyede en çok kelimeyi bildir.',
     title: 'Tabu', emoji: '🗣️', scored: true, phone: true,
     rules: [
       'Anlatıcı sırayla değişir, her tur 60 saniye.',
@@ -30,6 +32,7 @@ export const CATALOG = {
     ],
   },
   dj: {
+    desc: 'Gizlice eklenen şarkıları kimin eklediğini tahmin et.',
     title: 'Bu şarkıyı kim ekledi?', emoji: '🎵', scored: true, phone: true,
     rules: [
       'Herkesin gizlice eklediği şarkılar karışık sırayla gelir.',
@@ -39,6 +42,7 @@ export const CATALOG = {
     ],
   },
   'sarkiyi-bil': {
+    desc: 'Çalan şarkının adını ve sanatçısını ilk sen bil.',
     title: 'Şarkıyı Bil', emoji: '🎶', scored: true, phone: true,
     rules: [
       'Ortak havuzdan rastgele bir şarkı 30 saniye çalar. Adı gizlidir.',
@@ -47,6 +51,7 @@ export const CATALOG = {
     ],
   },
   karaoke: {
+    desc: 'Şarkını diğerleri seçer, performansına gizli puan verilir.',
     title: 'Karaoke', emoji: '🎤', scored: true, phone: false,
     rules: [
       'Sıra uygulamadan gelir. Söyleyecek kişinin şarkısını diğerleri seçer.',
@@ -56,6 +61,7 @@ export const CATALOG = {
     ],
   },
   taniyoruz: {
+    desc: 'Arkadaşının cevabını tahmin et, kim kimi ne kadar tanıyor görelim.',
     title: 'Birbirimizi ne kadar tanıyoruz?', emoji: '🧠', scored: true, phone: true,
     rules: [
       'Uygulama soruyu ve hedef kişiyi seçer. Hedef cevabını gizlice girer.',
@@ -66,6 +72,7 @@ export const CATALOG = {
     ],
   },
   'grubun-en': {
+    desc: 'Grubun en ... olanını aynı anda işaret edin.',
     title: 'Grubun en...', emoji: '🃏', scored: false, phone: true,
     rules: [
       'Bir soru gelir, 3-2-1 sayılır.',
@@ -74,16 +81,18 @@ export const CATALOG = {
     ],
   },
   sherlock: {
+    desc: 'Evet/hayır sorularıyla tuhaf hikâyelerin sırrını çöz.',
     title: 'Sherlock', emoji: '🕵️', scored: false, phone: true,
     rules: [
       'Uygulama sırayla bir anlatıcı seçer. Hikâyenin tamamını sadece anlatıcı görür.',
       'Diğerlerine sadece ipucu gösterilir: hikâyenin sonundaki tuhaf durum.',
       'Oyuncular ne olduğunu bulmak için anlatıcıya sadece evet/hayır soruları sorar. Anlatıcı "önemsiz" de diyebilir.',
-      'Her yeni hikâyede rastgele hikâyelerden ya da şifreli Aybo\'nun hikâyelerinden seçebilirsiniz.',
+      'Her yeni hikâyede rastgele hikâyelerden ya da şifreli Aybo\'nun hikâyelerinden seçebilirsiniz. Aybo\'nun hikâyeleri için şifre her seferinde yeniden sorulur.',
       'Çözüldüğünde ya da pes edildiğinde anlatıcı çözümü herkese gösterir. Puan yok.',
     ],
   },
   'noel-baba': {
+    desc: 'Gizli Noel Baba hediyeleri sırayla açılır.',
     title: 'Gizli Noel Baba', emoji: '🎁', scored: false, phone: true,
     rules: [
       'Mini Games\'ten kura çekin: herkes kime hediye alacağını gizlice görür.',
@@ -91,6 +100,7 @@ export const CATALOG = {
     ],
   },
   'gizli-kelime': {
+    desc: 'Gizli kelimeni fark ettirmeden söyle, başkalarını yakala.',
     title: 'Gizli kelime', emoji: '🤫', scored: true, phone: true, allDay: true,
     rules: [
       'Herkesin gizli bir kelimesi var. Gün boyu fark ettirmeden söylemeye çalış.',
