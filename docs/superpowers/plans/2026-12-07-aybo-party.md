@@ -122,6 +122,7 @@
 **Interfaces:**
 - Consumes: store, `fetch('/.netlify/functions/playlist?id=')`, `parsePlaylistId`, `mergePool`, `curtain`, `secretInput`.
 - Produces: `validatePlayers(names: string[]): { ok: boolean, error?: string }` (≥3, boş yok, büyük/küçük harf duyarsız tekrar yok); `setupStatus(t): { players, penalty, dj, pool, words: boolean, ready: boolean }` (havuz ≥10 şarkı; DJ herkes 5 şarkı; kelime herkes için).
+- Ana sayfa en üstte "📲 Ana ekrana ekle" rehber kartı (spec §7; `navigator.standalone === true` ise gizli), rehber ayrıca `#rehber` görünümünde tam ekran adım adım.
 - Ana sayfa: Yılbaşı Turnuvası kartı (Hazırlık / Başlat-Devam et), Mini Games listesi, Oyun Fikirleri (Bowling, Karaoke), soluk tıklanmaz "Kendi Turnuvanı Oluştur — Yakında", ışık zinciri.
 - Hazırlık adımları: oyuncular → ceza (alan + "💡 Aybo'nun önerisi" → metin + "Bu cezayı seç"; boş olamaz) → DJ şarkıları (elden ele, kişi başı 5) → şarkı havuzu (linkler, yükleniyor/hata, elle ekleme) → gizli kelimeler (sağdakine yaz, sonra sahibi görür). Eksik adım işaretli, `ready` değilken Başlat pasif.
 

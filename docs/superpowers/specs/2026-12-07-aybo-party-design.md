@@ -70,6 +70,7 @@ made by Aybo
 
 - **Mini Games:** Tabu, Tek kelime hikâye, Bu şarkıyı kim ekledi?, Şarkıyı Bil, Birbirimizi ne kadar tanıyoruz?, Grubun en..., Gizli kelime, Gizli Noel Baba (kura), Kulaktan kulağa. Turnuva dışında açıldığında hazırlık o oyunun içinde yapılır ve puan genel tabloya yazılmaz.
 - **Oyun Fikirleri:** Bowling, Karaoke. Kısa açıklama ve kural. *(Claude'un kararı: canlı oynanan iki etkinlik buraya kondu, turnuvada ise puan giriş ekranları vardır.)*
+- **Ana ekrana ekleme rehberi:** Uygulama linkten (WhatsApp vb.) web'de açılır. Ana sayfada "📲 Ana ekrana ekle" kartı adım adım rehber gösterir: (1) link başka bir uygulamanın içinde açıldıysa önce "Safari'de aç", (2) Paylaş düğmesi, (3) "Ana Ekrana Ekle", (4) "Ekle". iPhone'da Safari'de, uygulama ana ekrandan açılmamışsa (`navigator.standalone` false) kart en üstte görünür; ana ekrandan açılınca gizlenir. Android için kısa not: Chrome menüsü → "Ana ekrana ekle".
 - Her oyunda **❓** düğmesi kuralları gösterir. Oyun başlarken kısa kural ekranı açılır. Puansız oyunlarda bu ekranda "Bu etkinlik puansızdır" yazar.
 
 ## 8. Yılbaşı Turnuvası
