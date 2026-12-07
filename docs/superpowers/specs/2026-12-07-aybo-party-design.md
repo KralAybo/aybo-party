@@ -82,13 +82,12 @@ made by Aybo
 |---|---|---|
 | 1 | Bowling | Puanlı |
 | 2 | Tabu | Puanlı |
-| 3 | Tek kelime hikâye | Puansız |
-| 4 | Bu şarkıyı kim ekledi? | Puanlı |
-| 5 | Şarkıyı Bil | Puanlı |
-| 6 | Karaoke | Puanlı |
-| 7 | Birbirimizi ne kadar tanıyoruz? | Puanlı |
-| 8 | Grubun en... | Puansız |
-| 9 | Gizli Noel Baba (hediye açma) | Puansız |
+| 3 | Bu şarkıyı kim ekledi? | Puanlı |
+| 4 | Şarkıyı Bil | Puanlı |
+| 5 | Karaoke | Puanlı |
+| 6 | Birbirimizi ne kadar tanıyoruz? | Puanlı |
+| 7 | Grubun en... | Puansız |
+| 8 | Gizli Noel Baba (hediye açma) | Puansız |
 | Bütün gün | Gizli kelime | ±1 doğrudan |
 
 ### Hazırlık ekranı (turnuvadan önce, bir kez)
@@ -126,7 +125,7 @@ Her oyuncunun toplam skoru girilir. İsteğe bağlı ek puanlar ± düğmeleriyl
 - Her kart için: **Bildi** (kim bildiğine dokunulur → bilen +1, anlatan +1), **Tabu** (anlatan −1), **Pas** (anlatan −1).
 - İstenildiği kadar tur oynanır, "Bitir" ile sıralama hesaplanır.
 
-### Tek kelime hikâye (puansız)
+### Tek kelime hikâye (sadece Mini Games, puansız)
 Uygulama rastgele bir başlangıç cümlesi ve konuşma sırasını gösterir. Puan yok.
 
 ### Bu şarkıyı kim ekledi? (puanlı)

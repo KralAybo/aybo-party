@@ -1,4 +1,4 @@
-export const NIGHT = ['bowling', 'tabu', 'hikaye', 'dj', 'sarkiyi-bil', 'karaoke', 'taniyoruz', 'grubun-en', 'noel-baba'];
+export const NIGHT = ['bowling', 'tabu', 'dj', 'sarkiyi-bil', 'karaoke', 'taniyoruz', 'grubun-en', 'noel-baba'];
 
 export const AYBO_PENALTY = "Sonuncu, bir hafta boyunca WhatsApp, Instagram ve TikTok'ta birincinin seçtiği bir fotoğrafını profil fotoğrafı yapar. Süre dolmadan değiştirirse ceza baştan başlar.";
 

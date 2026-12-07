@@ -1,5 +1,5 @@
 import { h, header, foot, clear, sheet, pickPlayer, confirmSheet, confetti, toast, rulesSheet, nameOf } from '../ui.js';
-import { CATALOG } from '../catalog.js';
+import { CATALOG, NIGHT } from '../catalog.js';
 import { setupStatus } from '../setup-validate.js';
 import { updateT } from '../tstate.js';
 import { standings, activityPoints, finalResult, rankingPoints } from '../scoring.js';
@@ -36,7 +36,7 @@ function startScreen(root, { store, go }) {
       h('p', {}, t.players.map((p) => p.name).join(', ')),
       h('p', { class: 'muted' }, 'Herkesin turnuvada bir jokeri var: bir etkinliğin başında kullanırsan o etkinliğin puanı iki katı olur.')),
     h('button', { class: 'block pine', onclick: () => {
-      updateT(store, (x) => { x.penalty.locked = true; x.status = 'running'; x.index = 0; x.phase = 'intro'; });
+      updateT(store, (x) => { x.sequence = [...NIGHT]; x.penalty.locked = true; x.status = 'running'; x.index = 0; x.phase = 'intro'; });
       go('turnuva');
     } }, 'Turnuvayı başlat'),
     foot(),
