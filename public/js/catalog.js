@@ -1,4 +1,4 @@
-export const NIGHT = ['bowling', 'tabu', 'dj', 'sarkiyi-bil', 'karaoke', 'taniyoruz', 'grubun-en', 'noel-baba'];
+export const NIGHT = ['bowling', 'tabu', 'dj', 'sarkiyi-bil', 'karaoke', 'taniyoruz', 'grubun-en', 'sherlock', 'noel-baba'];
 
 export const AYBO_PENALTY = "Sonuncu, bir hafta boyunca WhatsApp, Instagram ve TikTok'ta birincinin seçtiği bir fotoğrafını profil fotoğrafı yapar. Süre dolmadan değiştirirse ceza baştan başlar.";
 
@@ -73,6 +73,16 @@ export const CATALOG = {
       'Puan yok, sadece eğlence.',
     ],
   },
+  sherlock: {
+    title: 'Sherlock', emoji: '🕵️', scored: false, phone: true,
+    rules: [
+      'Uygulama sırayla bir anlatıcı seçer. Hikâyenin tamamını sadece anlatıcı görür.',
+      'Diğerlerine sadece ipucu gösterilir: hikâyenin sonundaki tuhaf durum.',
+      'Oyuncular ne olduğunu bulmak için anlatıcıya sadece evet/hayır soruları sorar. Anlatıcı "önemsiz" de diyebilir.',
+      'Her yeni hikâyede rastgele hikâyelerden ya da şifreli Aybo\'nun hikâyelerinden seçebilirsiniz.',
+      'Çözüldüğünde ya da pes edildiğinde anlatıcı çözümü herkese gösterir. Puan yok.',
+    ],
+  },
   'noel-baba': {
     title: 'Gizli Noel Baba', emoji: '🎁', scored: false, phone: true,
     rules: [
@@ -98,5 +108,5 @@ export const CATALOG = {
   },
 };
 
-export const MINI_GAMES = ['tabu', 'sarkiyi-bil', 'dj', 'taniyoruz', 'grubun-en', 'hikaye', 'kulaktan', 'gizli-kelime', 'noel-baba'];
+export const MINI_GAMES = ['tabu', 'sarkiyi-bil', 'dj', 'taniyoruz', 'grubun-en', 'sherlock', 'hikaye', 'kulaktan', 'gizli-kelime', 'noel-baba'];
 export const IDEAS = ['bowling', 'karaoke'];

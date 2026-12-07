@@ -87,7 +87,8 @@ made by Aybo
 | 5 | Karaoke | Puanlı |
 | 6 | Birbirimizi ne kadar tanıyoruz? | Puanlı |
 | 7 | Grubun en... | Puansız |
-| 8 | Gizli Noel Baba (hediye açma) | Puansız |
+| 8 | Sherlock | Puansız |
+| 9 | Gizli Noel Baba (hediye açma) | Puansız |
 | Bütün gün | Gizli kelime | ±1 doğrudan |
 
 ### Hazırlık ekranı (turnuvadan önce, bir kez)
@@ -154,6 +155,12 @@ Uygulama rastgele bir başlangıç cümlesi ve konuşma sırasını gösterir. P
 
 ### Grubun en... (puansız)
 Soru havuzundan bir soru, 3-2-1 geri sayım, herkes birini işaret eder. Puan yok. En az 80 soru.
+
+### Sherlock (puansız)
+- Evet/hayır sorularıyla hikâye çözme oyunu (dünyada "situation puzzle" / Black Stories olarak bilinir).
+- Anlatıcı uygulamadan sırayla gelir. Her yeni hikâyede iki seçenek: **Rastgele hikâyeler** (40+ klasik bilmecenin Türkçe uyarlaması) ve **Aybo'nun hikâyeleri** (şifreli).
+- Anlatıcı perde arkasında ipucunu ve gizli çözümü görür. Oyunculara sadece ipucu gösterilir. Anlatıcı istediğinde perde arkasında çözüme tekrar bakabilir. "Çözümü herkese göster" ile çözüm açılır.
+- **Aybo'nun hikâyeleri** koda düz metin olarak girmez: PBKDF2 + AES-GCM ile şifrelenmiş halde (`public/js/data/aybo-locked.js`) durur, şifre koda yazılmaz. Şifre ekranında "sherlock hocam respect" ipucu görünür. Şifre sadece bu bölümü seçenlere sorulur, oyun boyunca bir kez. Hikâyeleri değiştirmek için düz metin dosyası `tools/lock-stories.mjs` ile yeniden kilitlenir.
 
 ### Gizli Noel Baba (puansız)
 - **Mini Games'te kura:** Telefon dolaşır, herkes kime hediye alacağını gizlice görür. Kimse kendine çıkmaz. Kura kaydedilir.

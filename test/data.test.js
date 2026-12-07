@@ -29,3 +29,26 @@ test('Group questions 80+, sentence lists filled', () => {
   assert.ok(KULAKTAN.length >= 30);
   assert.ok(HIKAYE.length >= 20);
 });
+
+import { SHERLOCK } from '../public/js/data/sherlock.js';
+import { AYBO_LOCKED, AYBO_COUNT } from '../public/js/data/aybo-locked.js';
+import { lock, unlock } from '../public/js/locked.js';
+import { readFileSync } from 'node:fs';
+
+test('Sherlock: 40+ random stories with clue and solution', () => {
+  assert.ok(SHERLOCK.length >= 40, `only ${SHERLOCK.length}`);
+  for (const s of SHERLOCK) { assert.ok(s.clue.length > 10, s.title); assert.ok(s.solution.length > 10, s.title); }
+});
+
+test('Lock: right password opens, wrong password does not', async () => {
+  const box = await lock('Gizli', 'merhaba dünya');
+  assert.equal(await unlock('gizli ', box), 'merhaba dünya');
+  assert.equal(await unlock('yanlis', box), null);
+});
+
+test("Aybo's stories are locked: no plain text in the shipped file", async () => {
+  const src = readFileSync(new URL('../public/js/data/aybo-locked.js', import.meta.url), 'utf8');
+  for (const w of ['denizaltı', 'Martı', 'limonata', 'radyo', 'cambaz']) assert.equal(src.includes(w), false, w);
+  assert.equal(await unlock('yanlis-sifre', AYBO_LOCKED), null);
+  assert.ok(AYBO_COUNT >= 9);
+});
