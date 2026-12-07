@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" fill="#FFC928"/>
+<g transform="translate(26,4) scale(.9)"><circle cx="256" cy="232" r="196" fill="#F2B300" opacity=".45"/>
+<g stroke="#2A1A0C" stroke-width="10" stroke-linejoin="round">
+<path d="M256 92 L346 196 H300 L382 292 H330 L414 384 H98 L182 292 H130 L212 196 H166 Z" fill="#17804A"/>
+<rect x="228" y="384" width="56" height="44" rx="6" fill="#8A4F1F"/>
+<path d="M256 34 l16 34 37 4 -27 25 8 37 -34 -19 -34 19 8 -37 -27 -25 37 -4 z" fill="#D7262E"/>
+</g>
+<path d="M172 228 Q256 262 330 214" fill="none" stroke="#FFF8E6" stroke-width="9" stroke-linecap="round"/>
+<path d="M150 330 Q262 370 362 318" fill="none" stroke="#FFF8E6" stroke-width="9" stroke-linecap="round"/>
+<g stroke="#2A1A0C" stroke-width="6">
+<circle cx="214" cy="168" r="15" fill="#D7262E"/><circle cx="300" cy="248" r="15" fill="#D7262E"/>
+<circle cx="200" cy="276" r="13" fill="#FFF8E6"/><circle cx="246" cy="214" r="12" fill="#FFF8E6"/>
+<circle cx="160" cy="366" r="15" fill="#D7262E"/><circle cx="352" cy="362" r="15" fill="#D7262E"/>
+<circle cx="268" cy="344" r="13" fill="#FFF8E6"/>
+</g>
+</g><text x="256" y="476" text-anchor="middle" font-family="Lilita One" font-size="86" fill="#D7262E" stroke="#2A1A0C" stroke-width="7" paint-order="stroke" letter-spacing="4">AYBO</text>
+</svg>

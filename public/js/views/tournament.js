@@ -1,0 +1,239 @@
+import { h, header, foot, clear, sheet, pickPlayer, confirmSheet, confetti, toast, rulesSheet, nameOf } from '../ui.js';
+import { CATALOG } from '../catalog.js';
+import { setupStatus } from '../setup-validate.js';
+import { updateT } from '../tstate.js';
+import { standings, activityPoints, finalResult, rankingPoints } from '../scoring.js';
+import { GAMES } from '../games/index.js';
+
+const norm = (s) => String(s || '').trim().toLocaleLowerCase('tr');
+
+export function catchSheet(store) {
+  const t = store.get().tournament;
+  const ps = t.players;
+  return (async () => {
+    const catcher = await pickPlayer(ps, '🤫 Kim yakaladı?');
+    if (!catcher) return;
+    const caught = await pickPlayer(ps, `${nameOf(ps, catcher)} kimi yakaladı?`, { exclude: [catcher] });
+    if (!caught) return;
+    const guess = await sheet(
+      h('h3', {}, `${nameOf(ps, catcher)}, ${nameOf(ps, caught)} hangi kelimeyi söyledi?`),
+      (close) => {
+        const inp = h('input', { placeholder: 'Tahmin ettiğin kelime' });
+        return h('form', { onsubmit: (e) => { e.preventDefault(); if (inp.value.trim()) close(inp.value); } }, inp,
+          h('button', { class: 'block pine', type: 'submit' }, 'Kontrol et'));
+      },
+    );
+    if (!guess) return;
+    const right = norm(guess) === norm(t.setup.words[caught]?.word);
+    updateT(store, (x) => {
+      x.wordScore[catcher] = (x.wordScore[catcher] || 0) + (right ? 1 : -1);
+      if (right) x.wordScore[caught] = (x.wordScore[caught] || 0) - 1;
+    });
+    if (right) confetti();
+    await sheet(h('p', { class: 'big' }, right ? '🎯 Yakaladın!' : '❌ Yanlış'),
+      h('p', { class: 'center' }, right ? `${nameOf(ps, catcher)} +1, ${nameOf(ps, caught)} −1` : `${nameOf(ps, catcher)} −1. Kelime gizli kalıyor.`),
+      (close) => h('button', { class: 'block pine', onclick: () => close() }, 'Tamam'));
+  })();
+}
+
+function topBar(store, go) {
+  return h('div', { class: 'row', style: 'justify-content:space-between' },
+    h('button', { class: 'small cream', onclick: () => go('ana') }, '⌂ Ana sayfa'),
+    h('div', {},
+      h('button', { class: 'small sun', onclick: () => go('tablo') }, 'Tablo'),
+      h('button', { class: 'small pine', onclick: () => catchSheet(store) }, '🤫 Yakaladım')));
+}
+
+function startScreen(root, { store, go }) {
+  const t = store.get().tournament;
+  root.append(
+    header('🎆 Yılbaşı Turnuvası', { back: () => go('ana') }),
+    h('div', { class: 'card red' },
+      h('h3', {}, '⚖️ Bu gecenin cezası'),
+      h('p', { style: 'font-size:19px;font-weight:800' }, t.penalty.text),
+      h('p', {}, 'Turnuva başlayınca ceza kilitlenir.')),
+    h('div', { class: 'card' },
+      h('h3', {}, 'Oyuncular'),
+      h('p', {}, t.players.map((p) => p.name).join(', ')),
+      h('p', { class: 'muted' }, 'Herkesin turnuvada bir jokeri var: bir etkinliğin başında kullanırsan o etkinliğin puanı iki katı olur.')),
+    h('button', { class: 'block pine', onclick: () => {
+      updateT(store, (x) => { x.penalty.locked = true; x.status = 'running'; x.index = 0; x.phase = 'intro'; });
+      go('turnuva');
+    } }, 'Turnuvayı başlat'),
+    foot(),
+  );
+}
+
+function introScreen(root, { store, go }) {
+  const t = store.get().tournament;
+  const id = t.sequence[t.index];
+  const g = CATALOG[id];
+  const jokers = new Set();
+  const free = t.players.filter((p) => !t.jokersUsed[p.id]);
+  root.append(
+    topBar(store, go),
+    h('p', { class: 'muted', style: 'margin-top:12px' }, `Etkinlik ${t.index + 1}/${t.sequence.length}`),
+    h('div', { class: 'card' },
+      h('h2', {}, `${g.emoji} ${g.title}`),
+      g.scored ? null : h('p', { class: 'chip off', style: 'display:inline-block' }, 'Bu etkinlik puansızdır'),
+      h('ul', {}, g.rules.map((r) => h('li', {}, r)))),
+    g.scored && free.length ? h('div', { class: 'card' },
+      h('h3', {}, '🃏 Joker kullanan var mı?'),
+      h('p', { class: 'muted' }, 'Seçilenlerin bu etkinlikteki puanı iki katı olur. Herkesin tek jokeri var.'),
+      h('div', { class: 'pill-pick' }, free.map((p) => h('button', { class: 'cream', 'aria-pressed': 'false', onclick: (e) => {
+        const on = !jokers.has(p.id);
+        if (on) jokers.add(p.id); else jokers.delete(p.id);
+        e.currentTarget.classList.toggle('sel', on);
+        e.currentTarget.setAttribute('aria-pressed', String(on));
+      } }, p.name)))) : null,
+    h('button', { class: 'block pine', onclick: () => {
+      updateT(store, (x) => {
+        x.phase = 'playing';
+        x.results[id] = { raw: null, joker: [...jokers] };
+        for (const pid of jokers) x.jokersUsed[pid] = id;
+      });
+      go('turnuva');
+    } }, 'Başla'),
+    h('button', { class: 'block cream small', onclick: async () => {
+      if (!(await confirmSheet(`${g.title} atlansın mı? Kimse puan almaz.`, 'Atla'))) return;
+      updateT(store, (x) => { x.results[id] = { raw: null, joker: [], skipped: true }; x.index++; x.phase = 'intro'; });
+      go('turnuva');
+    } }, 'Bu etkinliği atla'),
+    foot(),
+  );
+}
+
+function playScreen(root, { store, go }) {
+  const t = store.get().tournament;
+  const id = t.sequence[t.index];
+  const stage = h('div');
+  root.append(topBar(store, go), h('div', { class: 'row', style: 'margin-top:10px' },
+    h('h2', { style: 'flex:1' }, `${CATALOG[id].emoji} ${CATALOG[id].title}`),
+    h('button', { class: 'icon sun', 'aria-label': 'Nasıl oynanır', onclick: () => rulesSheet(id) }, '?')), stage);
+  GAMES[id].mount(stage, {
+    mode: 'tournament',
+    players: t.players,
+    setup: t.setup,
+    progress: t.progress[id] || null,
+    santa: () => store.get().santa,
+    saveSanta: (m) => store.set({ santa: m }),
+    save: (p) => updateT(store, (x) => { x.progress[id] = p; }),
+    finish: (raw) => {
+      updateT(store, (x) => { x.results[id] = { ...(x.results[id] || { joker: [] }), raw }; x.phase = 'result'; });
+      go('turnuva');
+    },
+  });
+}
+
+function resultScreen(root, { store, go }) {
+  const t = store.get().tournament;
+  const id = t.sequence[t.index];
+  const pts = activityPoints(t, id);
+  const r = t.results[id];
+  if (pts) confetti();
+  root.append(
+    topBar(store, go),
+    h('div', { class: 'card' },
+      h('h2', {}, `${CATALOG[id].emoji} ${CATALOG[id].title} bitti`),
+      pts ? h('ul', { class: 'list' }, [...t.players].sort((a, b) => pts[b.id] - pts[a.id]).map((p) => h('li', {},
+        h('b', { class: 'grow' }, p.name, r.joker.includes(p.id) ? ' 🃏' : ''),
+        h('span', { class: 'muted' }, `ham ${Math.round((r.raw[p.id] || 0) * 10) / 10}`),
+        h('span', { class: 'score' }, `+${pts[p.id]}`))))
+        : h('p', {}, 'Puansız etkinlik. Umarım eğlenmişsinizdir!')),
+    h('button', { class: 'block pine', onclick: () => {
+      updateT(store, (x) => { x.index++; x.phase = 'intro'; });
+      go('turnuva');
+    } }, t.index + 1 < t.sequence.length ? 'Sonraki etkinlik' : 'Gün sonuna geç'),
+    foot(),
+  );
+}
+
+function dayEndScreen(root, { store, go }) {
+  const t = store.get().tournament;
+  const inputs = {};
+  root.append(
+    topBar(store, go),
+    h('div', { class: 'card' },
+      h('h2', {}, '🤫 Gizli kelime: gün sonu'),
+      h('p', {}, 'Herkes kelimesini fark ettirmeden kaç kez söylediğini yazsın. Her biri +1.'),
+      t.players.map((p) => {
+        inputs[p.id] = h('input', { type: 'number', min: 0, max: 50, inputmode: 'numeric', value: 0 });
+        return [h('label', {}, `${p.name} (kelimesi: ${t.setup.words[p.id]?.word ?? '?'})`), inputs[p.id]];
+      })),
+    h('button', { class: 'block pine', onclick: () => {
+      updateT(store, (x) => {
+        for (const p of x.players) {
+          const n = Math.max(0, Math.min(50, parseInt(inputs[p.id].value, 10) || 0));
+          x.wordScore[p.id] = (x.wordScore[p.id] || 0) + n;
+        }
+        x.status = 'done';
+      });
+      go('turnuva');
+    } }, 'Finali göster'),
+    foot(),
+  );
+}
+
+function finalScreen(root, { store, go }) {
+  const t = store.get().tournament;
+  const rows = standings(t);
+  const fr = finalResult(t);
+  const chosen = t.finalPick || {};
+  const champ = chosen.champion || (fr.champions.length === 1 ? fr.champions[0] : null);
+  const last = chosen.last || (fr.lasts.length === 1 ? fr.lasts[0] : null);
+  confetti();
+  const tie = (ids, key, label) => h('div', { class: 'card' },
+    h('h3', {}, `Eşitlik: ${label}`),
+    h('p', {}, `${ids.map((i) => nameOf(t.players, i)).join(' ve ')} eşit. Tek tur Tabu ya da taş-kâğıt-makas oynayın, kazananı seçin.`),
+    h('div', { class: 'pill-pick' }, ids.map((i) => h('button', { class: 'cream', onclick: () => {
+      updateT(store, (x) => { x.finalPick = { ...(x.finalPick || {}), [key]: i }; });
+      go('turnuva');
+    } }, nameOf(t.players, i)))));
+  root.append(
+    h('h1', { class: 'center', style: 'margin-top:10px' }, '🏆 Final'),
+    champ ? h('div', { class: 'card pine center' }, h('p', {}, 'Şampiyon'), h('p', { class: 'big' }, nameOf(t.players, champ))) : tie(fr.champions, 'champion', 'şampiyonluk'),
+    last ? h('div', { class: 'card red center' }, h('p', {}, 'Sonuncu'), h('p', { class: 'big' }, nameOf(t.players, last))) : tie(fr.lasts, 'last', 'sonunculuk (kaybeden sonuncu olur)'),
+    h('div', { class: 'card' }, h('h3', {}, '⚖️ Ceza'), h('p', { style: 'font-weight:800' }, t.penalty.text)),
+    h('div', { class: 'card' }, h('h3', {}, 'Puan tablosu'),
+      h('ul', { class: 'list' }, rows.map((r) => h('li', {}, h('b', {}, `${r.rank}.`), h('span', { class: 'grow' }, r.name), h('span', { class: 'score' }, r.total))))),
+    h('button', { class: 'block cream', onclick: () => go('ana') }, 'Ana sayfa'),
+    foot(),
+  );
+}
+
+export function tournamentView(root, ctx) {
+  const t = ctx.store.get().tournament;
+  if (!t) { ctx.go('hazirlik'); return; }
+  if (t.status === 'setup') {
+    if (!setupStatus(t).ready) { ctx.go('hazirlik'); return; }
+    return startScreen(root, ctx);
+  }
+  if (t.status === 'done') return finalScreen(root, ctx);
+  if (t.index >= t.sequence.length) return dayEndScreen(root, ctx);
+  if (t.phase === 'playing') return playScreen(root, ctx);
+  if (t.phase === 'result') return resultScreen(root, ctx);
+  return introScreen(root, ctx);
+}
+
+export function scoreboardView(root, { store, go }) {
+  const t = store.get().tournament;
+  if (!t || t.status === 'setup') { go('ana'); return; }
+  const rows = standings(t);
+  const done = t.sequence.filter((id) => CATALOG[id].scored && t.results[id]?.raw);
+  root.append(
+    header('📊 Puan tablosu', { back: () => go('turnuva') }),
+    h('div', { class: 'card' }, h('ul', { class: 'list' }, rows.map((r) => h('li', {},
+      h('b', {}, `${r.rank}.`), h('span', { class: 'grow' }, r.name, t.jokersUsed[r.pid] ? '' : ' 🃏'), h('span', { class: 'score' }, r.total))))),
+    h('p', { class: 'muted' }, '🃏 = jokeri hâlâ duruyor.'),
+    done.length ? h('div', { class: 'card' }, h('h3', {}, 'Etkinlik puanları'),
+      h('ul', { class: 'list' }, done.map((id) => {
+        const pts = activityPoints(t, id);
+        return h('li', {}, h('span', {}, CATALOG[id].emoji), h('span', { class: 'grow' },
+          t.players.map((p) => `${p.name} ${pts[p.id]}`).join(' · ')));
+      }))) : null,
+    h('div', { class: 'card' }, h('h3', {}, '🤫 Gizli kelime'),
+      h('p', {}, t.players.map((p) => `${p.name} ${t.wordScore[p.id] || 0}`).join(' · '))),
+    foot(),
+  );
+  void rankingPoints; void clear; void toast;
+}
