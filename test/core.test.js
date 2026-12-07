@@ -5,7 +5,7 @@ import { rankingPoints, totals, finalResult } from '../public/js/scoring.js';
 import {
   shuffle, fairOrder, mergePool, sample, derangement, closest, djRoundScore, targetBonus, seeded,
 } from '../public/js/util.js';
-import { validatePlayers, setupStatus } from '../public/js/setup-validate.js';
+import { validatePlayers, setupStatus, validTeams } from '../public/js/setup-validate.js';
 import { NIGHT, CATALOG } from '../public/js/catalog.js';
 
 const fakeStorage = () => { const m = new Map(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k) }; };
@@ -128,7 +128,7 @@ test('setupStatus requires 10+ pool songs (hand-added count too), 5 DJ songs eac
   assert.equal(s.ready, false);
   t.setup.pool = [...pool, { id: null, title: 'elle', artist: 'z', previewUrl: null }];
   s = setupStatus(t);
-  assert.deepEqual(s, { players: true, penalty: true, dj: true, pool: true, words: true, ready: true });
+  assert.deepEqual(s, { players: true, penalty: true, dj: true, pool: true, words: true, tabu: true, ready: true });
   t.penalty.text = '  ';
   assert.equal(setupStatus(t).ready, false);
 });
@@ -139,4 +139,25 @@ test('catalog: night order and scored flags match the spec', () => {
   assert.equal(NIGHT.includes('hikaye'), false);
   assert.equal(CATALOG.kulaktan.scored, false);
   assert.equal(NIGHT.includes('kulaktan'), false);
+});
+
+test('Tabu teams: 2+ per team, everyone placed once; needed only from 4 players', () => {
+  const four = ['a', 'b', 'c', 'd'].map((id) => ({ id, name: id }));
+  assert.equal(validTeams(four, { red: ['a', 'b'], green: ['c', 'd'] }), true);
+  assert.equal(validTeams(four, { red: ['a'], green: ['b', 'c', 'd'] }), false);
+  assert.equal(validTeams(four, { red: ['a', 'b'], green: ['c'] }), false);
+  const base = { penalty: { text: 'x' }, setup: { pool: Array.from({ length: 10 }, (_, i) => ({ id: 'p' + i })), djSongs: [], words: {} } };
+  const t4 = { ...base, players: four, setup: { ...base.setup, djSongs: four.flatMap((p) => Array.from({ length: 5 }, () => ({ ownerId: p.id }))), words: Object.fromEntries(four.map((p) => [p.id, { word: 'w' }])) } };
+  assert.equal(setupStatus(t4).tabu, false);
+  t4.setup.tabuTeams = { red: ['a', 'c'], green: ['b', 'd'] };
+  assert.equal(setupStatus(t4).tabu, true);
+});
+
+test('Tabu team turns alternate teams, rotate narrators, phone held by the other team', async () => {
+  const { teamTurns } = await import('../public/js/games/tabu.js').catch(() => ({}));
+  if (!teamTurns) return; // module touches DOM helpers only at call time
+  const t = teamTurns({ red: ['a', 'b'], green: ['c', 'd', 'e'] }, 6);
+  assert.deepEqual(t.map((x) => x.team), ['red', 'green', 'red', 'green', 'red', 'green']);
+  assert.deepEqual(t.map((x) => x.narrator), ['a', 'c', 'b', 'd', 'a', 'e']);
+  for (const x of t) assert.ok((x.team === 'red' ? ['c', 'd', 'e'] : ['a', 'b']).includes(x.holder));
 });

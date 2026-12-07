@@ -1,7 +1,7 @@
 import { h, header, foot, clear, rulesSheet, confetti } from '../ui.js';
 import { CATALOG, MINI_GAMES } from '../catalog.js';
 import { GAMES } from '../games/index.js';
-import { playersStep, djEntry, poolEntry, wordsEntry } from '../steps.js';
+import { playersStep, djEntry, poolEntry, wordsEntry, teamsStep } from '../steps.js';
 import { playable, MIN_POOL } from '../setup-validate.js';
 import { rankingPoints } from '../scoring.js';
 
@@ -44,6 +44,8 @@ export function miniView(root, { store, go, param }) {
     const setup = { djSongs: [], pool: [], words: {} };
     const t = store.get().tournament;
     if (id === 'dj') setup.djSongs = await djEntry(body, players);
+    if (id === 'tabu' && players.length >= 4) setup.tabuTeams = await teamsStep(body, players, store.get().miniTeams);
+    if (setup.tabuTeams) store.set({ miniTeams: setup.tabuTeams });
     if (id === 'sarkiyi-bil') {
       const saved = store.get().miniPool || (t && playable(t.setup.pool).length >= MIN_POOL ? { pool: t.setup.pool, playlists: t.setup.playlists || [] } : { pool: [], playlists: [] });
       const r = await poolEntry(body, saved);

@@ -14,6 +14,17 @@ export function validatePlayers(names) {
   return { ok: true };
 }
 
+export const TEAM_MIN_PLAYERS = 4;
+
+// Tabu teams: every player on exactly one team, at least 2 per team.
+export function validTeams(players, teams) {
+  if (!teams) return false;
+  const ids = players.map((p) => p.id);
+  const all = [...(teams.red || []), ...(teams.green || [])];
+  return (teams.red || []).length >= 2 && (teams.green || []).length >= 2
+    && all.length === ids.length && ids.every((id) => all.includes(id));
+}
+
 export const playable = (pool) => (pool || []).filter((t) => t.previewUrl);
 
 export function setupStatus(t) {
@@ -23,5 +34,6 @@ export function setupStatus(t) {
   const dj = players && ids.every((id) => (t.setup?.djSongs || []).filter((s) => s.ownerId === id).length >= DJ_PER_PLAYER);
   const pool = (t?.setup?.pool || []).length >= MIN_POOL;
   const words = players && ids.every((id) => t.setup?.words?.[id]?.word?.trim());
-  return { players, penalty, dj, pool, words, ready: players && penalty && dj && pool && words };
+  const tabu = players && (ids.length < TEAM_MIN_PLAYERS || validTeams(t.players, t.setup?.tabuTeams));
+  return { players, penalty, dj, pool, words, tabu, ready: players && penalty && dj && pool && words && tabu };
 }

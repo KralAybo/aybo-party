@@ -175,3 +175,35 @@ export async function wordsEntry(root, players) {
   clear(root);
   return words;
 }
+
+export const TEAM_NAMES = { red: '🔴 Kırmızı', green: '🟢 Yeşil' };
+
+export function teamsStep(root, players, initial = null) {
+  return new Promise((resolve) => {
+    const side = {};
+    for (const p of players) side[p.id] = initial?.red?.includes(p.id) ? 'red' : initial?.green?.includes(p.id) ? 'green' : null;
+    const err = h('p', { class: 'err', role: 'alert' });
+    const box = h('ul', { class: 'list' });
+    const draw = () => clear(box).append(...players.map((p) => h('li', {},
+      h('b', { class: 'grow' }, p.name),
+      ...['red', 'green'].map((k) => h('button', { class: 'small ' + (side[p.id] === k ? (k === 'red' ? '' : 'pine') : 'cream'), type: 'button', 'aria-pressed': String(side[p.id] === k), onclick: () => { side[p.id] = k; draw(); } }, TEAM_NAMES[k])))));
+    const shuffleTeams = () => {
+      const ids = players.map((p) => p.id).sort(() => Math.random() - 0.5);
+      ids.forEach((id, i) => { side[id] = i % 2 ? 'green' : 'red'; });
+      draw();
+    };
+    draw();
+    clear(root).append(h('div', { class: 'card' },
+      h('h3', {}, 'Tabu takımları'),
+      h('p', { class: 'muted' }, 'Herkesi bir takıma koyun. Her takımda en az 2 kişi olmalı.'),
+      h('button', { class: 'sun small', type: 'button', onclick: shuffleTeams }, '🎲 Rastgele dağıt'),
+      box, err,
+      h('button', { class: 'block pine', type: 'button', onclick: () => {
+        const red = players.filter((p) => side[p.id] === 'red').map((p) => p.id);
+        const green = players.filter((p) => side[p.id] === 'green').map((p) => p.id);
+        if (red.length + green.length < players.length) { err.textContent = 'Herkesi bir takıma koy.'; return; }
+        if (red.length < 2 || green.length < 2) { err.textContent = 'Her takımda en az 2 kişi olmalı.'; return; }
+        resolve({ red, green });
+      } }, 'Kaydet')));
+  });
+}

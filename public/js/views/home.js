@@ -38,9 +38,9 @@ function tournamentCard({ store, go }) {
   }
   if (t.status === 'setup') {
     const s = setupStatus(t);
-    const done = ['players', 'penalty', 'dj', 'pool', 'words'].filter((k) => s[k]).length;
+    const done = ['players', 'penalty', 'dj', 'pool', 'words', 'tabu'].filter((k) => s[k]).length;
     card.append(
-      h('p', {}, s.ready ? 'Hazırlık tamam. Başlamaya hazırsınız.' : `Hazırlık: ${done}/5 adım tamam.`),
+      h('p', {}, s.ready ? 'Hazırlık tamam. Başlamaya hazırsınız.' : `Hazırlık: ${done}/6 adım tamam.`),
       h('button', { class: 'sun', onclick: () => go('hazirlik') }, 'Hazırlık'),
       h('button', { class: 'pine', disabled: !s.ready, onclick: () => go('turnuva') }, 'Başlat'),
     );
