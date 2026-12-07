@@ -1,5 +1,6 @@
 {
   "outputDirectory": "public",
   "buildCommand": "",
-  "framework": null
+  "framework": null,
+  "github": { "silent": true }
 }
