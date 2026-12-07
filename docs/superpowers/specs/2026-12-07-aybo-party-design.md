@@ -37,17 +37,18 @@ Uygulama bir kez yayınlandıktan sonra linki alan herkes, Ayberk'e ya da Claude
 | Claude içinde yayınlanan sayfa | **Elendi.** Spotify/YouTube oynatıcısını sayfa içine alamıyor, dış sitelere istek atamıyor. |
 | GitHub Pages (sadece statik site) | **Elendi.** Spotify playlist sayfasını okuyacak sunucu tarafı kod çalıştıramıyor. |
 | Spotify girişi (OAuth) ile playlist çekme | **Elendi.** Geliştirici modunda uygulama sahibinin Premium olması ve en fazla 5 kullanıcı şartı var, herkesin giriş yapması gerekiyor. |
-| **Netlify: statik uygulama + küçük sunucu fonksiyonu** | **Seçildi.** Uygulama ve playlist okuyan yardımcı aynı yerde, ücretsiz. Kimse giriş yapmaz. |
+| Netlify: statik uygulama + sunucu fonksiyonu | **Elendi (test sonrası).** `*.netlify.app` Türkiye'den VPN olmadan açılmıyor. |
+| **Vercel: statik uygulama + sunucu fonksiyonu** | **Seçildi.** iPhone'da VPN'siz açıldığı test edildi. Uygulama ve playlist okuyan yardımcı aynı yerde, ücretsiz. Kimse giriş yapmaz. |
 
-Kod GitHub'da tutulur, Netlify GitHub'a bağlanır ve her güncellemede otomatik yayınlar.
+Kod GitHub'da (KralAybo/aybo-party) tutulur, Vercel GitHub'a bağlanır ve her güncellemede otomatik yayınlar.
 
 ## 6. Teknik yapı
 
 - **Uygulama:** Tek sayfa web uygulaması (HTML/CSS/JS), PWA manifest ve simge ile ana ekrana eklenebilir. Arayüz dili Türkçe.
 - **Kayıt:** Turnuva durumu telefonun yerel depolamasında (localStorage) tutulur. Her turnuva o telefona aittir.
-- **Netlify Function `playlist`:** Spotify playlist linkini alır, Spotify'ın gömülü playlist sayfasını (`open.spotify.com/embed/playlist/<id>`) okur ve `{ad, sarkilar:[{id, isim, sanatci}]}` döner. Playlist başına yaklaşık ilk 100 şarkı gelir. Resmî bir yöntem değildir, bozulursa elle şarkı ekleme yedeği vardır.
-- **Şarkı çalma:** Spotify gömülü oynatıcısı (iFrame API) üstü kapalı şekilde çalınır. Hesap açık değilse 30 saniyelik önizleme çalar ve bu yeterlidir. Önizleme şarkının ortasından başlayabilir, kabul edildi.
-- **Yayın:** GitHub deposu → Netlify.
+- **Sunucu fonksiyonu `/api/playlist`** (Vercel; Netlify yedeği aynı adreste): Spotify playlist linkini alır, Spotify'ın gömülü playlist sayfasını (`open.spotify.com/embed/playlist/<id>`) okur ve `{ad, sarkilar:[{id, isim, sanatci}]}` döner. Playlist başına yaklaşık ilk 100 şarkı gelir. Resmî bir yöntem değildir, bozulursa elle şarkı ekleme yedeği vardır.
+- **Şarkı çalma:** Playlist verisindeki 30 saniyelik önizleme ses dosyası gizli `<audio>` ile çalınır (iPhone'da test edildi). Önizlemesi olmayan şarkılar havuza alınmaz. Hesap açık değilse 30 saniyelik önizleme çalar ve bu yeterlidir. Önizleme şarkının ortasından başlayabilir, kabul edildi.
+- **Yayın:** GitHub deposu → Vercel (https://aybo-party.vercel.app).
 
 ### Önce test (spike)
 

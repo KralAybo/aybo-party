@@ -1,0 +1,103 @@
+export const NIGHT = ['bowling', 'tabu', 'hikaye', 'dj', 'sarkiyi-bil', 'karaoke', 'taniyoruz', 'grubun-en', 'noel-baba'];
+
+export const AYBO_PENALTY = "Sonuncu, bir hafta boyunca WhatsApp, Instagram ve TikTok'ta birincinin seçtiği bir fotoğrafını profil fotoğrafı yapar. Süre dolmadan değiştirirse ceza baştan başlar.";
+
+export const CATALOG = {
+  bowling: {
+    title: 'Bowling', emoji: '🎳', scored: true, phone: false,
+    rules: [
+      'Bowlingi normal şekilde oynayın.',
+      'Bitince herkesin toplam skorunu girin.',
+      'Ek puanlar: her strike +1, iki atışta da kanal −1.',
+      'Sıralama toplam skora göre yapılır.',
+    ],
+  },
+  tabu: {
+    title: 'Tabu', emoji: '🗣️', scored: true, phone: true,
+    rules: [
+      'Anlatıcı sırayla değişir, her tur 60 saniye.',
+      'Kartın üstündeki kelimeyi, altındaki 5 yasak kelimeyi kullanmadan anlat.',
+      'Bildi: bilen +1, anlatan +1. Tabu ya da Pas: anlatan −1.',
+      'İstediğiniz kadar tur oynayın, sonra Bitir.',
+    ],
+  },
+  hikaye: {
+    title: 'Tek kelime hikâye', emoji: '📖', scored: false, phone: true,
+    rules: [
+      'Uygulama bir başlangıç cümlesi ve konuşma sırası verir.',
+      'Sırayla herkes hikâyeye tek bir kelime ekler.',
+      'Saçmaladıkça daha eğlenceli. Puan yok.',
+    ],
+  },
+  dj: {
+    title: 'Bu şarkıyı kim ekledi?', emoji: '🎵', scored: true, phone: true,
+    rules: [
+      'Herkesin gizlice eklediği şarkılar karışık sırayla gelir.',
+      'Telefon elden ele dolaşır, herkes şarkıyı kimin eklediğini gizlice tahmin eder. Şarkının sahibi de belli olmasın diye bir tahmin seçer.',
+      'Doğru tahmin +1. Kimse bilemezse şarkının sahibi +1.',
+      'Herkes sadece gerçekten dinlediği şarkıları ekleyebilir. İtiraz edilirse sahibi kanıt gösterir: kanıt yoksa sahibi −2, kanıt varsa itiraz eden −1.',
+    ],
+  },
+  'sarkiyi-bil': {
+    title: 'Şarkıyı Bil', emoji: '🎶', scored: true, phone: true,
+    rules: [
+      'Ortak havuzdan rastgele bir şarkı 30 saniye çalar. Adı gizlidir.',
+      'Şarkının adını ilk söyleyen +1, sanatçısını ilk söyleyen +1.',
+      'Yanlış tahmin yapan o şarkıda bir daha tahmin edemez.',
+      'Cevabı göster ile şarkı açılır.',
+    ],
+  },
+  karaoke: {
+    title: 'Karaoke', emoji: '🎤', scored: true, phone: false,
+    rules: [
+      'Sıra uygulamadan gelir. Söyleyecek kişinin şarkısını diğerleri seçer.',
+      'Öneri listesinden seçebilir ya da elle yazabilirsiniz.',
+      'Performanstan sonra telefon dolaşır, diğerleri gizlice 1-10 puan verir.',
+      'Şarkıyı yarıda bırakan −1. Sıralama ortalamaya göre.',
+    ],
+  },
+  taniyoruz: {
+    title: 'Birbirimizi ne kadar tanıyoruz?', emoji: '🧠', scored: true, phone: true,
+    rules: [
+      'Uygulama soruyu ve hedef kişiyi seçer. Hedef cevabını gizlice girer.',
+      'Telefon dolaşır, herkes tahminini gizlice girer, sonra hepsi birlikte açılır.',
+      'Doğru ya da en yakın tahmin sorunun puanını alır (zor sorular 2 puan).',
+      'Cevabı sadece 1-2 kişi bildiyse hedef de +1 alır.',
+      'Hedef istediği kadar pas diyebilir.',
+    ],
+  },
+  'grubun-en': {
+    title: 'Grubun en...', emoji: '🃏', scored: false, phone: true,
+    rules: [
+      'Bir soru gelir, 3-2-1 sayılır.',
+      'Herkes aynı anda grupta o soruya en uygun kişiyi işaret eder.',
+      'Puan yok, sadece eğlence.',
+    ],
+  },
+  'noel-baba': {
+    title: 'Gizli Noel Baba', emoji: '🎁', scored: false, phone: true,
+    rules: [
+      'Mini Games\'ten kura çekin: herkes kime hediye alacağını gizlice görür.',
+      'Turnuvada sırayla hediyeler açılır. Puan yok.',
+    ],
+  },
+  'gizli-kelime': {
+    title: 'Gizli kelime', emoji: '🤫', scored: true, phone: true, allDay: true,
+    rules: [
+      'Herkesin gizli bir kelimesi var. Gün boyu fark ettirmeden söylemeye çalış.',
+      'Birini yakalarsan "Yakaladım" de: haklıysan sen +1, o −1. Haksızsan sen −1.',
+      'Gün sonunda herkes kelimesini fark ettirmeden kaç kez söylediğini bildirir, her biri +1.',
+    ],
+  },
+  kulaktan: {
+    title: 'Kulaktan kulağa', emoji: '👂', scored: false, phone: true,
+    rules: [
+      'İlk kişi bir cümle yazar ya da rastgele cümle alır.',
+      'Cümle kulaktan kulağa fısıldanır.',
+      'Son kişi duyduğunu söyleyince orijinali göster. Puan yok.',
+    ],
+  },
+};
+
+export const MINI_GAMES = ['tabu', 'sarkiyi-bil', 'dj', 'taniyoruz', 'grubun-en', 'hikaye', 'kulaktan', 'gizli-kelime', 'noel-baba'];
+export const IDEAS = ['bowling', 'karaoke'];
