@@ -25,7 +25,7 @@ export function mount(root, ctx) {
     }
     const tr = pool.find((t) => t.id === st.order[st.idx]);
     if (!tr) { st.idx++; save(); round(); return; }
-    if (!st.cur || st.cur.id !== tr.id) st.cur = { id: tr.id, title: null, artist: null, locked: [] };
+    if (!st.cur || st.cur.id !== tr.id) st.cur = { id: tr.id, title: null, artist: null };
     const r = st.cur;
     const status = h('p', { class: 'center' });
     const panel = h('div', { class: 'playing' }, h('p', { class: 'disp', style: 'font-size:26px' }, '🎵 Hazır'), h('p', {}, 'Çal\'a basınca şarkı başlar.'));
@@ -34,7 +34,6 @@ export function mount(root, ctx) {
       status.textContent = [
         r.title ? `İsim: ${nameOf(ps, r.title)} ✓` : 'İsim: henüz kimse',
         r.artist ? `Sanatçı: ${nameOf(ps, r.artist)} ✓` : 'Sanatçı: henüz kimse',
-        r.locked.length ? `Kilitli: ${r.locked.map((i) => nameOf(ps, i)).join(', ')}` : '',
       ].filter(Boolean).join(' · ');
     };
     const play = () => {
@@ -47,14 +46,9 @@ export function mount(root, ctx) {
       }).catch(() => toast('Ses çalmadı. Tekrar dene ya da sonraki şarkıya geç.'));
     };
     const award = async (key) => {
-      const who = await pickPlayer(ps, key === 'title' ? 'Şarkının adını kim bildi?' : 'Sanatçıyı kim bildi?', { exclude: r.locked });
+      const who = await pickPlayer(ps, key === 'title' ? 'Şarkının adını kim bildi?' : 'Sanatçıyı kim bildi?');
       if (!who) return;
       r[key] = who; st.sc[who] += 1; save(); confetti(); drawStatus(); scores.replaceWith(scores = scoreStrip(ps, st.sc)); btns();
-    };
-    const wrong = async () => {
-      const who = await pickPlayer(ps, 'Kim yanlış tahmin etti?', { exclude: r.locked });
-      if (!who) return;
-      r.locked.push(who); save(); drawStatus();
     };
     const btnBox = h('div');
     const btns = () => clear(btnBox).append(
@@ -64,7 +58,6 @@ export function mount(root, ctx) {
       h('div', { class: 'row' },
         h('button', { style: 'flex:1', disabled: !!r.title, onclick: () => award('title') }, 'İsmi bildi'),
         h('button', { style: 'flex:1', disabled: !!r.artist, onclick: () => award('artist') }, 'Sanatçıyı bildi')),
-      h('button', { class: 'block cream small', onclick: wrong }, '✗ Yanlış tahmin (o şarkıda kilitlenir)'),
       h('button', { class: 'block sun', onclick: () => clear(answer).append(h('div', { class: 'card center' }, h('p', { class: 'disp', style: 'font-size:26px' }, tr.title), h('p', { style: 'font-weight:800' }, tr.artist))) }, 'Cevabı göster'),
       h('button', { class: 'block pine', onclick: () => { st.idx++; save(); round(); } }, 'Sonraki şarkı'),
     );

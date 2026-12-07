@@ -43,7 +43,6 @@ export const CATALOG = {
     rules: [
       'Ortak havuzdan rastgele bir şarkı 30 saniye çalar. Adı gizlidir.',
       'Şarkının adını ilk söyleyen +1, sanatçısını ilk söyleyen +1.',
-      'Yanlış tahmin yapan o şarkıda bir daha tahmin edemez.',
       'Cevabı göster ile şarkı açılır.',
     ],
   },

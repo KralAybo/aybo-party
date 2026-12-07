@@ -136,7 +136,7 @@ Uygulama rastgele bir başlangıç cümlesi ve konuşma sırasını gösterir. P
 
 ### Şarkıyı Bil (puanlı)
 - Ortak havuzdan rastgele şarkı. Gizli oynatıcı en fazla 30 saniye çalar. Ekranda sadece "🎵 Çalıyor..." görünür.
-- Telefonu tutan kişi işaretler: **İsmi ilk bilen** +1, **sanatçıyı ilk bilen** +1. **Yanlış tahmin** yapan o şarkıda kilitlenir.
+- Telefonu tutan kişi işaretler: **İsmi ilk bilen** +1, **sanatçıyı ilk bilen** +1.
 - "Cevabı göster" ile kapak kalkar, şarkı adı ve sanatçı görünür. Sonraki şarkı.
 
 ### Karaoke (puanlı, Oyun Fikirleri)
