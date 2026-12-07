@@ -1,0 +1,185 @@
+# Aybo Party — Tasarım Belgesi
+
+Tarih: 7 Aralık 2026 · Yapan: Ayberk ("Aybo")
+
+## 1. Amaç
+
+Arkadaş grubunun 31 Aralık 2026 gecesi Ataköy'de oynayacağı **Yılbaşı Turnuvası**'nı tek bir telefondan yöneten, puanları tutan ve oyunları oynatan bir uygulama. Ana hedef eğlence; puan ve ceza herkesin oyunlara ciddi katılmasını sağlıyor.
+
+Uygulama bir kez yayınlandıktan sonra linki alan herkes, Ayberk'e ya da Claude'a ihtiyaç duymadan kendi turnuvasını kurup oynayabilmeli.
+
+## 2. Hedefler
+
+- Tek telefondan, elden ele dolaştırarak oynanır. Gizli girişlerden sonra uygulamada bir **perde ekranı** açılır ("🙈 Telefonu Emir'e ver" + "Ben Emir'im, aç" düğmesi). Bir önceki kişinin yazdıkları bu sırada görünmez.
+- Turnuva başlamadan bütün hazırlık girişleri tek seferde yapılır ve kaydedilir. Sırası gelen oyun bekletmeden açılır.
+- Mola verilebilir, uygulama kapanıp açılsa da turnuva kaldığı yerden devam eder.
+- Her oyun istenildiği kadar uzatılabilir, "Bitir" ile sonlanır.
+- iPhone'da Safari → Paylaş → Ana Ekrana Ekle ile uygulama gibi kullanılır.
+- Oyuncuların hiçbir yerde hesap açması gerekmez.
+
+## 3. Hedef dışı (şimdilik yok)
+
+- Birden fazla telefonda eşzamanlı oyun, hesap sistemi, Spotify girişi.
+- App Store uygulaması.
+- "Kendi Turnuvanı Oluştur" (sadece pasif "Yakında" kartı olarak görünür).
+- Kararlaştırılanların dışında yeni oyun veya fikir eklemek.
+
+## 4. Anti-hedefler (çalışsa bile başarısızlık sayılır)
+
+- Oyun gecesi bir oyunun açılmak için beklemesi ya da yeniden giriş istemesi.
+- Gizli bilgilerin (şarkı sahibi, gizli kelime, hedef kişinin cevabı) yanlışlıkla ekranda görünmesi.
+- Şarkıyı Bil'de şarkı adının ya da sanatçının çalarken görünmesi.
+
+## 5. Yaklaşımlar
+
+| Yaklaşım | Sonuç |
+|---|---|
+| Claude içinde yayınlanan sayfa | **Elendi.** Spotify/YouTube oynatıcısını sayfa içine alamıyor, dış sitelere istek atamıyor. |
+| GitHub Pages (sadece statik site) | **Elendi.** Spotify playlist sayfasını okuyacak sunucu tarafı kod çalıştıramıyor. |
+| Spotify girişi (OAuth) ile playlist çekme | **Elendi.** Geliştirici modunda uygulama sahibinin Premium olması ve en fazla 5 kullanıcı şartı var, herkesin giriş yapması gerekiyor. |
+| **Netlify: statik uygulama + küçük sunucu fonksiyonu** | **Seçildi.** Uygulama ve playlist okuyan yardımcı aynı yerde, ücretsiz. Kimse giriş yapmaz. |
+
+Kod GitHub'da tutulur, Netlify GitHub'a bağlanır ve her güncellemede otomatik yayınlar.
+
+## 6. Teknik yapı
+
+- **Uygulama:** Tek sayfa web uygulaması (HTML/CSS/JS), PWA manifest ve simge ile ana ekrana eklenebilir. Arayüz dili Türkçe.
+- **Kayıt:** Turnuva durumu telefonun yerel depolamasında (localStorage) tutulur. Her turnuva o telefona aittir.
+- **Netlify Function `playlist`:** Spotify playlist linkini alır, Spotify'ın gömülü playlist sayfasını (`open.spotify.com/embed/playlist/<id>`) okur ve `{ad, sarkilar:[{id, isim, sanatci}]}` döner. Playlist başına yaklaşık ilk 100 şarkı gelir. Resmî bir yöntem değildir, bozulursa elle şarkı ekleme yedeği vardır.
+- **Şarkı çalma:** Spotify gömülü oynatıcısı (iFrame API) üstü kapalı şekilde çalınır. Hesap açık değilse 30 saniyelik önizleme çalar ve bu yeterlidir. Önizleme şarkının ortasından başlayabilir, kabul edildi.
+- **Yayın:** GitHub deposu → Netlify.
+
+### Önce test (spike)
+
+Asıl yapımdan önce Netlify'da küçük bir test sayfası yayınlanır ve iPhone'da denenir:
+1. Fonksiyon, Ayberk'in test playlist'inden şarkı isimlerini **ve şarkı kimliklerini** çekebiliyor mu? (Claude'un ilk denemesinde isimler geldi, kimlikler henüz doğrulanmadı.)
+2. Gizli oynatıcı iPhone Safari'de, düğmeye basınca çalıyor mu? Önizleme nereden başlıyor?
+
+Kimlik çekilemezse ya da oynatıcı çalmazsa tasarıma geri dönülür.
+
+## 7. Ana sayfa
+
+```
+🎉 Aybo Party
+├─ 🎆 Yılbaşı Turnuvası     [Hazırlık] [Başlat / Devam et]
+├─ 🎮 Mini Games            telefondan oynanan oyunlar (tek başına açılır)
+├─ 💡 Oyun Fikirleri        telefonla oynanmayan, turnuvaya eklenebilecekler
+└─ 🛠️ Kendi Turnuvanı Oluştur   soluk, tıklanmaz, "Yakında"
+made by Aybo
+```
+
+- **Mini Games:** Tabu, Tek kelime hikâye, Bu şarkıyı kim ekledi?, Şarkıyı Bil, Birbirimizi ne kadar tanıyoruz?, Grubun en..., Gizli kelime, Gizli Noel Baba (kura), Kulaktan kulağa. Turnuva dışında açıldığında hazırlık o oyunun içinde yapılır ve puan genel tabloya yazılmaz.
+- **Oyun Fikirleri:** Bowling, Karaoke. Kısa açıklama ve kural. *(Claude'un kararı: canlı oynanan iki etkinlik buraya kondu, turnuvada ise puan giriş ekranları vardır.)*
+- Her oyunda **❓** düğmesi kuralları gösterir. Oyun başlarken kısa kural ekranı açılır. Puansız oyunlarda bu ekranda "Bu etkinlik puansızdır" yazar.
+
+## 8. Yılbaşı Turnuvası
+
+### Sıra
+
+| # | Etkinlik | Puan |
+|---|---|---|
+| 1 | Bowling | Puanlı |
+| 2 | Tabu | Puanlı |
+| 3 | Tek kelime hikâye | Puansız |
+| 4 | Bu şarkıyı kim ekledi? | Puanlı |
+| 5 | Şarkıyı Bil | Puanlı |
+| 6 | Karaoke | Puanlı |
+| 7 | Birbirimizi ne kadar tanıyoruz? | Puanlı |
+| 8 | Grubun en... | Puansız |
+| 9 | Gizli Noel Baba (hediye açma) | Puansız |
+| Bütün gün | Gizli kelime | ±1 doğrudan |
+
+### Hazırlık ekranı (turnuvadan önce, bir kez)
+
+1. Oyuncu isimleri. Kişi sayısı burada belirlenir, en az 3 kişi.
+2. **Final cezası:** Serbest yazı alanı ve yanında "💡 Aybo'nun önerisi" düğmesi. Düğme şu cezayı gösterir: *"Sonuncu, bir hafta boyunca WhatsApp, Instagram ve TikTok'ta birincinin seçtiği bir fotoğrafını profil fotoğrafı yapar. Süre dolmadan değiştirirse ceza baştan başlar."* Altında "Bu cezayı seç" düğmesi vardır. Ceza boş bırakılamaz. Turnuva başlarken ceza ekranda gösterilir, turnuva başladıktan sonra **kilitlenir** ve final ekranında tekrar gösterilir.
+3. **Bu şarkıyı kim ekledi?:** Telefon elden ele dolaşır, herkes gizlice 5 şarkı (isim – sanatçı) yazar. Kimin yazdığı saklanır.
+4. **Şarkı havuzu (Şarkıyı Bil + Karaoke):** Playlist linkleri bir kez yapıştırılır, şarkılar çekilir, tekrarlar ayıklanır, ortak havuz kaydedilir. Hem Şarkıyı Bil hem Karaoke bu havuzu kullanır. Yedek olarak elle şarkı ekleme.
+5. **Gizli kelime:** Herkes sağındakinin kelimesini gizlice yazar, sonra kelimenin sahibi kendi kelimesini gizlice görür.
+
+Hazırlık tamamlanmadan "Başlat" pasif kalır. Eksik adım ekranda gösterilir.
+
+### Genel puan sistemi
+
+- Puanlar kişiye yazılır.
+- Her puanlı etkinliğin sonunda ham puanlar sıralama puanına çevrilir: N kişide 1. sıra N puan, sonuncu 1 puan. Eşitlikte eşit oyuncular aynı (yüksek olan) puanı alır.
+- Gizli kelime puanları doğrudan ±1 olarak eklenir.
+- **Joker:** Herkesin turnuvada bir jokeri var. Puanlı bir etkinlik başlamadan bildirilir ve o etkinlikteki sıralama puanını iki katına çıkarır.
+- **Genel tablo** her an açılabilir.
+- **Final ekranı:** Şampiyon ve sonuncu gösterilir. Genel puanda eşitlik varsa ekranda kafa kafaya tek tur Tabu ya da taş-kâğıt-makas önerilir, kazanan elle seçilir.
+- **Ceza:** Hazırlıkta belirlenen ceza. Turnuva başlarken ve final ekranında gösterilir, turnuva boyunca kilitlidir.
+
+### Adil sıra
+
+Sıra gerektiren her oyunda (Tabu anlatıcısı, tanıyoruz hedefi, karaoke sırası) uygulama herkese eşit sayıda sıra verir ve sırayı karıştırır.
+
+## 9. Oyunlar
+
+### Bowling (puanlı, Oyun Fikirleri)
+Her oyuncunun toplam skoru girilir. İsteğe bağlı ek puanlar ± düğmeleriyle: strike +1, iki atışta da kanal −1. Sıralama toplam skora göre yapılır.
+
+### Tabu (puanlı)
+- Uygulamada Türkçe Tabu kartları bulunur: bir kelime ve 5 yasak kelime, en az 150 kart.
+- Anlatan sırayla değişir. 60 saniyelik süre.
+- Her kart için: **Bildi** (kim bildiğine dokunulur → bilen +1, anlatan +1), **Tabu** (anlatan −1), **Pas** (anlatan −1).
+- İstenildiği kadar tur oynanır, "Bitir" ile sıralama hesaplanır.
+
+### Tek kelime hikâye (puansız)
+Uygulama rastgele bir başlangıç cümlesi ve konuşma sırasını gösterir. Puan yok.
+
+### Bu şarkıyı kim ekledi? (puanlı)
+- Hazırlıkta girilen şarkılar karışık sırayla gelir. Her şarkıda "Spotify'da aç" bağlantısı vardır (Spotify araması). Bu oyunda şarkı adının görünmesi sorun değildir.
+- Telefon elden ele dolaşır, herkes gizlice tahminini seçer. Şarkının sahibi de görünmemek için bir tahmin seçer ama bu tahmin puan getirmez.
+- Açıklama: Doğru tahmin +1. Kimse bilemezse şarkı sahibi +1.
+- **İtiraz** düğmesi ("Bu şarkıyı dinlemiyor"): Grup kanıta göre karar verir. Kanıt yoksa sahibi −2, kanıt varsa itiraz eden −1.
+
+### Şarkıyı Bil (puanlı)
+- Ortak havuzdan rastgele şarkı. Gizli oynatıcı en fazla 30 saniye çalar. Ekranda sadece "🎵 Çalıyor..." görünür.
+- Telefonu tutan kişi işaretler: **İsmi ilk bilen** +1, **sanatçıyı ilk bilen** +1. **Yanlış tahmin** yapan o şarkıda kilitlenir.
+- "Cevabı göster" ile kapak kalkar, şarkı adı ve sanatçı görünür. Sonraki şarkı.
+
+### Karaoke (puanlı, Oyun Fikirleri)
+- Sıra uygulamadan. Söyleyecek kişinin şarkısını diğerleri seçer.
+- **Öneri listesi:** Ortak şarkı havuzundan karıştırılmış 10 şarkı tek ekranda gösterilir. "🔄 Yeni öner" ile 10 yeni rastgele şarkı gelir. Şarkı listeden dokunarak seçilir ya da elle yazılır. Şarkıyı Bil'de çıkmış şarkılar da önerilebilir. Havuz boşsa (örneğin Mini Games'te linksiz açıldığında) sadece elle yazma vardır.
+- Performanstan sonra telefon dolaşır, diğerleri gizlice 1-10 puan verir. Ortalamaya göre sıralama yapılır.
+- "Yarıda bıraktı" düğmesi −1.
+
+### Birbirimizi ne kadar tanıyoruz? (puanlı)
+- **Soru havuzu:** En az 150 soru. Türler: İkisinden biri, Sayı, Açık uçlu, Kanıtlı (telefondan kontrol edilen sayılar), İki doğru bir yalan, Kendine kaç verir (1-10), Sıralama (4 madde), Senaryo. Zor türler (Kanıtlı, İki doğru bir yalan, Sıralama) 2 puan, diğerleri 1 puan.
+- **Akış:** Uygulama soru türünü ve hedef kişiyi seçer (hedefler adil dağıtılır). Hedef cevabını gizlice girer. Telefon dolaşır, herkes gizlice tahmin girer. Açıklama ekranında hepsi birlikte görünür.
+- **Doğruluk:** İkisinden biri, İki doğru bir yalan ve Sıralama türlerinde uygulama otomatik kontrol eder. Sayı, Kanıtlı ve Kendine kaç verir türlerinde en yakın tahmin kazanır. Açık uçlu ve Senaryo türlerinde doğru bilenleri hedef kişi işaretler.
+- **Puan:** Doğru ya da en yakın olan sorunun puanını alır. Sıralamada tam doğru 2 puan. Hedef kişi, cevabını sadece 1-2 kişi bildiyse +1 alır (Sayı ve Kanıtlı türleri hariç).
+- **Pas:** Hedef kişi istediği kadar pas diyebilir, aynı hedefe yeni soru gelir.
+
+### Grubun en... (puansız)
+Soru havuzundan bir soru, 3-2-1 geri sayım, herkes birini işaret eder. Puan yok. En az 80 soru.
+
+### Gizli Noel Baba (puansız)
+- **Mini Games'te kura:** Telefon dolaşır, herkes kime hediye alacağını gizlice görür. Kimse kendine çıkmaz. Kura kaydedilir.
+- **Turnuvada:** Hediye açma sırası gösterilir. Puan yok.
+
+### Gizli kelime (bütün gün, ±1)
+- Turnuva ekranında her zaman erişilebilir bir düğme.
+- **Yakaladım:** Yakalayan ve yakalanan seçilir, grup onaylar. Doğruysa yakalanan −1, yakalayan +1. Yanlış suçlamada yakalayan −1.
+- **Gün sonu:** Herkes kelimesini fark ettirmeden kaç kez söylediğini bildirir, her biri için +1.
+
+### Kulaktan kulağa (sadece Mini Games, puansız)
+İlk kişi cümleyi kendisi yazar ya da "🎲 Rastgele cümle" düğmesine basar. Cümle gizlenir. Son kişi duyduğunu söyleyince "Orijinali göster".
+
+## 10. Görünüm
+
+- Adı **Aybo Party**. Her sayfanın altında "made by Aybo".
+- **Ana ekran simgesi (Ayberk'in kararı):** Sarı arka plan, önünde kırmızı-yeşil bir yılbaşı ağacı, altında "AYBO" yazısı.
+- **Genel arka plan (Ayberk'in kararı):** Uygulamanın içinde sarı. Tema yılbaşı, eğlenceli ve parti havasında.
+- **Yapımcının önerisi (diğer renkler ve ayrıntılar):**
+  - Renkler: sıcak sarı zemin `#FFC928`, aksiyon düğmeleri için yılbaşı kırmızısı `#D7262E`, doğru cevap ve puan için çam yeşili `#17804A`, yazılar için koyu kahve-siyah `#2A1A0C`, kartlar için krem-beyaz `#FFF8E6`.
+  - Yazı tipi: Başlıklarda kalın ve yuvarlak hatlı, parti afişi havasında bir yazı tipi (Lilita One), metinlerde kolay okunan Nunito.
+  - Kartlar ve düğmeler kalın koyu kenarlı ve hafif gölgeli, çıkartma (sticker) gibi. Düğmeler en az 44 piksel yüksekliğinde.
+  - Ana sayfanın üstünde renkli yılbaşı ışık zinciri.
+  - Puan kazanınca kısa konfeti patlaması.
+  - Perde ekranı tam ekran kırmızı. Şarkıyı Bil'de "Çalıyor" ekranı yeşil ve üzerinde hareket eden müzik çubukları var.
+  - Tek bir parti teması kullanılır, karanlık mod yok.
+
+## 11. Yapımcıya bırakılanlar
+
+Görsel tasarımın ayrıntıları, kod yapısı, soru ve kart metinlerinin yazımı (yukarıdaki sayılara ve türlere uygun olarak), gizli ekranların geçiş animasyonları.
