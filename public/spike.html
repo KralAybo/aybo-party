@@ -49,7 +49,7 @@ $('load').onclick = async () => {
   $('info').textContent = 'Yükleniyor...';
   try {
     const id = encodeURIComponent($('url').value.trim());
-    const res = await fetch('/.netlify/functions/playlist?id=' + id);
+    const res = await fetch('/api/playlist?id=' + id);
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'HATA');
     tracks = data.tracks;
