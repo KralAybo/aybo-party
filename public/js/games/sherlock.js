@@ -2,7 +2,7 @@ import { h, clear, curtain, sheet, confirmSheet, nameOf, toast } from '../ui.js'
 import { fairOrder } from '../util.js';
 import { SHERLOCK } from '../data/sherlock.js';
 import { AYBO_LOCKED, AYBO_COUNT } from '../data/aybo-locked.js';
-import { unlock } from '../locked.js';
+import { unlockAny } from '../locked.js';
 
 
 export function mount(root, ctx) {
@@ -38,7 +38,7 @@ export function mount(root, ctx) {
       e.preventDefault();
       if (!inp.value.trim()) { err.textContent = 'Şifreyi yaz.'; return; }
       btn.disabled = true; btn.textContent = 'Açılıyor...';
-      const text = await unlock(inp.value, AYBO_LOCKED);
+      const text = await unlockAny(inp.value, AYBO_LOCKED);
       btn.disabled = false; btn.textContent = 'Kilidi aç';
       if (text === null) { err.textContent = 'Şifre yanlış.'; inp.select(); return; }
       start(pick(JSON.parse(text), 'usedA')); // nothing kept: the next story asks again
@@ -46,7 +46,7 @@ export function mount(root, ctx) {
     h('h3', {}, '🔒 Aybo\'nun hikâyeleri'),
     h('p', {}, 'Bu bölüm şifreli. Şifreyi bilmiyorsanız rastgele hikâyelerle devam edin.'),
     h('p', { class: 'muted' }, 'Şifre her hikâye için yeniden sorulur. Sadece bu hikâye açılacak.'),
-    h('p', { class: 'chip', style: 'display:inline-block' }, 'İpucu: Kuğunun Rengi'),
+    h('p', { class: 'chip', style: 'display:inline-block' }, 'İpucu: Bir İskambil Kartı'),
     inp, err, btn,
     h('button', { class: 'block cream small', type: 'button', onclick: lobby }, 'Vazgeç, rastgele hikâyelere dön')));
     inp.focus();

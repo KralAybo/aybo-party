@@ -3,7 +3,7 @@ const ITER = 250000;
 const enc = new TextEncoder();
 const b64 = (u8) => btoa(String.fromCharCode(...u8));
 const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
-const norm = (pw) => String(pw ?? '').trim().toLocaleLowerCase('tr').replace(/ı/g, 'i');
+const norm = (pw) => String(pw ?? '').trim().replace(/\s+/g, ' ').toLocaleLowerCase('tr').replace(/ı/g, 'i');
 
 async function keyFor(password, salt) {
   const base = await crypto.subtle.importKey('raw', enc.encode(norm(password)), 'PBKDF2', false, ['deriveKey']);
@@ -27,4 +27,13 @@ export async function unlock(password, box) {
   } catch {
     return null;
   }
+}
+
+// Several boxes hold the same text under different accepted spellings; any one opens it.
+export async function unlockAny(password, boxes) {
+  for (const box of [].concat(boxes)) {
+    const text = await unlock(password, box);
+    if (text !== null) return text;
+  }
+  return null;
 }

@@ -32,7 +32,7 @@ test('Group questions 80+, sentence lists filled', () => {
 
 import { SHERLOCK } from '../public/js/data/sherlock.js';
 import { AYBO_LOCKED, AYBO_COUNT } from '../public/js/data/aybo-locked.js';
-import { lock, unlock } from '../public/js/locked.js';
+import { lock, unlock, unlockAny } from '../public/js/locked.js';
 import { readFileSync } from 'node:fs';
 
 test('Sherlock: 40+ random stories with clue and solution', () => {
@@ -49,6 +49,6 @@ test('Lock: right password opens, wrong password does not', async () => {
 test("Aybo's stories are locked: no plain text in the shipped file", async () => {
   const src = readFileSync(new URL('../public/js/data/aybo-locked.js', import.meta.url), 'utf8');
   for (const w of ['denizaltı', 'Martı', 'limonata', 'radyo', 'cambaz']) assert.equal(src.includes(w), false, w);
-  assert.equal(await unlock('yanlis-sifre', AYBO_LOCKED), null);
+  assert.equal(await unlockAny('yanlis-sifre', AYBO_LOCKED), null);
   assert.ok(AYBO_COUNT >= 9);
 });
