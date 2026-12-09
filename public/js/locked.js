@@ -3,7 +3,8 @@ const ITER = 250000;
 const enc = new TextEncoder();
 const b64 = (u8) => btoa(String.fromCharCode(...u8));
 const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
-const norm = (pw) => String(pw ?? '').trim().replace(/\s+/g, ' ').toLocaleLowerCase('tr').replace(/ı/g, 'i');
+// Case, spaces and İ/I do not matter when comparing passwords.
+const norm = (pw) => String(pw ?? '').replace(/\s+/g, '').toLocaleLowerCase('tr').replace(/ı/g, 'i');
 
 async function keyFor(password, salt) {
   const base = await crypto.subtle.importKey('raw', enc.encode(norm(password)), 'PBKDF2', false, ['deriveKey']);
