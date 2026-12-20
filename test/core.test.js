@@ -161,3 +161,39 @@ test('Tabu team turns alternate teams, rotate narrators, phone held by the other
   assert.deepEqual(t.map((x) => x.narrator), ['a', 'c', 'b', 'd', 'a', 'e']);
   for (const x of t) assert.ok((x.team === 'red' ? ['c', 'd', 'e'] : ['a', 'b']).includes(x.holder));
 });
+
+test('Tanıyoruz plan: dream + B sınıfı in turns 2-5 once each, no specials', async () => {
+  const { buildPlan } = await import('../public/js/games/taniyoruz.js');
+  const ps = ['Ayberk', 'Emir', 'Yiğit', 'Can'].map((n, i) => ({ id: 'p' + i, name: n }));
+  for (let k = 0; k < 50; k++) {
+    const { script } = buildPlan(ps);
+    const entries = Object.entries(script);
+    assert.deepEqual(entries.map(([, v]) => v).sort(), ['bsinif', 'dream']);
+    for (const [i] of entries) assert.ok(+i >= 1 && +i <= 4, i);
+  }
+});
+
+test('Tanıyoruz plan: Atmaca and Mehmet Ali get their fixed question as their 2nd, early', async () => {
+  const { buildPlan, SPECIAL } = await import('../public/js/games/taniyoruz.js');
+  for (const names of [['ATMACA', 'mehmet ali', 'Emir', 'Can'], ['Ayberk', 'atmaca', 'Yiğit'], ['Memo', 'Emir', 'Can', 'Yiğit', 'Ayberk']]) {
+    const ps = names.map((n, i) => ({ id: 'p' + i, name: n }));
+    for (let k = 0; k < 30; k++) {
+      const { targets, script } = buildPlan(ps);
+      const kinds = Object.values(script);
+      assert.equal(kinds.filter((x) => x === 'dream').length, 1);
+      assert.equal(kinds.filter((x) => x.startsWith('bsinif')).length, 1);
+      for (const [i, sk] of Object.entries(script)) {
+        if (sk === 'bsinifAtmaca' || sk === 'mali') {
+          const who = targets[+i];
+          assert.equal(targets.slice(0, +i).filter((t) => t === who).length, 1, 'is 2nd question of that player');
+          assert.ok(+i <= 6, `turn ${+i + 1}`);
+        }
+        if (sk === 'bsinifAtmaca') assert.equal(ps.find((p) => p.id === targets[+i]).name.toLowerCase(), 'atmaca');
+      }
+      for (let i = 1; i < 12; i++) assert.notEqual(targets[i], targets[i - 1]);
+    }
+  }
+  assert.equal(SPECIAL.bsinifAtmaca.noPass, true);
+  assert.ok(SPECIAL.bsinifAtmaca.text.includes('Renata hariç'));
+  assert.ok(!SPECIAL.bsinif.text.includes('Renata'));
+});

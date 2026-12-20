@@ -8,7 +8,7 @@ const MANUAL = new Set(['acik', 'senaryo']);
 const norm = (s) => String(s).trim().toLocaleLowerCase('tr');
 
 // Renders an answer form for one question type; resolves with the value.
-function answerForm(root, q, { title, statements }) {
+function answerForm(root, q, { title, statements, accept }) {
   return new Promise((resolve) => {
     const card = h('div', { class: 'card' }, h('h3', {}, title), h('p', { class: 'disp', style: 'font-size:22px' }, q.text));
     const err = h('p', { class: 'err', role: 'alert' });
@@ -55,11 +55,55 @@ function answerForm(root, q, { title, statements }) {
       const ta = h('textarea', { placeholder: 'Cevap', maxlength: 200 });
       card.append(ta, err, h('button', { class: 'block pine', onclick: () => {
         if (!ta.value.trim()) { err.textContent = 'Bir şey yaz.'; return; }
+        if (accept && !accept.includes(key(ta.value))) { err.textContent = 'Doğruyu söyle 😏 Bu cevap kabul edilmiyor.'; return; }
         resolve(ta.value.trim());
       } }, 'Kaydet'));
     }
     clear(root).append(card);
   });
+}
+
+// Names and answers compare without case, spaces or İ/I differences.
+const key = (s) => String(s ?? '').replace(/\s+/g, '').toLocaleLowerCase('tr').replace(/ı/g, 'i');
+const ATMACA = ['atmaca'];
+const MALI = ['mali', 'mehmet', 'mehmetali', 'memo'];
+
+export const SPECIAL = {
+  dream: { id: 'dream', type: 'acik', points: 1, text: '{ad}, gerçekleşmesi en zor olan hayalin ne?' },
+  bsinif: { id: 'bsinif', type: 'acik', points: 1, text: '{ad}, B sınıfından biriyle çıkacak olsaydın o kim olurdu?' },
+  bsinifAtmaca: {
+    id: 'bsinif', type: 'acik', points: 1, noPass: true,
+    text: '{ad}, B sınıfından biriyle çıkacak olsaydın o kim olurdu? (Renata hariç)',
+    accept: ['elif', 'elifirem', 'ece', 'sahra', 'sahraece'],
+  },
+  mali: { id: 'mali', type: 'acik', points: 1, noPass: true, text: '{ad}, kız olsan aramızdan kimle sevgili olurdun?' },
+};
+
+// Turn order plus the fixed questions. Special players go first in the first two rounds,
+// so their 2nd question lands early. The other fixed questions take random slots among turns 2-5.
+export function buildPlan(players, rng = Math.random) {
+  const ids = players.map((p) => p.id);
+  const atmaca = players.find((p) => ATMACA.includes(key(p.name)))?.id || null;
+  const mali = players.find((p) => p.id !== atmaca && MALI.includes(key(p.name)))?.id || null;
+  const specials = [atmaca, mali].filter(Boolean);
+  let targets;
+  if (specials.length) {
+    const others = ids.filter((id) => !specials.includes(id));
+    targets = [...specials, ...shuffle(others, rng), ...specials, ...shuffle(others, rng)];
+    const rest = fairOrder(ids, 18, rng);
+    if (rest[0] === targets[targets.length - 1] && rest.length > 1) [rest[0], rest[1]] = [rest[1], rest[0]];
+    targets.push(...rest);
+  } else {
+    targets = fairOrder(ids, 20, rng);
+  }
+  const script = {};
+  const second = (id) => targets.indexOf(id, targets.indexOf(id) + 1);
+  if (atmaca) script[second(atmaca)] = 'bsinifAtmaca';
+  if (mali) script[second(mali)] = 'mali';
+  const slots = shuffle([1, 2, 3, 4].filter((i) => !(i in script)), rng);
+  script[slots[0]] = 'dream';
+  if (!atmaca) script[slots[1]] = 'bsinif';
+  return { targets, script };
 }
 
 const show = (q, v, statements) => {
@@ -70,7 +114,12 @@ const show = (q, v, statements) => {
 
 export function mount(root, ctx) {
   const ps = ctx.players;
-  const st = ctx.progress || { sc: zeroScores(ps), targets: fairOrder(ps.map((p) => p.id), 20), turn: 0, deck: shuffle(SORULAR.map((_, i) => i)), pos: 0 };
+  const st = ctx.progress || (() => {
+    const plan = buildPlan(ps);
+    return { sc: zeroScores(ps), targets: plan.targets, script: plan.script, scriptDone: [], turn: 0, deck: shuffle(SORULAR.map((_, i) => i)), pos: 0 };
+  })();
+  st.script ||= {};
+  st.scriptDone ||= [];
   const save = () => ctx.save(st);
   const draw = () => {
     if (st.pos >= st.deck.length) { st.deck = shuffle(SORULAR.map((_, i) => i)); st.pos = 0; }
@@ -79,7 +128,9 @@ export function mount(root, ctx) {
 
   const lobby = () => {
     const target = st.targets[st.turn % st.targets.length];
-    const q = draw();
+    const sk = st.script[st.turn];
+    let q;
+    if (sk && !st.scriptDone.includes(st.turn)) { q = SPECIAL[sk]; st.scriptDone.push(st.turn); } else q = draw();
     save();
     const tName = nameOf(ps, target);
     clear(root).append(
@@ -89,7 +140,7 @@ export function mount(root, ctx) {
         h('p', { class: 'muted', style: 'margin-top:10px' }, `Soru ${tName} için`),
         h('p', { class: 'disp', style: 'font-size:26px' }, q.text.replaceAll('{ad}', tName))),
       h('button', { class: 'block pine', onclick: () => run(target, { ...q, text: q.text.replaceAll('{ad}', tName) }) }, 'Başla'),
-      h('button', { class: 'block sun small', onclick: lobby }, `Pas (${tName} başka soru alır)`),
+      q.noPass ? h('p', { class: 'center muted' }, 'Bu soruda pas yok 😏') : h('button', { class: 'block sun small', onclick: lobby }, `Pas (${tName} başka soru alır)`),
       finishBtn(ctx, () => st.sc),
     );
   };
@@ -99,7 +150,7 @@ export function mount(root, ctx) {
     if (q.type !== 'kanitli') {
       clear(root);
       await curtain(nameOf(ps, target), 'Kendi cevabını gizlice gir.');
-      const a = await answerForm(root, q, { title: 'Senin cevabın' });
+      const a = await answerForm(root, q, { title: 'Senin cevabın', accept: q.accept });
       if (q.type === 'ikidogru') { statements = a.statements; truth = a.lie; } else truth = a;
     }
     const guesses = {};
