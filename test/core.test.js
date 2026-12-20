@@ -197,3 +197,14 @@ test('Tanıyoruz plan: Atmaca and Mehmet Ali get their fixed question as their 2
   assert.ok(SPECIAL.bsinifAtmaca.text.includes('Renata hariç'));
   assert.ok(!SPECIAL.bsinif.text.includes('Renata'));
 });
+
+test('Tabu: equal-turns rule, target 20, pass costs', async () => {
+  const { teamWinner, passCost, TARGET } = await import('../public/js/games/tabu.js');
+  assert.equal(TARGET, 20);
+  assert.equal(teamWinner({ red: 21, green: 10 }, 5), null, 'green still gets its turn');
+  assert.equal(teamWinner({ red: 21, green: 23 }, 6), 'green', 'second team can overtake');
+  assert.equal(teamWinner({ red: 21, green: 18 }, 6), 'red');
+  assert.equal(teamWinner({ red: 22, green: 22 }, 6), null, 'tie plays on');
+  assert.equal(teamWinner({ red: 19, green: 15 }, 6), null, 'nobody at target');
+  assert.deepEqual([0, 1, 2, 3, 4, 5].map(passCost), [0, 0, 0, -1, -1, -1]);
+});
