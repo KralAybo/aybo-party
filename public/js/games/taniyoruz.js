@@ -76,7 +76,7 @@ export const SPECIAL = {
     text: '{ad}, B sınıfından biriyle çıkacak olsaydın o kim olurdu? (Renata hariç)',
     accept: ['elif', 'elifirem', 'ece', 'sahra', 'sahraece'],
   },
-  mali: { id: 'mali', type: 'acik', points: 1, noPass: true, text: '{ad}, kız olsan aramızdan kimle sevgili olurdun?' },
+  mali: { id: 'mali', type: 'acik', points: 1, noPass: true, text: '{ad}, kız olsan ACAL'dan kimle sevgili olurdun?' },
 };
 
 // Turn order plus the fixed questions. Special players go first in the first two rounds,
