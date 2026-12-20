@@ -62,12 +62,12 @@ export async function djEntry(root, players) {
   const songs = [];
   for (const p of players) {
     clear(root).append(h('p', { class: 'center muted' }, 'Sıradaki kişiye ver...'));
-    await curtain(p.name, `${DJ_PER_PLAYER} şarkını gizlice yaz. Sadece gerçekten dinlediğin şarkılar!`);
+    await curtain(p.name, `${DJ_PER_PLAYER} şarkını gizlice yaz. 2026'da en çok dinlediğin şarkılar içinden olmalı!`);
     const fields = [];
     for (let i = 1; i <= DJ_PER_PLAYER; i++) {
       fields.push({ label: `${i}. şarkı`, placeholder: 'Şarkı adı' }, { placeholder: 'Sanatçı' });
     }
-    const vals = await askInputs(root, { title: `${p.name}, şarkıların`, fields, submit: 'Bitti, gizle' });
+    const vals = await askInputs(root, { title: `${p.name}, şarkıların`, note: "2026'da en çok dinlediğin şarkılar içinden olmalı.", fields, submit: 'Bitti, gizle' });
     for (let i = 0; i < vals.length; i += 2) songs.push({ id: uid(), title: vals[i], artist: vals[i + 1], ownerId: p.id });
   }
   clear(root);

@@ -70,7 +70,7 @@ made by Aybo
 ```
 
 - **Mini Games:** Tabu, Tek kelime hikâye, Bu şarkıyı kim ekledi?, Şarkıyı Bil, Birbirimizi ne kadar tanıyoruz?, Grubun en..., Gizli kelime, Gizli Noel Baba (kura), Kulaktan kulağa. Turnuva dışında açıldığında hazırlık o oyunun içinde yapılır ve puan genel tabloya yazılmaz.
-- **Oyun Fikirleri:** Bowling, Karaoke. Kısa açıklama ve kural. *(Claude'un kararı: canlı oynanan iki etkinlik buraya kondu, turnuvada ise puan giriş ekranları vardır.)*
+- **Oyun Fikirleri:** Bowling. Kısa açıklama ve kural. *(Claude'un kararı: canlı oynanan iki etkinlik buraya kondu, turnuvada ise puan giriş ekranları vardır.)*
 - **Ana ekrana ekleme rehberi:** Uygulama linkten (WhatsApp vb.) web'de açılır. Ana sayfada "📲 Ana ekrana ekle" kartı adım adım rehber gösterir: (1) link başka bir uygulamanın içinde açıldıysa önce "Safari'de aç", (2) Paylaş düğmesi, (3) "Ana Ekrana Ekle", (4) "Ekle". iPhone'da Safari'de, uygulama ana ekrandan açılmamışsa (`navigator.standalone` false) kart en üstte görünür; ana ekrandan açılınca gizlenir. Android için kısa not: Chrome menüsü → "Ana ekrana ekle".
 - Her oyunda **❓** düğmesi kuralları gösterir. Oyun başlarken kısa kural ekranı açılır. Puansız oyunlarda bu ekranda "Bu etkinlik puansızdır" yazar.
 
@@ -144,7 +144,11 @@ Uygulama rastgele bir başlangıç cümlesi ve konuşma sırasını gösterir. P
 - Telefonu tutan kişi işaretler: **İsmi ilk bilen** +1, **sanatçıyı ilk bilen** +1.
 - "Cevabı göster" ile kapak kalkar, şarkı adı ve sanatçı görünür. Sonraki şarkı.
 
-### Karaoke (puanlı, Oyun Fikirleri)
+### Karaoke (puanlı, Mini Games'te de var)
+- Sırası gelen kişiye ortak şarkı havuzundan rastgele tek bir şarkı çıkar. Herkes kabul ederse "Pas: yeni şarkı" ile yenisi verilir (sınırsız). İstenirse kişi kendi şarkısını elle yazar.
+- Puanlama açık: diğerleri tek ekranda, herkesin gördüğü şekilde 1-10 puan verir; sonra kimin kaç verdiği listelenir.
+- Mini Games'te oyundan önce playlist linkleriyle havuz kurulur (Şarkıyı Bil ile aynı havuz).
+- Eski kurallar (değişti):
 - Sıra uygulamadan. Söyleyecek kişinin şarkısını diğerleri seçer.
 - **Öneri listesi:** Ortak şarkı havuzundan karıştırılmış 10 şarkı tek ekranda gösterilir. "🔄 Yeni öner" ile 10 yeni rastgele şarkı gelir. Şarkı listeden dokunarak seçilir ya da elle yazılır. Şarkıyı Bil'de çıkmış şarkılar da önerilebilir. Havuz boşsa (örneğin Mini Games'te linksiz açıldığında) sadece elle yazma vardır.
 - Performanstan sonra telefon dolaşır, diğerleri gizlice 1-10 puan verir. Ortalamaya göre sıralama yapılır.

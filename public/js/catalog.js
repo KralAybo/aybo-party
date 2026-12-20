@@ -53,13 +53,13 @@ export const CATALOG = {
     ],
   },
   karaoke: {
-    desc: 'Şarkını diğerleri seçer, performansına gizli puan verilir.',
-    title: 'Karaoke', emoji: '🎤', scored: true, phone: false,
+    title: 'Karaoke', emoji: '🎤', scored: true, phone: true,
+    desc: 'Havuzdan sana rastgele şarkı çıkar, performansına herkes açıkça puan verir.',
     rules: [
-      'Sıra uygulamadan gelir. Söyleyecek kişinin şarkısını diğerleri seçer.',
-      'Öneri listesinden seçebilir ya da elle yazabilirsiniz.',
-      'Performanstan sonra telefon dolaşır, diğerleri gizlice 1-10 puan verir.',
-      'Şarkıyı yarıda bırakan −1. Sıralama ortalamaya göre.',
+      'Sıra uygulamadan gelir. Sırası gelen kişiye playlist havuzundan rastgele bir şarkı çıkar.',
+      'Herkes kabul ederse pas geçilir ve yeni şarkı verilir. Pas istendiği kadar yapılabilir.',
+      'Performanstan sonra diğerleri tek ekranda, herkesin göreceği şekilde 1-10 puan verir.',
+      'Şarkıyı yarıda bırakan −1. Sıralama ortalama puana göre.',
     ],
   },
   taniyoruz: {
@@ -120,5 +120,5 @@ export const CATALOG = {
   },
 };
 
-export const MINI_GAMES = ['tabu', 'sarkiyi-bil', 'dj', 'taniyoruz', 'grubun-en', 'sherlock', 'hikaye', 'kulaktan', 'gizli-kelime', 'noel-baba'];
-export const IDEAS = ['bowling', 'karaoke'];
+export const MINI_GAMES = ['tabu', 'sarkiyi-bil', 'karaoke', 'dj', 'taniyoruz', 'grubun-en', 'sherlock', 'hikaye', 'kulaktan', 'gizli-kelime', 'noel-baba'];
+export const IDEAS = ['bowling'];
