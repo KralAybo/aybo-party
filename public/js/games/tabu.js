@@ -3,7 +3,7 @@ import { fairOrder, shuffle } from '../util.js';
 import { TABU } from '../data/tabu.js';
 import { validTeams } from '../setup-validate.js';
 import { TEAM_NAMES } from '../steps.js';
-import { zeroScores, scoreStrip, finishBtn } from './common.js';
+import { zeroScores, scoreStrip, finishBtn, isLive } from './common.js';
 
 const ROUND = 60;
 export const TARGET = 20;
@@ -54,6 +54,7 @@ export function mount(root, ctx) {
   // Scoreboard: red top-left, green top-right, target in the middle.
   const board = () => {
     if (!teams) return scoreStrip(ps, st.sc);
+    if (isLive()) scoreStrip(ps, raw()); // feed the tournament bar; the team board stays below it
     const side = (k) => h('div', { style: `flex:1;text-align:${k === 'red' ? 'left' : 'right'}` },
       h('div', { style: 'font-weight:800;font-size:15px' }, TEAM_NAMES[k]),
       h('div', { class: 'disp', style: `font-size:40px;color:var(--${k === 'red' ? 'red' : 'pine'})` }, String(st.team[k])));

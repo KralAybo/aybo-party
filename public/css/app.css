@@ -83,3 +83,4 @@ label{display:block;font-weight:700;margin:10px 0 4px}
 .livebar .chip{font-size:12px;padding:2px 9px;border-width:1.5px;flex:none}
 .livebar .chip.lead{background:var(--pine);color:var(--cream)}
 .livebar .plus{opacity:.8;font-weight:700}
+.livebar>:first-child{margin-left:auto}.livebar>:last-child{margin-right:auto}

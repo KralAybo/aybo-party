@@ -135,8 +135,7 @@ function playScreen(root, { store, go }) {
   const t = store.get().tournament;
   const id = t.sequence[t.index];
   const stage = h('div');
-  const teamGame = id === 'tabu' && validTeams(t.players, t.setup.tabuTeams);
-  root.append(topBar(store, go, { live: true, hideBar: teamGame }), h('div', { class: 'row', style: 'margin-top:10px' },
+  root.append(topBar(store, go, { live: true }), h('div', { class: 'row', style: 'margin-top:10px' },
     h('h2', { style: 'flex:1' }, `${CATALOG[id].emoji} ${CATALOG[id].title}`),
     h('button', { class: 'icon sun', 'aria-label': 'Nasıl oynanır', onclick: () => rulesSheet(id) }, '?')), stage);
   GAMES[id].mount(stage, {

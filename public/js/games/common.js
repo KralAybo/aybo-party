@@ -6,6 +6,7 @@ export const zeroScores = (players) => Object.fromEntries(players.map((p) => [p.
 // games keep calling scoreStrip() and the bar is fed the current raw scores.
 let live = null;
 export const setLive = (fn) => { live = fn; };
+export const isLive = () => !!live;
 
 export function scoreStrip(players, sc) {
   if (live) { live(sc); return h('span', { hidden: true }); }

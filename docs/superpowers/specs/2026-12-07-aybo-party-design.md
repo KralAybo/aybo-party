@@ -108,7 +108,7 @@ Hazırlık tamamlanmadan "Başlat" pasif kalır. Eksik adım ekranda gösterilir
 - Gizli kelime puanları doğrudan ±1 olarak eklenir.
 - **Joker:** Herkesin turnuvada bir jokeri var. Puanlı bir etkinlik başlamadan bildirilir ve o etkinlikteki sıralama puanını iki katına çıkarır.
 - **Genel tablo** her an açılabilir.
-- **Canlı sıralama şeridi:** Turnuvanın bütün ekranlarında (takımlı Tabu hariç) üstte küçük, sabit bir şerit turnuva sıralamasını gösterir. Oynanan oyunun anlık sıralama puanı (joker dahil) "(+n)" olarak eklenir, kimse öne geçmemişken gösterilmez. Mini Games'te aynı yerde o oyunun bireysel puanları görünür.
+- **Canlı sıralama şeridi:** Turnuvanın bütün ekranlarında üstte ortada küçük, sabit bir şerit (takımlı Tabu'da takım skor tablosunun üstünde) turnuva sıralamasını gösterir. Oynanan oyunun anlık sıralama puanı (joker dahil) "(+n)" olarak eklenir, kimse öne geçmemişken gösterilmez. Mini Games'te aynı yerde o oyunun bireysel puanları görünür.
 - **Final ekranı:** Şampiyon ve sonuncu gösterilir. Genel puanda eşitlik varsa ekranda kafa kafaya tek tur Tabu ya da taş-kâğıt-makas önerilir, kazanan elle seçilir.
 - **Ceza:** Hazırlıkta belirlenen ceza. Turnuva başlarken ve final ekranında gösterilir, turnuva boyunca kilitlidir.
 
