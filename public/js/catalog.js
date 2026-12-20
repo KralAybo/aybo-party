@@ -20,7 +20,7 @@ export const CATALOG = {
       'İki takım (🔴 Kırmızı, 🟢 Yeşil) sırayla anlatır, her tur 60 saniye. Takımlar hazırlıkta kurulur.',
       'Telefonu karşı takımdan biri tutar: ekranı anlatıcıya gösterir, tabu yaparsa yakalar ve düğmelere o basar.',
       'Kartın üstündeki kelimeyi, altındaki 5 yasak kelimeyi kullanmadan anlat. Kendi takımın tahmin eder.',
-      'Bildi: takım +1. Tabu ya da Pas: takım −1. Takımın puanı takımdaki herkese yazılır.',
+      'Bildi: takım +1. Tabu ya da Pas: takım −1. Her anlatıcının turda en fazla 3 pas hakkı var. Takımın puanı takımdaki herkese yazılır.',
       '4 kişiden az oyuncu varsa takımsız oynanır: bilen +1, anlatan +1, tabu ya da pas anlatana −1.',
       'İstediğiniz kadar tur oynayın, sonra Bitir.',
     ],

@@ -123,7 +123,7 @@ Her oyuncunun toplam skoru girilir. İsteğe bağlı ek puanlar ± düğmeleriyl
 ### Tabu (puanlı, takımlı)
 - Hazırlıkta (ve Mini Games'te oyundan önce) iki takım kurulur: 🔴 Kırmızı ve 🟢 Yeşil, her takımda en az 2 kişi, "Rastgele dağıt" seçeneği var. 4 kişiden azsa takımsız oynanır.
 - Takımlar sırayla anlatır, takım içinde anlatıcı sırayla değişir. Telefonu karşı takımdan biri (o da sırayla) tutar: ekranı anlatıcıya gösterir, tabuyu kontrol eder, düğmelere basar.
-- Bildi: takım +1. Tabu/Pas: takım −1. Ham puan olarak takımın toplamı takımdaki herkese yazılır.
+- Bildi: takım +1. Tabu/Pas: takım −1. Anlatıcı başına turda en fazla 3 pas. Ham puan olarak takımın toplamı takımdaki herkese yazılır.
 - Takımsız mod (eski kurallar):
 - Uygulamada Türkçe Tabu kartları bulunur: bir kelime ve 5 yasak kelime, en az 150 kart.
 - Anlatan sırayla değişir. 60 saniyelik süre.

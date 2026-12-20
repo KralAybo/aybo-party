@@ -6,6 +6,7 @@ import { TEAM_NAMES } from '../steps.js';
 import { zeroScores, scoreStrip, finishBtn } from './common.js';
 
 const ROUND = 60;
+const MAX_PASS = 3; // per narrator turn
 
 // Team turns alternate red/green; inside a team members take turns.
 // The phone is held by someone from the other team, also in turns.
@@ -78,6 +79,14 @@ export function mount(root, ctx) {
     const tm = timer(tEl, ROUND, end);
     ctx.onLeave?.(() => tm.stop());
     const minus = () => { if (teams) st.team[tr.team]--; else st.sc[tr.narrator]--; card = nextCard(); drawCard(); save(); };
+    let passLeft = MAX_PASS;
+    const passBtn = h('button', { class: 'cream', style: 'flex:1', onclick: () => {
+      if (passLeft <= 0) return;
+      passLeft--;
+      passBtn.textContent = `Pas (${passLeft})`;
+      passBtn.disabled = passLeft === 0;
+      minus();
+    } }, `Pas (${MAX_PASS})`);
     drawCard();
     clear(root).append(
       tEl,
@@ -93,7 +102,7 @@ export function mount(root, ctx) {
           got++; card = nextCard(); drawCard(); save();
         } }, '✓ Bildi'),
         h('button', { style: 'flex:1', onclick: minus }, '✗ Tabu'),
-        h('button', { class: 'cream', style: 'flex:1', onclick: minus }, 'Pas')),
+        passBtn),
       h('button', { class: 'block cream small', onclick: end }, 'Turu erken bitir'),
     );
   };
