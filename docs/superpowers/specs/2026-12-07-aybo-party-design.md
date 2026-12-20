@@ -145,7 +145,7 @@ Uygulama rastgele bir başlangıç cümlesi ve konuşma sırasını gösterir. P
 - "Cevabı göster" ile kapak kalkar, şarkı adı ve sanatçı görünür. Sonraki şarkı.
 
 ### Karaoke (puanlı, Mini Games'te de var)
-- Sırası gelen kişiye ortak şarkı havuzundan rastgele tek bir şarkı çıkar. Herkes kabul ederse "Pas: yeni şarkı" ile yenisi verilir (sınırsız). İstenirse kişi kendi şarkısını elle yazar.
+- Sırası gelen kişiye ortak şarkı havuzundan rastgele tek bir şarkı çıkar. "Pas: yeni şarkı" ile onay sormadan yenisi verilir (sınırsız). İstenirse kişi kendi şarkısını elle yazar.
 - Puanlama açık: diğerleri tek ekranda, herkesin gördüğü şekilde 1-10 puan verir; sonra kimin kaç verdiği listelenir.
 - Mini Games'te oyundan önce playlist linkleriyle havuz kurulur (Şarkıyı Bil ile aynı havuz).
 - Eski kurallar (değişti):

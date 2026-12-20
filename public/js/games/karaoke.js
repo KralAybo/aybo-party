@@ -1,4 +1,4 @@
-import { h, clear, nameOf, confetti, confirmSheet } from '../ui.js';
+import { h, clear, nameOf, confetti } from '../ui.js';
 import { fairOrder } from '../util.js';
 import { zeroScores, scoreStrip, finishBtn } from './common.js';
 
@@ -41,8 +41,7 @@ export function mount(root, ctx) {
         h('p', {}, 'Sahnede'),
         h('p', { class: 'big' }, nameOf(ps, singer)),
         songEl,
-        pool.length ? h('button', { class: 'sun small', onclick: async () => {
-          if (!(await confirmSheet('Herkes pas geçilmesini kabul ediyor mu?', 'Evet, yeni şarkı'))) return;
+        pool.length ? h('button', { class: 'sun small', onclick: () => {
           song = nextSong(); st.cur = { turn: st.turn, song }; save(); drawSong();
         } }, '🔄 Pas: yeni şarkı') : null),
       h('div', { class: 'card' },

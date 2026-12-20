@@ -57,7 +57,7 @@ export const CATALOG = {
     desc: 'Havuzdan sana rastgele şarkı çıkar, performansına herkes açıkça puan verir.',
     rules: [
       'Sıra uygulamadan gelir. Sırası gelen kişiye playlist havuzundan rastgele bir şarkı çıkar.',
-      'Herkes kabul ederse pas geçilir ve yeni şarkı verilir. Pas istendiği kadar yapılabilir.',
+      'Pas\'a basınca yeni şarkı verilir. Pas istendiği kadar yapılabilir.',
       'Performanstan sonra diğerleri tek ekranda, herkesin göreceği şekilde 1-10 puan verir.',
       'Şarkıyı yarıda bırakan −1. Sıralama ortalama puana göre.',
     ],
