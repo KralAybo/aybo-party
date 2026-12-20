@@ -78,3 +78,8 @@ label{display:block;font-weight:700;margin:10px 0 4px}
 .seg button{margin:0}
 .pill-pick button{margin:4px 4px 0 0}
 .pill-pick button.sel{background:var(--pine)}
+.livebar{position:sticky;top:0;z-index:5;display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;white-space:nowrap;background:var(--sun);padding:6px 0;margin:2px 0 4px;font-size:12px}
+.livebar::-webkit-scrollbar{display:none}
+.livebar .chip{font-size:12px;padding:2px 9px;border-width:1.5px;flex:none}
+.livebar .chip.lead{background:var(--pine);color:var(--cream)}
+.livebar .plus{opacity:.8;font-weight:700}

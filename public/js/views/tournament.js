@@ -2,9 +2,11 @@ import { h, header, foot, clear, sheet, pickPlayer, confirmSheet, confetti, toas
 import { CATALOG, NIGHT } from '../catalog.js';
 import { setupStatus } from '../setup-validate.js';
 import { updateT } from '../tstate.js';
-import { standings, activityPoints, finalResult, rankingPoints } from '../scoring.js';
+import { standings, activityPoints, finalResult, rankingPoints, totals } from '../scoring.js';
 import { GAMES } from '../games/index.js';
 import { catchFlow } from '../catch.js';
+import { setLive } from '../games/common.js';
+import { validTeams } from '../setup-validate.js';
 
 const norm = (s) => String(s || '').trim().toLocaleLowerCase('tr');
 
@@ -15,12 +17,45 @@ export async function catchSheet(store) {
   updateT(store, (x) => { for (const [k, v] of Object.entries(delta)) x.wordScore[k] = (x.wordScore[k] || 0) + v; });
 }
 
-function topBar(store, go) {
-  return h('div', { class: 'row', style: 'justify-content:space-between' },
-    h('button', { class: 'small cream', onclick: () => go('ana') }, '⌂ Ana sayfa'),
-    h('div', {},
-      h('button', { class: 'small sun', onclick: () => go('tablo') }, 'Tablo'),
-      h('button', { class: 'small pine', onclick: () => catchSheet(store) }, '🤫 Yakaladım')));
+// Live tournament standings: finished activities plus the provisional ranking
+// points of the activity being played right now (joker included).
+export function liveStandings(t, id, raw) {
+  const tot = totals(t);
+  const plus = {};
+  const full = Object.fromEntries(t.players.map((p) => [p.id, raw?.[p.id] || 0]));
+  const differs = new Set(Object.values(full)).size > 1; // nothing to show before anyone pulls ahead
+  if (raw && id && CATALOG[id]?.scored && differs) {
+    const pts = rankingPoints(full);
+    for (const pid of t.results?.[id]?.joker || []) if (pid in pts) pts[pid] *= 2;
+    for (const p of t.players) { plus[p.id] = pts[p.id]; tot[p.id] += pts[p.id]; }
+  }
+  return t.players
+    .map((p) => ({ pid: p.id, name: p.name, total: tot[p.id], plus: plus[p.id] }))
+    .sort((a, b) => b.total - a.total)
+    .map((r, _, all) => ({ ...r, rank: 1 + all.filter((o) => o.total > r.total).length }));
+}
+
+function standingsBar(t, id, raw) {
+  return h('div', { class: 'livebar', 'aria-label': 'Turnuva sıralaması' }, h('span', {}, '🏆'),
+    liveStandings(t, id, raw).map((r) => h('span', { class: 'chip' + (r.rank === 1 ? ' lead' : '') },
+      `${r.rank}. ${r.name} ${r.total}`, r.plus != null ? h('span', { class: 'plus' }, ` (+${r.plus})`) : null)));
+}
+
+function topBar(store, go, { live = false, hideBar = false } = {}) {
+  const t = store.get().tournament;
+  const id = t.sequence[t.index];
+  const bar = h('div');
+  if (!hideBar) {
+    bar.append(standingsBar(t, null, null));
+    if (live) setLive((raw) => { bar.replaceChildren(standingsBar(store.get().tournament, id, raw)); });
+  }
+  return h('div', {},
+    h('div', { class: 'row', style: 'justify-content:space-between' },
+      h('button', { class: 'small cream', onclick: () => go('ana') }, '⌂ Ana sayfa'),
+      h('div', {},
+        h('button', { class: 'small sun', onclick: () => go('tablo') }, 'Tablo'),
+        h('button', { class: 'small pine', onclick: () => catchSheet(store) }, '🤫 Yakaladım'))),
+    bar);
 }
 
 function startScreen(root, { store, go }) {
@@ -100,7 +135,8 @@ function playScreen(root, { store, go }) {
   const t = store.get().tournament;
   const id = t.sequence[t.index];
   const stage = h('div');
-  root.append(topBar(store, go), h('div', { class: 'row', style: 'margin-top:10px' },
+  const teamGame = id === 'tabu' && validTeams(t.players, t.setup.tabuTeams);
+  root.append(topBar(store, go, { live: true, hideBar: teamGame }), h('div', { class: 'row', style: 'margin-top:10px' },
     h('h2', { style: 'flex:1' }, `${CATALOG[id].emoji} ${CATALOG[id].title}`),
     h('button', { class: 'icon sun', 'aria-label': 'Nasıl oynanır', onclick: () => rulesSheet(id) }, '?')), stage);
   GAMES[id].mount(stage, {

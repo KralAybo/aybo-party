@@ -208,3 +208,23 @@ test('Tabu: equal-turns rule, target 20, pass costs', async () => {
   assert.equal(teamWinner({ red: 19, green: 15 }, 6), null, 'nobody at target');
   assert.deepEqual([0, 1, 2, 3, 4, 5].map(passCost), [0, 0, 0, -1, -1, -1]);
 });
+
+test('Live standings add the current game provisional points (joker x2)', async () => {
+  const { liveStandings } = await import('../public/js/views/tournament.js');
+  const t = {
+    players, sequence: NIGHT, wordScore: {},
+    results: { bowling: { raw: { a: 100, b: 150, c: 90 }, joker: [] }, tabu: { raw: null, joker: ['c'] } },
+  };
+  const rows = liveStandings(t, 'tabu', { a: 1, b: 2, c: 5 });
+  const by = Object.fromEntries(rows.map((r) => [r.pid, r]));
+  assert.deepEqual([by.a.total, by.b.total, by.c.total], [2 + 1, 3 + 2, 1 + 6]);
+  assert.equal(by.c.plus, 6);
+  assert.equal(rows[0].pid, 'c');
+  assert.equal(liveStandings(t, 'grubun-en', { a: 9 })[0].plus, undefined);
+});
+
+test('Live standings show no provisional points while everyone is level', async () => {
+  const { liveStandings } = await import('../public/js/views/tournament.js');
+  const t = { players, sequence: NIGHT, wordScore: {}, results: { tabu: { raw: null, joker: [] } } };
+  for (const r of liveStandings(t, 'tabu', { a: 0, b: 0, c: 0 })) { assert.equal(r.plus, undefined); assert.equal(r.total, 0); }
+});
