@@ -1,4 +1,4 @@
-export const NIGHT = ['bowling', 'tabu', 'dj', 'sarkiyi-bil', 'karaoke', 'taniyoruz', 'grubun-en', 'sherlock', 'noel-baba'];
+export const NIGHT = ['bowling', 'tabu', 'sessiz-sinema', 'ayni-kelime', 'dj', 'sarkiyi-bil', 'karaoke', 'taniyoruz', 'grubun-en', 'sherlock', 'noel-baba'];
 
 export const AYBO_PENALTY = "Sonuncu, bir hafta boyunca WhatsApp, Instagram ve TikTok'ta birincinin seçtiği bir fotoğrafını profil fotoğrafı yapar. Süre dolmadan değiştirirse ceza baştan başlar.";
 
@@ -25,6 +25,30 @@ export const CATALOG = {
       'Takımın puanı takımdaki herkese yazılır. Ekranın sol üstünde Kırmızı, sağ üstünde Yeşil takımın puanı görünür.',
       '20 puana ilk ulaşan kazanır, ama eşit tur kuralı var: diğer takım aynı sayıda tur oynamadıysa son bir tur hakkı alır. Sonunda puanı yüksek olan kazanır, eşitlikte birer tur daha oynanır.',
       '4 kişiden az oyuncu varsa takımsız oynanır: bilen +1, anlatan +1, tabu −1, pas kuralları aynı.',
+    ],
+  },
+  'sessiz-sinema': {
+    desc: 'Takımlı sessiz sinema: karşı takımın seçtiği filmi, şarkıyı ya da ünlüyü konuşmadan anlat.',
+    title: 'Sessiz sinema', emoji: '🎭', scored: true, phone: true,
+    rules: [
+      'Takımlar Tabu ile aynı. Takımlar sırayla anlatır, her takım 6 tur oynar, her tur 90 saniye.',
+      'Telefonu karşı takımdan biri alır. Karşı takım kategori seçer (🎬 Film ve dizi, 🎵 Şarkı, ⭐ Ünlü kişi), uygulamanın önerisini alır ya da kategoriye uygun bir şeyi kendisi yazar. Anlatanın takımı bu sırada ekrana bakmaz.',
+      'Anlatıcı perdeyi açıp yalnız kendisi bakar, sonra konuşmadan, ses çıkarmadan anlatır. Dudakla kelime söylemek ve bir şeyi göstermek yasak, kelime sayısını parmakla gösterebilir.',
+      'Kendi takımı 90 saniyede bilirse takıma +1. Bilemezse ya da kural ihlali olursa puan yok. Düğmelere karşı takım basar.',
+      '6 tur sonunda puanı yüksek olan takım kazanır, eşitlikte birer tur daha oynanır. Takımın puanı takımdaki herkese yazılır.',
+      '4 kişiden az oyuncu varsa takımsız oynanır: herkes 3 kez anlatır, ne anlatacağını bir sonraki kişi seçer, bilen +1, anlatan +1.',
+    ],
+  },
+  'ayni-kelime': {
+    desc: 'Karşı takım bir kelime okur, 3-2-1 deyince takımın iki kişisi aynı kelimeyi söylerse puan.',
+    title: 'Aynı kelime', emoji: '🤝', scored: true, phone: true,
+    rules: [
+      'Takımlar Tabu ile aynı. Sıra takımlar arasında değişir, her takım 10 kelime oynar.',
+      'Telefonu karşı takımdan biri tutar, ekrandaki kelimeyi yüksek sesle okur ve 3-2-1 diye sayar (uygulamada da sayaç var).',
+      'Sırası gelen takımdan iki kişi 1’in sonunda akıllarına gelen ilk kelimeyi aynı anda söyler. 3 kişilik takımda ikililer sırayla değişir.',
+      'İkisi aynı kelimeyi söylerse takıma +1, farklıysa puan yok. Ekleri farklı olsa da (kar / karlar) aynı sayılır, karar telefonu tutanın.',
+      '10’ar kelime sonunda puanı yüksek olan takım kazanır, eşitlikte birer kelime daha oynanır. Takımın puanı takımdaki herkese yazılır.',
+      'Takımsız (2–3 kişi) oynanırsa ikililer sırayla oynar, aynı kelimeyi söyleyen ikilinin ikisi de +1 alır.',
     ],
   },
   hikaye: {
@@ -122,5 +146,5 @@ export const CATALOG = {
   },
 };
 
-export const MINI_GAMES = ['tabu', 'sarkiyi-bil', 'karaoke', 'dj', 'taniyoruz', 'grubun-en', 'sherlock', 'hikaye', 'kulaktan', 'gizli-kelime', 'noel-baba'];
+export const MINI_GAMES = ['tabu', 'sessiz-sinema', 'ayni-kelime', 'sarkiyi-bil', 'karaoke', 'dj', 'taniyoruz', 'grubun-en', 'sherlock', 'hikaye', 'kulaktan', 'gizli-kelime', 'noel-baba'];
 export const IDEAS = ['bowling'];

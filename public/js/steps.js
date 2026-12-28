@@ -194,8 +194,8 @@ export function teamsStep(root, players, initial = null) {
     };
     draw();
     clear(root).append(h('div', { class: 'card' },
-      h('h3', {}, 'Tabu takımları'),
-      h('p', { class: 'muted' }, 'Herkesi bir takıma koyun. Her takımda en az 2 kişi olmalı.'),
+      h('h3', {}, 'Takımlar'),
+      h('p', { class: 'muted' }, 'Tabu, Sessiz sinema ve Aynı kelime bu takımlarla oynanır. Herkesi bir takıma koyun, her takımda en az 2 kişi olmalı.'),
       h('button', { class: 'sun small', type: 'button', onclick: shuffleTeams }, '🎲 Rastgele dağıt'),
       box, err,
       h('button', { class: 'block pine', type: 'button', onclick: () => {

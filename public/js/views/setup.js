@@ -9,7 +9,7 @@ const STEPS = [
   { key: 'dj', title: 'Bu şarkıyı kim ekledi? şarkıları' },
   { key: 'pool', title: 'Şarkı havuzu (Şarkıyı Bil + Karaoke)' },
   { key: 'words', title: 'Gizli kelimeler' },
-  { key: 'tabu', title: 'Tabu takımları' },
+  { key: 'tabu', title: 'Takımlar' },
 ];
 
 export function setupView(root, ctx) {

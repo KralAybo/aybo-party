@@ -1,0 +1,77 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { fixedTurnsWinner } from '../public/js/games/common.js';
+import { soloTurns, PER_TEAM as SS_TURNS, ROUND } from '../public/js/games/sessiz-sinema.js';
+import { teamPairTurns, soloPairTurns, PER_TEAM as AK_TURNS } from '../public/js/games/ayni-kelime.js';
+import { SESSIZ } from '../public/js/data/sessiz.js';
+import { UYUM } from '../public/js/data/uyum.js';
+import { TABU } from '../public/js/data/tabu.js';
+import { CATALOG, NIGHT, MINI_GAMES } from '../public/js/catalog.js';
+import { GAMES } from '../public/js/games/index.js';
+import { publicFiles } from '../tools/sw-list.mjs';
+
+test('Sessiz sinema: 90 sn, 6 tur; Aynı kelime: 10 kelime', () => {
+  assert.equal(ROUND, 90); assert.equal(SS_TURNS, 6); assert.equal(AK_TURNS, 10);
+});
+
+test('fixedTurnsWinner: eşit tur ve eşitlik kuralı', () => {
+  assert.equal(fixedTurnsWinner({ red: 5, green: 3 }, 11, 6), null); // yeşil son turunu oynamadı
+  assert.equal(fixedTurnsWinner({ red: 5, green: 3 }, 12, 6), 'red');
+  assert.equal(fixedTurnsWinner({ red: 4, green: 4 }, 12, 6), null); // eşit: birer tur daha
+  assert.equal(fixedTurnsWinner({ red: 4, green: 5 }, 14, 6), 'green');
+  assert.equal(fixedTurnsWinner({ red: 9, green: 0 }, 10, 6), null);
+});
+
+test('Sessiz sinema takımsız: herkes 3 kez anlatır, kendini seçmez', () => {
+  const t = soloTurns(['a', 'b', 'c']);
+  assert.equal(t.length, 9);
+  for (const x of t) assert.notEqual(x.actor, x.chooser);
+  for (const id of ['a', 'b', 'c']) assert.equal(t.filter((x) => x.actor === id).length, 3);
+});
+
+test('Aynı kelime takımlı: iki kişi aynı takımdan, telefon karşı takımda', () => {
+  const teams = { red: ['a', 'b', 'e'], green: ['c', 'd'] };
+  const t = teamPairTurns(teams, 20);
+  for (const x of t) {
+    const other = x.team === 'red' ? 'green' : 'red';
+    assert.ok(x.pair.every((p) => teams[x.team].includes(p)));
+    assert.notEqual(x.pair[0], x.pair[1]);
+    assert.ok(teams[other].includes(x.holder));
+  }
+  assert.equal(t.filter((x) => x.team === 'red').length, 10);
+  // 3 kişilik takımda herkes tahmin eder
+  for (const id of ['a', 'b', 'e']) assert.ok(t.some((x) => x.pair.includes(id)));
+});
+
+test('Aynı kelime takımsız: 2 kişi 10 kelime, 3 kişide telefonu üçüncü kişi tutar', () => {
+  assert.equal(soloPairTurns(['a', 'b']).length, 10);
+  const t = soloPairTurns(['a', 'b', 'c']);
+  assert.equal(t.length, 12);
+  for (const x of t) assert.ok(!x.pair.includes(x.holder));
+});
+
+test('Veriler: kategoriler dolu, tekrarsız; Tabu pop kartları var', () => {
+  for (const k of ['film', 'sarki', 'unlu']) {
+    const it = SESSIZ[k].items;
+    assert.ok(it.length >= 50, k);
+    assert.equal(new Set(it).size, it.length, k);
+  }
+  assert.ok(UYUM.length >= 150);
+  assert.equal(new Set(UYUM).size, UYUM.length);
+  for (const w of ['Tarkan', 'Kurtlar Vadisi', 'Breaking Bad', 'Survivor']) assert.ok(TABU.some((c) => c.word === w), w);
+});
+
+test('Turnuva: Sessiz sinema Tabu’dan sonra, Aynı kelime ondan sonra; mini oyunlarda da var', () => {
+  assert.equal(NIGHT.indexOf('sessiz-sinema'), NIGHT.indexOf('tabu') + 1);
+  assert.equal(NIGHT.indexOf('ayni-kelime'), NIGHT.indexOf('sessiz-sinema') + 1);
+  for (const id of ['sessiz-sinema', 'ayni-kelime']) {
+    assert.ok(MINI_GAMES.includes(id)); assert.ok(CATALOG[id].scored); assert.equal(typeof GAMES[id].mount, 'function');
+  }
+});
+
+test('Çevrimdışı: sw.js public/ altındaki her dosyayı önbelleğe alır', () => {
+  const src = readFileSync(new URL('../public/sw.js', import.meta.url), 'utf8');
+  for (const f of publicFiles()) assert.ok(src.includes(`'${f}'`), `${f} eksik, node tools/sw-list.mjs çalıştır`);
+  assert.equal(readFileSync(new URL('../public/index.html', import.meta.url), 'utf8').includes('fonts.googleapis'), false);
+});

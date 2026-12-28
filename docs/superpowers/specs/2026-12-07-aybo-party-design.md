@@ -200,3 +200,11 @@ Soru havuzundan bir soru, 3-2-1 geri sayım, herkes birini işaret eder. Puan yo
 ## 11. Yapımcıya bırakılanlar
 
 Görsel tasarımın ayrıntıları, kod yapısı, soru ve kart metinlerinin yazımı (yukarıdaki sayılara ve türlere uygun olarak), gizli ekranların geçiş animasyonları.
+
+## Güncelleme (28 Aralık 2026)
+
+- **Tabu:** 71 yeni kart eklendi: Türkiye'de popüler ünlüler (şarkıcı, oyuncu, sporcu, internet ünlüsü), yerli ve yabancı diziler/filmler, TV programları ve trendler (Dubai çikolatası, Labubu, ChatGPT).
+- **Sessiz sinema** (turnuvada Tabu'dan sonra, mini oyunlarda da var): takımlı, Tabu takımlarıyla. Karşı takımdan biri telefonu alır, kategori seçer (Film ve dizi, Şarkı, Ünlü kişi), öneriyi alır ya da kendisi yazar. Anlatıcı perdeyle yalnız kendisi bakar. Tur 90 sn, bilirse takıma +1, her takım 6 tur, eşitlikte birer tur daha. Takımsız (2–3 kişi): herkes 3 kez anlatır, sonraki kişi seçer, bilen ve anlatan +1.
+- **Aynı kelime** (turnuvada Sessiz sinemadan sonra, mini oyunlarda da var): karşı takımdan biri kelimeyi okur ve 3-2-1 sayar, takımdan iki kişi ilk akla geleni söyler. Aynıysa takıma +1. Her takım 10 kelime, eşitlikte birer kelime daha. Takımsız: ikililer döner, aynı söyleyen ikilinin ikisi de +1.
+- Hazırlıktaki "Tabu takımları" adımı "Takımlar" oldu: üç takım oyunu da bu takımları kullanır.
+- **Çevrimdışı çalışma:** service worker (`public/sw.js`) tüm dosyaları telefona kaydeder, internet varken her zaman yenisini alır (3 sn içinde cevap gelmezse kopyadan açar). Fontlar artık uygulamanın içinde (Google Fonts'a bağlı değil). Spotify şarkıları ve playlist yükleme hâlâ internet ister. `node tools/sw-list.mjs` dosya listesini günceller, test eksik dosyayı yakalar.

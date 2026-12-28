@@ -166,7 +166,83 @@ Kredi kartı|Banka,Borç,Ödeme,Şifre,Limit
 Kargo|Paket,Teslimat,Kurye,Sipariş,Takip
 `.trim().split('\n');
 
-export const TABU = RAW.map((line) => {
+
+// Türkiye'de popüler kişiler, diziler, filmler, programlar ve trendler
+const POP = `
+Tarkan|Şımarık,Megastar,Şarkıcı,Öpücük,Pop
+Sezen Aksu|Minik serçe,Şarkıcı,Kadın,Firuze,Söz yazarı
+Barış Manço|Bıyık,Yüzük,Arkadaşım Eşek,7'den 77'ye,Şarkıcı
+Ajda Pekkan|Süperstar,Şarkıcı,Diva,Kadın,Yaşlanmamak
+Müslüm Gürses|Arabesk,Baba,Şarkıcı,Hayran,Jilet
+İbrahim Tatlıses|İbo,Urfa,Şarkıcı,Show,Bıyık
+Hadise|Düm Tek Tek,Eurovision,Şarkıcı,Belçika,O Ses
+Ezhel|Rap,Felaket,Ankara,Şarkıcı,Rapçi
+Cem Yılmaz|Komedyen,GORA,Stand-up,Arif,Gülmek
+Kemal Sunal|İnek Şaban,Hababam,Yeşilçam,Komedi,Oyuncu
+Şener Şen|Eşkıya,Baran,Yeşilçam,Oyuncu,Usta
+Kıvanç Tatlıtuğ|Oyuncu,Yakışıklı,Aşk-ı Memnu,Behlül,Dizi
+Haluk Bilginer|Oyuncu,Tiyatro,Emmy,Usta,Ödül
+Acun Ilıcalı|Survivor,Sunucu,Televizyon,TV8,Kanal
+Arda Güler|Real Madrid,Futbolcu,Genç,Fenerbahçe,Milli takım
+Hakan Çalhanoğlu|İnter,Kaptan,Milli takım,Frikik,Futbolcu
+Fatih Terim|İmparator,Teknik direktör,Galatasaray,Hoca,Milli takım
+Yusuf Dikeç|Olimpiyat,Atıcı,Gümüş,Cep,Nişan
+Nusret|Tuz,Et,Salt Bae,Restoran,Kasap
+CZN Burak|Yemek,Gülmek,Dev,YouTube,Aşçı
+Messi|Arjantin,Barcelona,Ronaldo,Futbolcu,Dünya Kupası
+Cristiano Ronaldo|Portekiz,Siuu,Messi,Futbolcu,Real Madrid
+Michael Jackson|Moonwalk,Thriller,Pop,Şarkıcı,Dans
+Elon Musk|Tesla,SpaceX,Zengin,Twitter,Mars
+Taylor Swift|Şarkıcı,Amerikalı,Konser,Pop,Sarışın
+MrBeast|YouTube,Para,Video,Abone,Ödül
+Mr. Bean|Komedi,Ayıcık,Konuşmamak,İngiliz,Araba
+Kurtlar Vadisi|Polat Alemdar,Memati,Mafya,Dizi,Necati Şaşmaz
+Ezel|İntikam,Ramiz Dayı,Eyşan,Dizi,Kenan İmirzalıoğlu
+Muhteşem Yüzyıl|Kanuni,Hürrem,Osmanlı,Saray,Dizi
+Aşk-ı Memnu|Bihter,Behlül,Yasak,Dizi,Kıvanç
+Behzat Ç.|Polis,Ankara,Komiser,Dizi,Erdal Beşikçioğlu
+Avrupa Yakası|Burhan,Komedi,Dizi,Cihangir,Gülse Birsel
+Leyla ile Mecnun|İsmail Abi,Komedi,Dizi,Ali Atay,Aşk
+Çukur|Yamaç,Koçovalı,Mahalle,Dizi,Mafya
+Yalı Çapkını|Ferit,Seyran,Antep,Dizi,Boğaz
+Kızılcık Şerbeti|Doğa,Fatih,Aile,Dizi,Show TV
+Yaprak Dökümü|Ali Rıza Bey,Necla,Aile,Dizi,Sonbahar
+Gibi|Yılmaz,İlkkan,Komedi,Dizi,Exxen
+Masumlar Apartmanı|Temizlik,Safiye,Kardeş,Dizi,Bina
+Diriliş Ertuğrul|Kayı,Osmanlı,Obası,Dizi,Engin Altan
+Hababam Sınıfı|Mahmut Hoca,İnek Şaban,Okul,Film,Kemal Sunal
+G.O.R.A.|Cem Yılmaz,Uzay,Arif,Uzaylı,Film
+Recep İvedik|Şahan Gökbakar,Kaba,Komedi,Film,Eşofman
+Vizontele|Televizyon,Yılmaz Erdoğan,Köy,Anten,Film
+Eşkıya|Baran,Şener Şen,Cumali,Hapis,Film
+Organize İşler|Asım Noyan,Yılmaz Erdoğan,Dolandırıcı,Süperman Samet,Film
+Babam ve Oğlum|Ağlamak,Fikret Kuşkan,Çetin Tekindor,Köy,Film
+Yedinci Koğuştaki Mucize|Hapishane,Ova,Baba,Ağlamak,Film
+Breaking Bad|Walter White,Kimya,Öğretmen,Heisenberg,Dizi
+Game of Thrones|Ejderha,Taht,Kış,Stark,Dizi
+La Casa de Papel|Profesör,Soygun,Maske,İspanya,Dizi
+Squid Game|Kore,Oyun,Para,Netflix,Dizi
+Stranger Things|Eleven,Netflix,Çocuklar,Ters dünya,Dizi
+Friends|Ross,Rachel,Joey,Arkadaş,Dizi
+Peaky Blinders|Thomas Shelby,Şapka,Çete,İngiltere,Dizi
+Prison Break|Hapishane,Kaçış,Dövme,Michael,Dizi
+Wednesday|Addams,Netflix,Dans,Kız,Dizi
+Harry Potter|Büyücü,Hogwarts,Asa,Gözlük,Voldemort
+Titanic|Gemi,Buzdağı,Jack,Rose,Batmak
+Yüzüklerin Efendisi|Frodo,Gandalf,Hobbit,Mordor,Film
+Joker|Batman,Palyaço,Gülmek,Kötü,Film
+Matrix|Neo,Hap,Kırmızı,Simülasyon,Film
+Aslan Kral|Simba,Mufasa,Hakuna Matata,Disney,Çizgi film
+Survivor|Ada,Acun,Yarışma,Dominik,Takım
+MasterChef|Yemek,Yarışma,Şef,Mutfak,Tabak
+Kim Milyoner Olmak İster|Yarışma,Soru,Joker,Para,Seyirci
+O Ses Türkiye|Yarışma,Jüri,Koltuk,Dönmek,Şarkı
+Dubai çikolatası|Fıstık,Kadayıf,Tatlı,Trend,Viral
+Labubu|Oyuncak,Bebek,Kutu,Sevimli,Trend
+ChatGPT|Yapay zeka,Soru,Cevap,Ödev,Bilgisayar
+`.trim().split('\n');
+
+export const TABU = [...RAW, ...POP].map((line) => {
   const [word, banned] = line.split('|');
   return { word: word.trim(), banned: banned.split(',').map((s) => s.trim()) };
 });

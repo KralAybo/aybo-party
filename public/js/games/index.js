@@ -10,8 +10,11 @@ import * as noelBaba from './noel-baba.js';
 import * as gizliKelime from './gizli-kelime.js';
 import * as kulaktan from './kulaktan.js';
 import * as sherlock from './sherlock.js';
+import * as sessizSinema from './sessiz-sinema.js';
+import * as ayniKelime from './ayni-kelime.js';
 
 export const GAMES = {
   bowling, tabu, hikaye, dj, 'sarkiyi-bil': sarkiyiBil, karaoke, taniyoruz,
   'grubun-en': grubunEn, 'noel-baba': noelBaba, 'gizli-kelime': gizliKelime, kulaktan, sherlock,
+  'sessiz-sinema': sessizSinema, 'ayni-kelime': ayniKelime,
 };

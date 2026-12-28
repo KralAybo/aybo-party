@@ -38,3 +38,6 @@ function render() {
 
 addEventListener('hashchange', render);
 render();
+
+// Çevrimdışı kopya: site bir an açılmasa da uygulama telefondan açılır.
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('/sw.js').catch(() => {});

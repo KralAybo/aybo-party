@@ -44,7 +44,7 @@ export function miniView(root, { store, go, param }) {
     const setup = { djSongs: [], pool: [], words: {} };
     const t = store.get().tournament;
     if (id === 'dj') setup.djSongs = await djEntry(body, players);
-    if (id === 'tabu' && players.length >= 4) setup.tabuTeams = await teamsStep(body, players, store.get().miniTeams);
+    if (['tabu', 'sessiz-sinema', 'ayni-kelime'].includes(id) && players.length >= 4) setup.tabuTeams = await teamsStep(body, players, store.get().miniTeams);
     if (setup.tabuTeams) store.set({ miniTeams: setup.tabuTeams });
     if (id === 'sarkiyi-bil' || id === 'karaoke') {
       const saved = store.get().miniPool || (t && playable(t.setup.pool).length >= MIN_POOL ? { pool: t.setup.pool, playlists: t.setup.playlists || [] } : { pool: [], playlists: [] });
