@@ -41,7 +41,7 @@ export const CATALOG = {
   },
   'ayni-kelime': {
     desc: 'Karşı takım bir kelime okur, 3-2-1 deyince takımın iki kişisi aynı kelimeyi söylerse puan.',
-    title: 'Aynı kelime', emoji: '🤝', scored: true, phone: true,
+    title: 'Telepati', emoji: '🔮', scored: true, phone: true,
     rules: [
       'Takımlar Tabu ile aynı. Sıra takımlar arasında değişir, her takım 10 kelime oynar.',
       'Telefonu karşı takımdan biri tutar, ekrandaki kelimeyi yüksek sesle okur ve 3-2-1 diye sayar (uygulamada da sayaç var).',

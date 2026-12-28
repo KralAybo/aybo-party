@@ -22,7 +22,7 @@ export function finishBtn(ctx, getRaw, label = 'Oyunu bitir') {
   } }, label);
 }
 
-// Team games with a fixed number of turns per team (Sessiz sinema, Aynı kelime):
+// Team games with a fixed number of turns per team (Sessiz sinema, Telepati):
 // decided once both teams played `perTeam` turns and the score is not tied;
 // a tie adds one more turn for each team until it breaks.
 export function fixedTurnsWinner(score, turnsPlayed, perTeam) {

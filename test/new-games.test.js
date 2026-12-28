@@ -11,7 +11,7 @@ import { CATALOG, NIGHT, MINI_GAMES } from '../public/js/catalog.js';
 import { GAMES } from '../public/js/games/index.js';
 import { publicFiles } from '../tools/sw-list.mjs';
 
-test('Sessiz sinema: 90 sn, 6 tur; Aynı kelime: 10 kelime', () => {
+test('Sessiz sinema: 90 sn, 6 tur; Telepati: 10 kelime', () => {
   assert.equal(ROUND, 90); assert.equal(SS_TURNS, 6); assert.equal(AK_TURNS, 10);
 });
 
@@ -30,7 +30,7 @@ test('Sessiz sinema takımsız: herkes 3 kez anlatır, kendini seçmez', () => {
   for (const id of ['a', 'b', 'c']) assert.equal(t.filter((x) => x.actor === id).length, 3);
 });
 
-test('Aynı kelime takımlı: iki kişi aynı takımdan, telefon karşı takımda', () => {
+test('Telepati takımlı: iki kişi aynı takımdan, telefon karşı takımda', () => {
   const teams = { red: ['a', 'b', 'e'], green: ['c', 'd'] };
   const t = teamPairTurns(teams, 20);
   for (const x of t) {
@@ -44,7 +44,7 @@ test('Aynı kelime takımlı: iki kişi aynı takımdan, telefon karşı takımd
   for (const id of ['a', 'b', 'e']) assert.ok(t.some((x) => x.pair.includes(id)));
 });
 
-test('Aynı kelime takımsız: 2 kişi 10 kelime, 3 kişide telefonu üçüncü kişi tutar', () => {
+test('Telepati takımsız: 2 kişi 10 kelime, 3 kişide telefonu üçüncü kişi tutar', () => {
   assert.equal(soloPairTurns(['a', 'b']).length, 10);
   const t = soloPairTurns(['a', 'b', 'c']);
   assert.equal(t.length, 12);
@@ -62,7 +62,7 @@ test('Veriler: kategoriler dolu, tekrarsız; Tabu pop kartları var', () => {
   for (const w of ['Tarkan', 'Kurtlar Vadisi', 'Breaking Bad', 'Survivor', 'Polat Alemdar', 'Jack Sparrow']) assert.ok(TABU.some((c) => c.word === w), w);
 });
 
-test('Turnuva: Sessiz sinema Tabu’dan sonra, Aynı kelime ondan sonra; mini oyunlarda da var', () => {
+test('Turnuva: Sessiz sinema Tabu’dan sonra, Telepati ondan sonra; mini oyunlarda da var', () => {
   assert.equal(NIGHT.indexOf('sessiz-sinema'), NIGHT.indexOf('tabu') + 1);
   assert.equal(NIGHT.indexOf('ayni-kelime'), NIGHT.indexOf('sessiz-sinema') + 1);
   for (const id of ['sessiz-sinema', 'ayni-kelime']) {

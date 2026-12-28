@@ -1,4 +1,4 @@
-// "Aynı kelime" oyunu: karşı takım kelimeyi okur, 3-2-1 deyince takımın iki kişisi
+// "Telepati" oyunu: karşı takım kelimeyi okur, 3-2-1 deyince takımın iki kişisi
 // akıllarına gelen ilk kelimeyi aynı anda söyler. Akla hemen bir şey getiren kelimeler.
 export const UYUM = `
 Avusturya
