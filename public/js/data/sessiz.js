@@ -164,8 +164,6 @@ Yusuf Dikeç
 Ebrar Karakurt
 Nusret
 CZN Burak
-Nasreddin Hoca
-Keloğlan
 Messi
 Cristiano Ronaldo
 Neymar
@@ -195,7 +193,70 @@ MrBeast
 Khaby Lame
 Napolyon
 Kleopatra
-Noel Baba
+`),
+  },
+  karakter: {
+    label: 'Ünlü karakter', emoji: '🦸',
+    items: list(`
+Polat Alemdar
+Memati
+Ramiz Dayı
+Bihter
+Hürrem Sultan
+Kanuni Sultan Süleyman
+İnek Şaban
+Mahmut Hoca
+Arif Işık
+Burhan Altıntop
+İsmail Abi
+Yamaç Koçovalı
+Baran
+Asım Noyan
+Recep İvedik
+Keloğlan
+Nasreddin Hoca
+Walter White
+Jon Snow
+Profesör
+Thomas Shelby
+Eleven
+Wednesday Addams
+Sherlock Holmes
+Harry Potter
+Voldemort
+Joker
+Batman
+Örümcek Adam
+Süpermen
+Hulk
+Iron Man
+Kaptan Amerika
+Thor
+Darth Vader
+Yoda
+James Bond
+Jack Sparrow
+Gandalf
+Gollum
+Forrest Gump
+Rocky
+Terminatör
+Indiana Jones
+Shrek
+Simba
+Mickey Mouse
+Pikaçu
+Süper Mario
+Tom ve Jerry
+Temel Reis
+Şirinler
+Sünger Bob
+Kral Şakir
+Pembe Panter
+Tarzan
+Pinokyo
+Kırmızı Başlıklı Kız
+Drakula
 `),
   },
 };

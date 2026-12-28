@@ -52,14 +52,14 @@ test('Aynı kelime takımsız: 2 kişi 10 kelime, 3 kişide telefonu üçüncü 
 });
 
 test('Veriler: kategoriler dolu, tekrarsız; Tabu pop kartları var', () => {
-  for (const k of ['film', 'sarki', 'unlu']) {
+  for (const k of ['film', 'sarki', 'unlu', 'karakter']) {
     const it = SESSIZ[k].items;
     assert.ok(it.length >= 50, k);
     assert.equal(new Set(it).size, it.length, k);
   }
   assert.ok(UYUM.length >= 150);
   assert.equal(new Set(UYUM).size, UYUM.length);
-  for (const w of ['Tarkan', 'Kurtlar Vadisi', 'Breaking Bad', 'Survivor']) assert.ok(TABU.some((c) => c.word === w), w);
+  for (const w of ['Tarkan', 'Kurtlar Vadisi', 'Breaking Bad', 'Survivor', 'Polat Alemdar', 'Jack Sparrow']) assert.ok(TABU.some((c) => c.word === w), w);
 });
 
 test('Turnuva: Sessiz sinema Tabu’dan sonra, Aynı kelime ondan sonra; mini oyunlarda da var', () => {

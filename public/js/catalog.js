@@ -32,7 +32,7 @@ export const CATALOG = {
     title: 'Sessiz sinema', emoji: '🎭', scored: true, phone: true,
     rules: [
       'Takımlar Tabu ile aynı. Takımlar sırayla anlatır, her takım 6 tur oynar, her tur 90 saniye.',
-      'Telefonu karşı takımdan biri alır. Karşı takım kategori seçer (🎬 Film ve dizi, 🎵 Şarkı, ⭐ Ünlü kişi), uygulamanın önerisini alır ya da kategoriye uygun bir şeyi kendisi yazar. Anlatanın takımı bu sırada ekrana bakmaz.',
+      'Telefonu karşı takımdan biri alır. Karşı takım kategori seçer (🎬 Film ve dizi, 🎵 Şarkı, ⭐ Ünlü kişi, 🦸 Ünlü karakter), uygulamanın önerisini alır ya da kategoriye uygun bir şeyi kendisi yazar. Anlatanın takımı bu sırada ekrana bakmaz.',
       'Anlatıcı perdeyi açıp yalnız kendisi bakar, sonra konuşmadan, ses çıkarmadan anlatır. Dudakla kelime söylemek ve bir şeyi göstermek yasak, kelime sayısını parmakla gösterebilir.',
       'Kendi takımı 90 saniyede bilirse takıma +1. Bilemezse ya da kural ihlali olursa puan yok. Düğmelere karşı takım basar.',
       '6 tur sonunda puanı yüksek olan takım kazanır, eşitlikte birer tur daha oynanır. Takımın puanı takımdaki herkese yazılır.',

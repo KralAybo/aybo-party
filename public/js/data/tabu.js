@@ -240,6 +240,48 @@ O Ses Türkiye|Yarışma,Jüri,Koltuk,Dönmek,Şarkı
 Dubai çikolatası|Fıstık,Kadayıf,Tatlı,Trend,Viral
 Labubu|Oyuncak,Bebek,Kutu,Sevimli,Trend
 ChatGPT|Yapay zeka,Soru,Cevap,Ödev,Bilgisayar
+Polat Alemdar|Kurtlar Vadisi,Necati Şaşmaz,Ajan,Mafya,Dizi
+Memati|Kurtlar Vadisi,Polat,Abi,Mafya,Dizi
+Ramiz Dayı|Ezel,Tuncel Kurtiz,Mafya,Yaşlı,Dizi
+Bihter|Aşk-ı Memnu,Behlül,Beren Saat,Aşk,Dizi
+Behlül|Aşk-ı Memnu,Bihter,Kıvanç,Yakışıklı,Dizi
+Hürrem Sultan|Muhteşem Yüzyıl,Kanuni,Kızıl,Saray,Meryem Uzerli
+İnek Şaban|Kemal Sunal,Hababam,Okul,Saf,Film
+Mahmut Hoca|Hababam Sınıfı,Öğretmen,Münir Özkul,Okul,Film
+Arif Işık|GORA,Cem Yılmaz,Uzay,Halı,Film
+Burhan Altıntop|Avrupa Yakası,Komedi,Dizi,Cihangir,Engin Günaydın
+İsmail Abi|Leyla ile Mecnun,Kahve,Dizi,Komedi,Ali Atay
+Yamaç Koçovalı|Çukur,Mahalle,Aras Bulut,Dizi,Kardeş
+Baran|Eşkıya,Şener Şen,Hapis,Cumali,Film
+Asım Noyan|Organize İşler,Yılmaz Erdoğan,Dolandırıcı,Film,Komedi
+Keloğlan|Masal,Saç,Kel,Türk,Kahraman
+Walter White|Breaking Bad,Heisenberg,Kimya,Öğretmen,Uyuşturucu
+Jon Snow|Game of Thrones,Kuzey,Duvar,Kılıç,Stark
+Profesör|La Casa de Papel,Soygun,Gözlük,Plan,Dizi
+Thomas Shelby|Peaky Blinders,Şapka,Çete,İngiltere,Sigara
+Eleven|Stranger Things,Kız,Güç,Burun kanaması,Waffle
+Sherlock Holmes|Dedektif,Watson,Pipo,Londra,Gizem
+Batman|Yarasa,Gotham,Joker,Bruce Wayne,Süper kahraman
+Örümcek Adam|Ağ,Peter Parker,Marvel,Süper kahraman,Duvar
+Süpermen|Pelerin,Uçmak,Kripton,Süper kahraman,Clark Kent
+Hulk|Yeşil,Sinirli,Marvel,Güçlü,Dev
+Iron Man|Tony Stark,Zırh,Marvel,Zengin,Robot
+Darth Vader|Star Wars,Siyah,Maske,Baba,Kötü
+Yoda|Star Wars,Yeşil,Küçük,Usta,Jedi
+James Bond|007,Ajan,İngiliz,Martini,Silah
+Jack Sparrow|Karayip Korsanları,Korsan,Johnny Depp,Gemi,Rom
+Gandalf|Yüzüklerin Efendisi,Büyücü,Sakal,Beyaz,Asa
+Gollum|Yüzüklerin Efendisi,Kıymetlim,Yüzük,Mağara,Çirkin
+Shrek|Yeşil,Dev,Bataklık,Eşek,Fiona
+Simba|Aslan Kral,Mufasa,Disney,Yavru,Aslan
+Mickey Mouse|Fare,Disney,Kulak,Minnie,Çizgi film
+Pikaçu|Pokemon,Sarı,Elektrik,Ash,Fare
+Süper Mario|Oyun,Tesisatçı,Bıyık,Mantar,Nintendo
+Tom ve Jerry|Kedi,Fare,Kovalamak,Çizgi film,Kavga
+Temel Reis|Ispanak,Denizci,Pipo,Güç,Çizgi film
+Şirinler|Mavi,Gargamel,Şapka,Küçük,Köy
+Sünger Bob|Deniz,Patrick,Sarı,Yengeç Burger,Çizgi film
+Kral Şakir|Çizgi film,Aslan,Necati,Remzi,Komik
 `.trim().split('\n');
 
 export const TABU = [...RAW, ...POP].map((line) => {
