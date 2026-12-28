@@ -104,15 +104,30 @@ export function confetti() {
   setTimeout(() => box.remove(), 2000);
 }
 
+// Geri sayım. Her sayacın yanında "Duraklat" var: süre durur, ekranı bir perde kapatır
+// (konuşurken kart görünmesin), "Devam et" ile kalan süreden devam eder.
 export function timer(el, seconds, onEnd) {
-  let left = seconds;
-  const draw = () => { el.textContent = `${left} sn`; el.classList.toggle('low', left <= 10); };
+  let left = seconds, id = null, ov = null;
+  const txt = h('span');
+  const btn = h('button', { class: 'cream small', type: 'button', style: 'margin-left:10px;vertical-align:middle', onclick: () => pause() }, '⏸ Duraklat');
+  el.replaceChildren(txt, btn);
+  const draw = () => { txt.textContent = `${left} sn`; el.classList.toggle('low', left <= 10); };
+  const tick = () => { left--; draw(); if (left <= 0) { clearInterval(id); id = null; ov?.remove(); onEnd?.(); } };
+  const resume = () => { ov?.remove(); ov = null; if (!id && left > 0) id = setInterval(tick, 1000); };
+  const pause = () => {
+    if (!id) return;
+    clearInterval(id); id = null;
+    ov = h('div', { class: 'overlay curtain', role: 'dialog', 'aria-modal': 'true' },
+      h('div', { style: 'font-size:64px' }, '⏸'),
+      h('h2', {}, 'Süre durdu'),
+      h('p', {}, `Kalan süre: ${left} sn`),
+      h('button', { class: 'sun', style: 'margin-top:22px', onclick: resume }, '▶︎ Devam et'));
+    document.body.append(ov);
+  };
   draw();
-  const id = setInterval(() => { left--; draw(); if (left <= 0) { clearInterval(id); onEnd?.(); } }, 1000);
-  return { stop: () => clearInterval(id) };
+  resume();
+  return { stop: () => { clearInterval(id); id = null; ov?.remove(); ov = null; }, pause, resume };
 }
-
-// Waits for one form submission; returns trimmed values.
 export function askInputs(root, { title, fields, submit = 'Tamam', note, validate }) {
   return new Promise((resolve) => {
     const inputs = fields.map((f) => (f.type === 'textarea'

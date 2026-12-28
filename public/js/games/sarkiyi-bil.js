@@ -12,8 +12,11 @@ export function mount(root, ctx) {
   const st = ctx.progress || { sc: zeroScores(ps), order: shuffle(pool.map((t) => t.id)), idx: 0 };
   const save = () => ctx.save(st);
   audio ||= new Audio();
-  let stopTimer;
-  const stop = () => { audio.pause(); clearTimeout(stopTimer); };
+  let ended = null; // şarkı 30 saniyeye gelince ne olacağı (duraklatınca süre de durur)
+  const stop = () => { audio.pause(); ended = null; };
+  const finishSong = () => { audio.pause(); const f = ended; ended = null; f?.(); };
+  audio.ontimeupdate = () => { if (ended && audio.currentTime >= LIMIT / 1000) finishSong(); };
+  audio.onended = () => { if (ended) finishSong(); };
   ctx.onLeave?.(stop);
 
   const round = () => {
@@ -41,10 +44,18 @@ export function mount(root, ctx) {
       audio.currentTime = 0;
       audio.play().then(() => {
         clear(panel).append(h('p', { class: 'disp', style: 'font-size:28px' }, '🎵 Çalıyor...'), h('div', { class: 'bars', 'aria-hidden': 'true' }, h('i'), h('i'), h('i'), h('i'), h('i')));
-        clearTimeout(stopTimer);
-        stopTimer = setTimeout(() => { audio.pause(); clear(panel).append(h('p', { class: 'disp', style: 'font-size:26px' }, '⏸ 30 saniye bitti')); }, LIMIT);
+        ended = () => { clear(panel).append(h('p', { class: 'disp', style: 'font-size:26px' }, '⏹ 30 saniye bitti')); drawPause(); };
+        drawPause();
       }).catch(() => toast('Ses çalmadı. Tekrar dene ya da sonraki şarkıya geç.'));
     };
+    const pauseBtn = h('button', { class: 'cream', style: 'flex:1', onclick: () => {
+      if (!ended) return;
+      if (audio.paused) { audio.play().catch(() => toast('Ses çalmadı.')); clear(panel).append(h('p', { class: 'disp', style: 'font-size:28px' }, '🎵 Çalıyor...'), h('div', { class: 'bars', 'aria-hidden': 'true' }, h('i'), h('i'), h('i'), h('i'), h('i'))); }
+      else { audio.pause(); clear(panel).append(h('p', { class: 'disp', style: 'font-size:26px' }, '⏸ Duraklatıldı'), h('p', {}, 'Devam et deyince kaldığı yerden çalar.')); }
+      drawPause();
+    } });
+    const drawPause = () => { pauseBtn.disabled = !ended; pauseBtn.textContent = ended && audio.paused ? '▶︎ Devam et' : '⏸ Duraklat'; };
+    drawPause();
     const award = async (key) => {
       const who = await pickPlayer(ps, key === 'title' ? 'Şarkının adını kim bildi?' : 'Sanatçıyı kim bildi?');
       if (!who) return;
@@ -53,8 +64,8 @@ export function mount(root, ctx) {
     const btnBox = h('div');
     const btns = () => clear(btnBox).append(
       h('div', { class: 'row' },
-        h('button', { class: 'pine', style: 'flex:1', onclick: play }, '▶︎ Çal'),
-        h('button', { class: 'cream', style: 'flex:1', onclick: stop }, '■ Durdur')),
+        h('button', { class: 'pine', style: 'flex:1', onclick: play }, '▶︎ Baştan çal'),
+        pauseBtn),
       h('div', { class: 'row' },
         h('button', { style: 'flex:1', disabled: !!r.title, onclick: () => award('title') }, 'İsmi bildi'),
         h('button', { style: 'flex:1', disabled: !!r.artist, onclick: () => award('artist') }, 'Sanatçıyı bildi')),
