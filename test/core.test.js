@@ -40,7 +40,7 @@ test('totals: scored activities, joker x2, unscored ignored, word score added', 
     results: {
       tabu: { raw: { a: 5, b: 3, c: 1 }, joker: ['c'] },
       hikaye: { raw: null, joker: [] },
-      bowling: { raw: { a: 100, b: 150, c: 90 }, joker: [] },
+      'sarkiyi-bil': { raw: { a: 100, b: 150, c: 90 }, joker: [] },
     },
   };
   assert.deepEqual(totals(t), { a: 3 + 2, b: 2 + 3, c: 1 * 2 + 1 + 2 });
@@ -134,11 +134,9 @@ test('setupStatus requires 10+ pool songs (hand-added count too), 5 DJ songs eac
 });
 
 test('catalog: night order and scored flags match the spec', () => {
-  assert.deepEqual(NIGHT, ['bowling', 'tabu', 'sessiz-sinema', 'ayni-kelime', 'dj', 'sarkiyi-bil', 'karaoke', 'taniyoruz', 'grubun-en', 'sherlock', 'noel-baba']);
-  assert.deepEqual(NIGHT.filter((id) => !CATALOG[id].scored), ['grubun-en', 'sherlock', 'noel-baba']);
-  assert.equal(NIGHT.includes('hikaye'), false);
-  assert.equal(CATALOG.kulaktan.scored, false);
-  assert.equal(NIGHT.includes('kulaktan'), false);
+  assert.deepEqual(NIGHT, ['tabu', 'sessiz-sinema', 'ayni-kelime', 'kulaktan', 'dj', 'sarkiyi-bil', 'karaoke', 'hikaye', 'taniyoruz', 'grubun-en', 'sherlock', 'noel-baba']);
+  assert.ok(!('bowling' in CATALOG));
+  assert.deepEqual(NIGHT.filter((id) => !CATALOG[id].scored), ['kulaktan', 'hikaye', 'grubun-en', 'sherlock', 'noel-baba']);
 });
 
 test('Tabu teams: 2+ per team, everyone placed once; needed only from 4 players', () => {
@@ -213,7 +211,7 @@ test('Live standings add the current game provisional points (joker x2)', async 
   const { liveStandings } = await import('../public/js/views/tournament.js');
   const t = {
     players, sequence: NIGHT, wordScore: {},
-    results: { bowling: { raw: { a: 100, b: 150, c: 90 }, joker: [] }, tabu: { raw: null, joker: ['c'] } },
+    results: { 'sarkiyi-bil': { raw: { a: 100, b: 150, c: 90 }, joker: [] }, tabu: { raw: null, joker: ['c'] } },
   };
   const rows = liveStandings(t, 'tabu', { a: 1, b: 2, c: 5 });
   const by = Object.fromEntries(rows.map((r) => [r.pid, r]));

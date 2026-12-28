@@ -1,18 +1,9 @@
-export const NIGHT = ['bowling', 'tabu', 'sessiz-sinema', 'ayni-kelime', 'dj', 'sarkiyi-bil', 'karaoke', 'taniyoruz', 'grubun-en', 'sherlock', 'noel-baba'];
+export const NIGHT = ['tabu', 'sessiz-sinema', 'ayni-kelime', 'kulaktan', 'dj', 'sarkiyi-bil', 'karaoke', 'hikaye', 'taniyoruz', 'grubun-en', 'sherlock', 'noel-baba'];
 
 export const AYBO_PENALTY = "Sonuncu, bir hafta boyunca WhatsApp, Instagram ve TikTok'ta birincinin seçtiği bir fotoğrafını profil fotoğrafı yapar. Süre dolmadan değiştirirse ceza baştan başlar.";
 
 export const CATALOG = {
-  bowling: {
-    desc: 'Bowling oynayın, herkesin skorunu girin.',
-    title: 'Bowling', emoji: '🎳', scored: true, phone: false,
-    rules: [
-      'Bowlingi normal şekilde oynayın.',
-      'Bitince herkesin toplam skorunu girin.',
-      'Ek puanlar: her strike +1, iki atışta da kanal −1.',
-      'Sıralama toplam skora göre yapılır.',
-    ],
-  },
+
   tabu: {
     desc: 'Takımlı Tabu: yasak kelimeleri kullanmadan takımına anlat, karşı takım seni kontrol eder.',
     title: 'Tabu', emoji: '🗣️', scored: true, phone: true,
@@ -52,6 +43,7 @@ export const CATALOG = {
     ],
   },
   hikaye: {
+    desc: 'Herkes sırayla tek kelime söyler, birlikte saçma bir hikâye kurulur.',
     title: 'Tek kelime hikâye', emoji: '📖', scored: false, phone: true,
     rules: [
       'Uygulama bir başlangıç cümlesi ve konuşma sırası verir.',
@@ -137,6 +129,7 @@ export const CATALOG = {
     ],
   },
   kulaktan: {
+    desc: 'Bir cümle kulaktan kulağa fısıldanır, sondaki hâli ilk cümleyle karşılaştırılır.',
     title: 'Kulaktan kulağa', emoji: '👂', scored: false, phone: true,
     rules: [
       'İlk kişi bir cümle yazar ya da rastgele cümle alır.',
@@ -147,4 +140,3 @@ export const CATALOG = {
 };
 
 export const MINI_GAMES = ['tabu', 'sessiz-sinema', 'ayni-kelime', 'sarkiyi-bil', 'karaoke', 'dj', 'taniyoruz', 'grubun-en', 'sherlock', 'hikaye', 'kulaktan', 'gizli-kelime', 'noel-baba'];
-export const IDEAS = ['bowling'];

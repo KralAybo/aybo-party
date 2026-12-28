@@ -1,4 +1,3 @@
-import * as bowling from './bowling.js';
 import * as tabu from './tabu.js';
 import * as hikaye from './hikaye.js';
 import * as dj from './dj.js';
@@ -14,7 +13,7 @@ import * as sessizSinema from './sessiz-sinema.js';
 import * as ayniKelime from './ayni-kelime.js';
 
 export const GAMES = {
-  bowling, tabu, hikaye, dj, 'sarkiyi-bil': sarkiyiBil, karaoke, taniyoruz,
+  tabu, hikaye, dj, 'sarkiyi-bil': sarkiyiBil, karaoke, taniyoruz,
   'grubun-en': grubunEn, 'noel-baba': noelBaba, 'gizli-kelime': gizliKelime, kulaktan, sherlock,
   'sessiz-sinema': sessizSinema, 'ayni-kelime': ayniKelime,
 };

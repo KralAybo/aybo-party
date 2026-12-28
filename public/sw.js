@@ -29,7 +29,6 @@ const FILES = [/*FILES*/
   '/js/data/tabu.js',
   '/js/data/uyum.js',
   '/js/games/ayni-kelime.js',
-  '/js/games/bowling.js',
   '/js/games/common.js',
   '/js/games/dj.js',
   '/js/games/gizli-kelime.js',

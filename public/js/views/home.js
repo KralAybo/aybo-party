@@ -1,5 +1,5 @@
 import { h, foot, rulesSheet, confirmSheet } from '../ui.js';
-import { CATALOG, MINI_GAMES, IDEAS, NIGHT } from '../catalog.js';
+import { CATALOG, MINI_GAMES, NIGHT } from '../catalog.js';
 import { setupStatus } from '../setup-validate.js';
 import { isIOS, isStandalone } from './guide.js';
 
@@ -87,14 +87,6 @@ export function homeView(root, ctx) {
         h('span', { style: 'font-size:24px' }, CATALOG[id].emoji),
         h('b', { class: 'grow' }, CATALOG[id].title),
         h('button', { class: 'small pine', onclick: () => go('mini', id) }, 'Oyna')))),
-    ),
-    h('div', { class: 'card' },
-      h('h2', {}, '💡 Oyun Fikirleri'),
-      h('p', { class: 'muted' }, 'Telefonla oynanmayan, turnuvaya eklenebilecek etkinlikler.'),
-      h('ul', { class: 'list' }, IDEAS.map((id) => h('li', {},
-        h('span', { style: 'font-size:24px' }, CATALOG[id].emoji),
-        h('b', { class: 'grow' }, CATALOG[id].title),
-        h('button', { class: 'small cream', onclick: () => rulesSheet(id) }, 'Kurallar')))),
     ),
     h('div', { class: 'card ghost', 'aria-disabled': 'true' },
       h('h2', {}, '🛠️ Kendi Turnuvanı Oluştur'),
