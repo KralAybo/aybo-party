@@ -125,7 +125,8 @@ export const CATALOG = {
     rules: [
       'Herkesin gizli bir kelimesi var. Gün boyu fark ettirmeden söylemeye çalış.',
       'Birini yakalarsan "Yakaladım" de: haklıysan sen +1, o −1. Haksızsan sen −1.',
-      'Gün sonunda herkes kelimesini fark ettirmeden kaç kez söylediğini bildirir, her biri +1.',
+      'Yakalanan kişinin kelimesi artık herkesçe bilinir: bir daha yakalanamaz ve gün sonu puanını alamaz.',
+      'Gün sonunda kelimesini 5 kez fark ettirmeden söyleyen +1 alır. Daha fazla söylemek ek puan getirmez (en fazla +1).',
     ],
   },
   kulaktan: {

@@ -75,3 +75,10 @@ test('Çevrimdışı: sw.js public/ altındaki her dosyayı önbelleğe alır', 
   for (const f of publicFiles()) assert.ok(src.includes(`'${f}'`), `${f} eksik, node tools/sw-list.mjs çalıştır`);
   assert.equal(readFileSync(new URL('../public/index.html', import.meta.url), 'utf8').includes('fonts.googleapis'), false);
 });
+
+test('Gizli kelime: 5 kez söyleyen en fazla +1, yakalanan alamaz', async () => {
+  const { wordBonus, WORD_TARGET } = await import('../public/js/catch.js');
+  assert.equal(WORD_TARGET, 5);
+  const ps = [{ id: 'a' }, { id: 'b' }, { id: 'c' }];
+  assert.deepEqual(wordBonus(ps, { a: true, b: true }, ['b']), { a: 1, b: 0, c: 0 });
+});

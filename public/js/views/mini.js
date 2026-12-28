@@ -63,8 +63,8 @@ export function miniView(root, { store, go, param }) {
       players,
       setup,
       onLeave: (fn) => { window.__leave = fn; },
-      progress: resume ? { sc: resume.sc } : null,
-      save: (p) => { progress = p; if (id === 'gizli-kelime') store.set({ miniWords: { ...store.get().miniWords, sc: p.sc } }); },
+      progress: resume ? { sc: resume.sc, caught: resume.caught || [] } : null,
+      save: (p) => { progress = p; if (id === 'gizli-kelime') store.set({ miniWords: { ...store.get().miniWords, sc: p.sc, caught: p.caught } }); },
       santa: () => store.get().santa,
       saveSanta: (m) => store.set({ santa: m }),
       finish: (raw) => {

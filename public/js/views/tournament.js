@@ -4,7 +4,7 @@ import { setupStatus } from '../setup-validate.js';
 import { updateT } from '../tstate.js';
 import { standings, activityPoints, finalResult, rankingPoints, totals } from '../scoring.js';
 import { GAMES } from '../games/index.js';
-import { catchFlow } from '../catch.js';
+import { catchFlow, wordBonus, WORD_TARGET } from '../catch.js';
 import { setLive } from '../games/common.js';
 import { validTeams } from '../setup-validate.js';
 
@@ -12,9 +12,12 @@ const norm = (s) => String(s || '').trim().toLocaleLowerCase('tr');
 
 export async function catchSheet(store) {
   const t = store.get().tournament;
-  const delta = await catchFlow(t.players, t.setup.words);
-  if (!delta) return;
-  updateT(store, (x) => { for (const [k, v] of Object.entries(delta)) x.wordScore[k] = (x.wordScore[k] || 0) + v; });
+  const r = await catchFlow(t.players, t.setup.words, t.wordCaught || []);
+  if (!r) return;
+  updateT(store, (x) => {
+    for (const [k, v] of Object.entries(r.delta)) x.wordScore[k] = (x.wordScore[k] || 0) + v;
+    if (r.caught) x.wordCaught = [...(x.wordCaught || []), r.caught];
+  });
 }
 
 // Live tournament standings: finished activities plus the provisional ranking
@@ -82,7 +85,7 @@ function startScreen(root, { store, go }) {
       h('ul', {},
         h('li', {}, `Her puanlı oyunun sonunda sıralamaya göre puan: birinci ${t.players.length}, sonuncu 1 puan.`),
         h('li', {}, 'Herkesin bir jokeri var: bir oyunun başında kullanırsan o oyundaki puanın iki katı olur.'),
-        h('li', {}, 'Gizli kelimede her yakalama ve her fark ettirmeden söyleme ±1 puan.'),
+        h('li', {}, `Gizli kelimede doğru yakalama +1, yakalanan −1, yanlış yakalama −1. Kelimesini gün boyu ${WORD_TARGET} kez fark ettirmeden söyleyen +1 (en fazla 1).`),
         h('li', {}, 'Gecenin sonunda en çok puanı olan şampiyon, en az puanı olan cezayı çeker.'))),
     h('button', { class: 'block pine', onclick: () => {
       updateT(store, (x) => { x.sequence = [...NIGHT]; x.penalty.locked = true; x.status = 'running'; x.index = 0; x.phase = 'intro'; });
@@ -179,22 +182,27 @@ function resultScreen(root, { store, go }) {
 
 function dayEndScreen(root, { store, go }) {
   const t = store.get().tournament;
-  const inputs = {};
+  const caught = t.wordCaught || [];
+  const said = {};
   root.append(
     topBar(store, go),
     h('div', { class: 'card' },
       h('h2', {}, '🤫 Gizli kelime: gün sonu'),
-      h('p', {}, 'Herkes kelimesini fark ettirmeden kaç kez söylediğini yazsın. Her biri +1.'),
-      t.players.map((p) => {
-        inputs[p.id] = h('input', { type: 'number', min: 0, max: 50, inputmode: 'numeric', value: 0 });
-        return [h('label', {}, `${p.name} (kelimesi: ${t.setup.words[p.id]?.word ?? '?'})`), inputs[p.id]];
-      })),
+      h('p', {}, `Kelimesini gün boyu ${WORD_TARGET} kez fark ettirmeden söyleyen +1 alır. Daha fazla söylemek ek puan getirmez. Yakalanan bu puanı alamaz.`),
+      h('ul', { class: 'list' }, t.players.map((p) => {
+        const out = caught.includes(p.id);
+        const btn = h('button', { class: 'small cream', disabled: out, 'aria-pressed': 'false', onclick: () => {
+          said[p.id] = !said[p.id];
+          btn.setAttribute('aria-pressed', String(!!said[p.id]));
+          btn.className = 'small ' + (said[p.id] ? 'pine' : 'cream');
+          btn.textContent = said[p.id] ? `✓ ${WORD_TARGET} kez söyledi` : `${WORD_TARGET} kez söyledi mi?`;
+        } }, out ? 'Yakalandı' : `${WORD_TARGET} kez söyledi mi?`);
+        return h('li', {}, h('span', { class: 'grow' }, h('b', {}, p.name), h('br'), h('span', { class: 'muted' }, `kelimesi: ${t.setup.words[p.id]?.word ?? '?'}`)), btn);
+      }))),
     h('button', { class: 'block pine', onclick: () => {
+      const bonus = wordBonus(t.players, said, caught);
       updateT(store, (x) => {
-        for (const p of x.players) {
-          const n = Math.max(0, Math.min(50, parseInt(inputs[p.id].value, 10) || 0));
-          x.wordScore[p.id] = (x.wordScore[p.id] || 0) + n;
-        }
+        for (const p of x.players) x.wordScore[p.id] = (x.wordScore[p.id] || 0) + bonus[p.id];
         x.status = 'done';
       });
       go('turnuva');
