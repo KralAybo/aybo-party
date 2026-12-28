@@ -47,7 +47,8 @@ function tournamentCard({ store, go }) {
   } else if (t.status === 'running') {
     const cur = CATALOG[t.sequence[t.index]];
     card.append(
-      h('p', {}, cur ? `Sıradaki: ${cur.emoji} ${cur.title} (${t.index + 1}/${t.sequence.length})` : 'Gün sonu: gizli kelime puanları'),
+      h('p', {}, cur ? `${t.phase === 'playing' ? 'Şu an oynanan' : 'Sıradaki'}: ${cur.emoji} ${cur.title} (${t.index + 1}/${t.sequence.length})` : 'Gün sonu: gizli kelime puanları'),
+      h('p', { class: 'muted' }, '💾 Turnuva kayıtlı. Mini oyun oynasanız ya da uygulamayı kapatsanız da “Devam et” ile kaldığınız yerden sürer.'),
       h('button', { class: 'pine', onclick: () => go('turnuva') }, 'Devam et'),
       h('button', { class: 'sun', onclick: () => go('tablo') }, 'Tablo'),
     );
@@ -82,7 +83,7 @@ export function homeView(root, ctx) {
     tournamentCard(ctx),
     h('div', { class: 'card' },
       h('h2', {}, '🎮 Mini Games'),
-      h('p', { class: 'muted' }, 'Turnuvadan bağımsız, tek başına oynanır. Puanları genel tabloya yazılmaz.'),
+      h('p', { class: 'muted' }, 'Turnuvadan bağımsız, tek başına oynanır. Puanları genel tabloya yazılmaz, devam eden turnuva da olduğu gibi kayıtlı kalır.'),
       h('ul', { class: 'list' }, MINI_GAMES.map((id) => h('li', {},
         h('span', { style: 'font-size:24px' }, CATALOG[id].emoji),
         h('b', { class: 'grow' }, CATALOG[id].title),
