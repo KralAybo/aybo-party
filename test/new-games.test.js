@@ -84,11 +84,12 @@ test('Gizli kelime: 5 kez söyleyen en fazla +1, yakalanan alamaz', async () => 
 });
 
 test('Casus kim?: herkes bir kez casus, puanlama', async () => {
-  const { casusRounds, casusScore } = await import('../public/js/games/casus.js');
+  const { casusRounds, casusScore, MODES } = await import('../public/js/games/casus.js');
   const { YERLER } = await import('../public/js/data/casus-bomba.js');
-  const r = casusRounds(['a', 'b', 'c', 'd'], YERLER);
+  const r = casusRounds(['a', 'b', 'c', 'd']);
   assert.deepEqual(r.map((x) => x.spy).sort(), ['a', 'b', 'c', 'd']);
-  assert.equal(new Set(r.map((x) => x.place)).size, 4);
+  for (const w of ['Tarkan', 'Polat Alemdar', 'Walter White']) assert.ok(MODES.unlu.items.includes(w), w);
+  assert.ok(MODES.unlu.items.length >= 100);
   assert.deepEqual(casusScore(['a', 'b', 'c'], 'b', false), { a: 1, b: 0, c: 1 });
   assert.deepEqual(casusScore(['a', 'b', 'c'], 'b', true), { a: 0, b: 2, c: 0 });
   assert.equal(new Set(YERLER).size, YERLER.length);

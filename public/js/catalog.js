@@ -53,14 +53,14 @@ export const CATALOG = {
     ],
   },
   casus: {
-    desc: 'Herkes aynı yeri görür, casus görmez. Sorularla casusu bulun, casus da yeri bulmaya çalışsın.',
+    desc: 'Herkes aynı ünlüyü ya da karakteri görür, casus görmez. Sorularla casusu bulun, casus da kim olduğunu bulmaya çalışsın.',
     title: 'Casus kim?', emoji: '🕵️‍♂️', scored: true, phone: true,
     rules: [
-      'Telefon elden ele dolaşır, herkes perdenin arkasında aynı yeri görür (Hastane, Uçak, Berber…). Birinin ekranında ise “Casus sensin” yazar.',
-      'Sırayla birbirinize yerle ilgili sorular sorarsınız. Cevaplar ne çok açık ne çok belirsiz olmalı: casus yeri anlamasın ama siz de casus olmadığınızı gösterin.',
+      'Telefon elden ele dolaşır, herkes perdenin arkasında aynı ünlüyü ya da dizi/film karakterini görür (Tarkan, Polat Alemdar, Walter White…). Birinin ekranında ise “Casus sensin” yazar. İsterseniz bir turu yerle de oynayabilirsiniz (Hastane, Berber…).',
+      'Sırayla birbirinize sorular sorarsınız (“Onunla tatile gider miydin?”, “Evinde ne bulunur?”). Cevaplar ne çok açık ne çok belirsiz olmalı: casus anlamasın ama siz de casus olmadığınızı gösterin.',
       '4 dakika sonunda ya da istediğiniz an hep birlikte casusu seçersiniz.',
-      'Casus yakalanırsa son bir şansı var: yeri tahmin eder. Bilemezse casus olmayan herkes +1. Yanlış kişi seçilirse ya da casus yeri bilirse casus +2.',
-      'Casus istediği an kendini açıklayıp yeri tahmin edebilir. Herkes bir kez casus olur.',
+      'Casus yakalanırsa son bir şansı var: kim olduğunu tahmin eder. Bilemezse casus olmayan herkes +1. Yanlış kişi seçilirse ya da casus doğru tahmin ederse casus +2.',
+      'Casus istediği an kendini açıklayıp tahmin edebilir. Herkes bir kez casus olur.',
     ],
   },
   hikaye: {
