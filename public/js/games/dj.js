@@ -27,7 +27,7 @@ export function mount(root, ctx) {
     clear(root).append(scoreStrip(ps, st.sc), songCard(s),
       h('p', { class: 'muted' }, 'Şarkıyı çalın, sonra telefon elden ele dolaşsın.'),
       h('button', { class: 'block pine', onclick: () => guess(s) }, 'Tahminleri topla'),
-      finishBtn(ctx, () => st.sc));
+      finishBtn(ctx, () => st.sc, undefined, false, 'Herkesin şarkısı çalınınca oyun biter (erken bitirmek kimin şarkısının kaldığını ele verirdi).'));
   };
 
   const guess = async (s) => {

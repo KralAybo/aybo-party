@@ -53,7 +53,7 @@ export function mount(root, ctx) {
         } }, 'Bu şarkıyı söyleyeceğim')),
       h('button', { class: 'block pine', onclick: () => rate(singer, song) }, 'Performans bitti, puanla'),
       h('button', { class: 'block cream small', onclick: () => { st.pen[singer] = (st.pen[singer] || 0) + 1; st.turn++; save(); lobby(); } }, 'Yarıda bıraktı (−1)'),
-      finishBtn(ctx, raw),
+      finishBtn(ctx, raw, undefined, () => st.turn % ps.length === 0, 'Herkes eşit sayıda şarkı söyleyince bitirebilirsiniz.'),
     );
   };
 
@@ -89,7 +89,7 @@ export function mount(root, ctx) {
           h('div', { class: 'card' }, h('h3', {}, 'Kim kaç verdi?'),
             h('ul', { class: 'list' }, voters.map((v) => h('li', {}, h('span', { class: 'grow' }, v.name), h('span', { class: 'score' }, votes[v.id]))))),
           h('button', { class: 'block pine', onclick: lobby }, 'Sıradaki şarkıcı'),
-          finishBtn(ctx, raw),
+          finishBtn(ctx, raw, undefined, () => st.turn % ps.length === 0, 'Herkes eşit sayıda şarkı söyleyince bitirebilirsiniz.'),
         );
       } }, 'Puanları kaydet'),
     );

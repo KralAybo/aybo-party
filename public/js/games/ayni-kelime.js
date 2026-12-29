@@ -78,7 +78,7 @@ export function mount(root, ctx) {
         h('p', {}, `📱 Telefonu ${nameOf(ps, tr.holder)} tutsun${teams ? ' (karşı takım)' : ''}.`),
         h('p', { class: 'muted' }, 'Kelimeyi yüksek sesle okuyup 3-2-1 desin. İkisi aynı anda akıllarına gelen ilk kelimeyi söylesin.'),
         h('button', { class: 'block pine', onclick: () => word(tr) }, 'Kelimeyi göster')),
-      finishBtn(ctx, raw),
+      finishBtn(ctx, raw, undefined, () => st.turn % (teams ? 2 : (ps.length * (ps.length - 1)) / 2) === 0, teams ? 'İki takım eşit sayıda kelime oynayınca bitirebilirsiniz.' : 'Her ikili eşit sayıda kelime oynayınca bitirebilirsiniz.'),
     );
   };
 

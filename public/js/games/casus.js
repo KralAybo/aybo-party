@@ -68,7 +68,7 @@ export function mount(root, ctx) {
         h('p', {}, `Herkes perdenin arkasında aynı şeyi görecek. Birinizin ekranında “Casus sensin” yazacak. İlk ${nameOf(ps, ps[st.seen]?.id)} baksın.`),
         h('button', { class: 'block pine', onclick: () => start('unlu') }, '⭐ Ünlü kişi ve karakterle başla'),
         h('button', { class: 'block cream small', onclick: () => start('yer') }, '📍 Bu tur yerle oyna')),
-      finishBtn(ctx, () => st.sc),
+      finishBtn(ctx, () => st.sc, undefined, () => st.seen === 0 && st.i % ps.length === 0, 'Herkes bir kez casus olunca oyun biter.'),
     );
   };
 
@@ -136,7 +136,7 @@ export function mount(root, ctx) {
         h('p', {}, `Casus: ${nameOf(ps, r.spy)} · ${MODES[r.mode].noun}: ${r.place}`),
         h('p', {}, spyWins ? `${nameOf(ps, r.spy)} +2` : 'Casus olmayan herkes +1')),
       h('button', { class: 'block pine', onclick: lobby }, 'Devam'),
-      finishBtn(ctx, () => st.sc),
+      finishBtn(ctx, () => st.sc, undefined, () => st.seen === 0 && st.i % ps.length === 0, 'Herkes bir kez casus olunca oyun biter.'),
     );
   };
 

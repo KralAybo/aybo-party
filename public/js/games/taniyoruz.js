@@ -141,7 +141,7 @@ export function mount(root, ctx) {
         h('p', { class: 'disp', style: 'font-size:26px' }, q.text.replaceAll('{ad}', tName))),
       h('button', { class: 'block pine', onclick: () => run(target, { ...q, text: q.text.replaceAll('{ad}', tName) }) }, 'Başla'),
       q.noPass ? h('p', { class: 'center muted' }, 'Bu soruda pas yok 😏') : h('button', { class: 'block sun small', onclick: lobby }, `Pas (${tName} başka soru alır)`),
-      finishBtn(ctx, () => st.sc),
+      finishBtn(ctx, () => st.sc, undefined, () => st.turn % ps.length === 0, 'Herkes hakkında eşit sayıda soru sorulunca bitirebilirsiniz.'),
     );
   };
 
@@ -181,7 +181,7 @@ export function mount(root, ctx) {
           bonus ? h('p', {}, `${nameOf(ps, target)} +1 (sadece ${winners.length} kişi bildi)`) : null),
         scoreStrip(ps, st.sc),
         h('button', { class: 'block pine', onclick: lobby }, 'Sonraki soru'),
-        finishBtn(ctx, () => st.sc));
+        finishBtn(ctx, () => st.sc, undefined, () => st.turn % ps.length === 0, 'Herkes hakkında eşit sayıda soru sorulunca bitirebilirsiniz.'));
     };
     let winners = [];
     if (q.type === 'ikisi') winners = Object.keys(guesses).filter((k) => guesses[k] === truth);

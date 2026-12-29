@@ -71,7 +71,7 @@ export function mount(root, ctx) {
           h('p', {}, `📱 Telefonu ${nameOf(ps, tr.holder)} alsın (karşı takım).`),
           h('p', { class: 'muted' }, `${TEAM_NAMES[tr.team]} ekrana bakmasın. Karşı takım ${nameOf(ps, tr.narrator)} için ne anlatacağını seçsin.`),
           h('button', { class: 'block pine', onclick: () => choose({ actor: tr.narrator, chooser: tr.holder, team: tr.team }) }, 'Seçmeye başla')),
-        finishBtn(ctx, raw),
+        finishBtn(ctx, raw, undefined, () => st.turn % (teams ? 2 : ps.length) === 0, teams ? 'İki takım eşit sayıda tur oynayınca bitirebilirsiniz.' : 'Herkes eşit sayıda anlatınca bitirebilirsiniz.'),
       );
       return;
     }
@@ -85,7 +85,7 @@ export function mount(root, ctx) {
         h('p', {}, `📱 Telefonu ${nameOf(ps, tr.chooser)} alsın, ${nameOf(ps, tr.actor)} bakmasın.`),
         h('p', { class: 'muted' }, `Tur ${st.turn + 1}/${st.turns.length}`),
         h('button', { class: 'block pine', onclick: () => choose(tr) }, 'Seçmeye başla')),
-      finishBtn(ctx, raw),
+      finishBtn(ctx, raw, undefined, () => st.turn % (teams ? 2 : ps.length) === 0, teams ? 'İki takım eşit sayıda tur oynayınca bitirebilirsiniz.' : 'Herkes eşit sayıda anlatınca bitirebilirsiniz.'),
     );
   };
 
@@ -170,7 +170,7 @@ export function mount(root, ctx) {
         h('p', {}, `${SESSIZ[k].emoji} ${item}`),
         h('p', { class: 'muted' }, `Anlatan: ${nameOf(ps, tr.actor)}`)),
       h('button', { class: 'block pine', onclick: lobby }, 'Devam'),
-      finishBtn(ctx, raw),
+      finishBtn(ctx, raw, undefined, () => st.turn % (teams ? 2 : ps.length) === 0, teams ? 'İki takım eşit sayıda tur oynayınca bitirebilirsiniz.' : 'Herkes eşit sayıda anlatınca bitirebilirsiniz.'),
     );
   };
   lobby();

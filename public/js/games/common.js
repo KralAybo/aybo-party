@@ -15,7 +15,11 @@ export function scoreStrip(players, sc) {
       .map((p) => h('span', { class: 'chip' }, `${p.name} ${Math.round((sc[p.id] || 0) * 10) / 10}`)));
 }
 
-export function finishBtn(ctx, getRaw, label = 'Oyunu bitir') {
+// Turnuvada oyun yalnızca herkes eşit sayıda oynadığında erken bitirilebilir.
+// fair: true / false ya da o anı söyleyen bir fonksiyon. Mini oyunlarda her zaman bitirilebilir.
+export function finishBtn(ctx, getRaw, label = 'Oyunu bitir', fair = true, why = 'Herkes eşit sayıda oynayınca bitirebilirsiniz.') {
+  const ok = ctx.mode !== 'tournament' || (typeof fair === 'function' ? fair() : fair);
+  if (!ok) return h('p', { class: 'muted center', style: 'font-size:13px' }, `🔒 ${why}`);
   return h('button', { class: 'block cream small', onclick: async () => {
     const { confirmSheet } = await import('../ui.js');
     if (await confirmSheet('Oyun bitsin mi? Puanlar kaydedilecek.', 'Bitir')) ctx.finish(getRaw());

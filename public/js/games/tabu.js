@@ -92,7 +92,7 @@ export function mount(root, ctx) {
           h('p', {}, `📱 Telefonu ${nameOf(ps, tr.holder)} tutsun (karşı takım).`),
           h('p', { class: 'muted' }, `Ekranı anlatıcıya göstersin, tabu yaparsa yakalasın ve düğmelere o bassın. Her turda ${FREE_PASSES} pas ücretsiz, sonrası −1.`),
           h('button', { class: 'block pine', onclick: () => play(tr) }, `${ROUND} saniyeyi başlat`)),
-        finishBtn(ctx, raw),
+        finishBtn(ctx, raw, undefined, () => st.turn % (teams ? 2 : ps.length) === 0, teams ? 'İki takım eşit sayıda tur oynayınca bitirebilirsiniz.' : 'Herkes eşit sayıda anlatınca bitirebilirsiniz.'),
       );
       return;
     }
@@ -104,7 +104,7 @@ export function mount(root, ctx) {
         h('p', { class: 'big' }, nameOf(ps, narrator)),
         h('p', { class: 'muted' }, `Telefonu anlatıcı tutsun, diğerleri ekranı görmesin. Her turda ${FREE_PASSES} pas ücretsiz, sonrası −1.`),
         h('button', { class: 'block pine', onclick: () => play({ narrator }) }, `${ROUND} saniyeyi başlat`)),
-      finishBtn(ctx, raw),
+      finishBtn(ctx, raw, undefined, () => st.turn % (teams ? 2 : ps.length) === 0, teams ? 'İki takım eşit sayıda tur oynayınca bitirebilirsiniz.' : 'Herkes eşit sayıda anlatınca bitirebilirsiniz.'),
     );
   };
 
@@ -156,7 +156,7 @@ export function mount(root, ctx) {
       h('div', { class: 'card center' }, h('h3', {}, 'Süre bitti!'),
         h('p', {}, teams ? `${TEAM_NAMES[tr.team]} bu turda ${got} kelime bildi.` : `${nameOf(ps, tr.narrator)} bu turda ${got} kelime anlattı.`)),
       h('button', { class: 'block pine', onclick: lobby }, 'Devam'),
-      finishBtn(ctx, raw),
+      finishBtn(ctx, raw, undefined, () => st.turn % (teams ? 2 : ps.length) === 0, teams ? 'İki takım eşit sayıda tur oynayınca bitirebilirsiniz.' : 'Herkes eşit sayıda anlatınca bitirebilirsiniz.'),
     );
   };
   lobby();
