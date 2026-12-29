@@ -62,12 +62,13 @@ export const CATALOG = {
     ],
   },
   'sarkiyi-bil': {
-    desc: 'Çalan şarkının adını ve sanatçısını ilk sen bil.',
+    desc: 'Çalan şarkının adını ve sanatçısını bil.',
     title: 'Şarkıyı Bil', emoji: '🎶', scored: true, phone: true,
     rules: [
       'Ortak havuzdan rastgele bir şarkı 30 saniye çalar. Adı gizlidir.',
-      'Şarkının adını ilk söyleyen +1, sanatçısını ilk söyleyen +1.',
-      'Cevabı göster ile şarkı açılır.',
+      'Herkes tahminini yüksek sesle söyler. Sonra "Cevabı göster" ile şarkının adı ve sanatçısı açılır.',
+      'Cevap açılınca herkes için işaretlenir: İsim ✓ / ✗, Sanatçı ✓ / ✗. Doğru bilen +1 (isim ve sanatçı ayrı ayrı).',
+      'Aynı anda söylendiyse birden fazla kişi doğru işaretlenebilir. Yanlış bilen sadece işaretlenir, puan kaybetmez.',
     ],
   },
   karaoke: {

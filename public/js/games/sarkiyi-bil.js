@@ -1,4 +1,4 @@
-import { h, clear, pickPlayer, toast, confetti, nameOf } from '../ui.js';
+import { h, clear, toast, confetti } from '../ui.js';
 import { shuffle } from '../util.js';
 import { playable } from '../setup-validate.js';
 import { zeroScores, scoreStrip, finishBtn } from './common.js';
@@ -28,17 +28,10 @@ export function mount(root, ctx) {
     }
     const tr = pool.find((t) => t.id === st.order[st.idx]);
     if (!tr) { st.idx++; save(); round(); return; }
-    if (!st.cur || st.cur.id !== tr.id) st.cur = { id: tr.id, title: null, artist: null };
+    if (!st.cur || st.cur.id !== tr.id || !st.cur.marks) st.cur = { id: tr.id, revealed: false, marks: {} };
     const r = st.cur;
-    const status = h('p', { class: 'center' });
     const panel = h('div', { class: 'playing' }, h('p', { class: 'disp', style: 'font-size:26px' }, '🎵 Hazır'), h('p', {}, 'Çal\'a basınca şarkı başlar.'));
     const answer = h('div');
-    const drawStatus = () => {
-      status.textContent = [
-        r.title ? `İsim: ${nameOf(ps, r.title)} ✓` : 'İsim: henüz kimse',
-        r.artist ? `Sanatçı: ${nameOf(ps, r.artist)} ✓` : 'Sanatçı: henüz kimse',
-      ].filter(Boolean).join(' · ');
-    };
     const play = () => {
       audio.src = tr.previewUrl;
       audio.currentTime = 0;
@@ -56,26 +49,44 @@ export function mount(root, ctx) {
     } });
     const drawPause = () => { pauseBtn.disabled = !ended; pauseBtn.textContent = ended && audio.paused ? '▶︎ Devam et' : '⏸ Duraklat'; };
     drawPause();
-    const award = async (key) => {
-      const who = await pickPlayer(ps, key === 'title' ? 'Şarkının adını kim bildi?' : 'Sanatçıyı kim bildi?');
-      if (!who) return;
-      r[key] = who; st.sc[who] += 1; save(); confetti(); drawStatus(); scores.replaceWith(scores = scoreStrip(ps, st.sc)); btns();
+    // Cevap açıldıktan sonra herkes için: isim doğru/yanlış, sanatçı doğru/yanlış.
+    // Aynı turda birden fazla kişi doğru ya da yanlış işaretlenebilir. Doğru +1, yanlış puan değiştirmez.
+    const marksBox = h('div');
+    const drawMarks = () => {
+      if (!r.revealed) { clear(answer); clear(marksBox); return; }
+      clear(answer).append(h('div', { class: 'card center' }, h('p', { class: 'disp', style: 'font-size:26px' }, tr.title), h('p', { style: 'font-weight:800' }, tr.artist)));
+      const pill = (pid, key, val, label) => {
+        const on = r.marks[pid]?.[key] === val;
+        return h('button', { class: 'small ' + (on ? (val === 'ok' ? 'pine' : '') : 'cream'), 'aria-pressed': String(on), style: 'flex:1;padding:4px 4px;font-size:14px;white-space:nowrap;margin:0', onclick: () => {
+          const m = (r.marks[pid] ||= {});
+          if (m[key] === 'ok') st.sc[pid] -= 1;
+          m[key] = m[key] === val ? null : val;
+          if (m[key] === 'ok') { st.sc[pid] += 1; confetti(); }
+          save(); scores.replaceWith(scores = scoreStrip(ps, st.sc)); drawMarks();
+        } }, label);
+      };
+      clear(marksBox).append(h('div', { class: 'card' },
+        h('h3', {}, 'Kim ne bildi?'),
+        h('p', { class: 'muted' }, 'Doğru bilen +1. Yanlış bilen sadece işaretlenir, puanı değişmez. Aynı anda birden fazla kişiyi işaretleyebilirsin.'),
+        h('ul', { class: 'list' }, ps.map((p) => h('li', { style: 'flex-wrap:wrap' },
+          h('b', { style: 'width:100%' }, p.name),
+          h('div', { class: 'row', style: 'width:100%;flex-wrap:nowrap;gap:5px' },
+            pill(p.id, 'title', 'ok', 'İsim ✓'), pill(p.id, 'title', 'no', 'İsim ✗'),
+            pill(p.id, 'artist', 'ok', 'Sanatçı ✓'), pill(p.id, 'artist', 'no', 'Sanatçı ✗')))))));
     };
     const btnBox = h('div');
     const btns = () => clear(btnBox).append(
       h('div', { class: 'row' },
         h('button', { class: 'pine', style: 'flex:1', onclick: play }, '▶︎ Baştan çal'),
         pauseBtn),
-      h('div', { class: 'row' },
-        h('button', { style: 'flex:1', disabled: !!r.title, onclick: () => award('title') }, 'İsmi bildi'),
-        h('button', { style: 'flex:1', disabled: !!r.artist, onclick: () => award('artist') }, 'Sanatçıyı bildi')),
-      h('button', { class: 'block sun', onclick: () => clear(answer).append(h('div', { class: 'card center' }, h('p', { class: 'disp', style: 'font-size:26px' }, tr.title), h('p', { style: 'font-weight:800' }, tr.artist))) }, 'Cevabı göster'),
+      r.revealed ? null : h('button', { class: 'block sun', onclick: () => { r.revealed = true; save(); btns(); drawMarks(); } }, 'Cevabı göster'),
+      marksBox,
       h('button', { class: 'block pine', onclick: () => { st.idx++; save(); round(); } }, 'Sonraki şarkı'),
     );
     let scores = scoreStrip(ps, st.sc);
     btns();
-    drawStatus();
-    clear(root).append(scores, h('p', { class: 'muted' }, `Şarkı ${st.idx + 1}/${st.order.length}`), panel, status, answer, btnBox, finishBtn(ctx, () => { stop(); return st.sc; }));
+    drawMarks();
+    clear(root).append(scores, h('p', { class: 'muted' }, `Şarkı ${st.idx + 1}/${st.order.length}`), panel, answer, btnBox, finishBtn(ctx, () => { stop(); return st.sc; }));
   };
 
   if (pool.length === 0) {
