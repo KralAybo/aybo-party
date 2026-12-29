@@ -163,3 +163,21 @@ export const CATALOG = {
 };
 
 export const MINI_GAMES = ['tabu', 'sessiz-sinema', 'ayni-kelime', 'bomba', 'casus', 'sarkiyi-bil', 'karaoke', 'dj', 'taniyoruz', 'grubun-en', 'sherlock', 'hikaye', 'kulaktan', 'gizli-kelime', 'noel-baba'];
+
+// Turnuvada bir oyun tekrar oynanınca sıraya "tabu#2" gibi eklenir: ayrı bir etkinlik, ayrı puan.
+export const baseId = (id) => String(id).split('#')[0];
+export const repeatNo = (id) => Number(String(id).split('#')[1] || 1);
+export function gameInfo(id) {
+  const g = CATALOG[baseId(id)];
+  if (!g) return g;
+  const n = repeatNo(id);
+  return n > 1 ? { ...g, title: `${g.title} (${n}. kez)` } : g;
+}
+// Şu anki oyunun hemen arkasına aynı oyunun yeni bir kopyasını ekler.
+export function addRepeat(sequence, index) {
+  const base = baseId(sequence[index]);
+  const n = sequence.filter((x) => baseId(x) === base).length + 1;
+  const out = [...sequence];
+  out.splice(index + 1, 0, `${base}#${n}`);
+  return out;
+}

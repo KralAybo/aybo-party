@@ -1,4 +1,4 @@
-import { CATALOG } from './catalog.js';
+import { CATALOG, gameInfo } from './catalog.js';
 
 export function rankingPoints(raw) {
   const ids = Object.keys(raw);
@@ -13,7 +13,7 @@ export function rankingPoints(raw) {
 
 export function activityPoints(t, id) {
   const r = t.results?.[id];
-  if (!CATALOG[id]?.scored || !r?.raw) return null;
+  if (!gameInfo(id)?.scored || !r?.raw) return null;
   const raw = {};
   for (const p of t.players) raw[p.id] = r.raw[p.id] || 0;
   const pts = rankingPoints(raw);

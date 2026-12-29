@@ -102,3 +102,17 @@ test('Bomba: gizli süre 20–60 sn, 8 tur, turnuvada ve mini oyunlarda', async 
   assert.ok(KATEGORILER.length >= 50); assert.equal(new Set(KATEGORILER).size, KATEGORILER.length);
   for (const id of ['bomba', 'casus']) { assert.ok(NIGHT.includes(id)); assert.ok(MINI_GAMES.includes(id)); assert.ok(CATALOG[id].scored); assert.equal(typeof GAMES[id].mount, 'function'); }
 });
+
+test('Turnuvada tekrar: oyun hemen arkasına ayrı etkinlik olarak eklenir, ayrı puan verir', async () => {
+  const { addRepeat, baseId, gameInfo } = await import('../public/js/catalog.js');
+  const { totals } = await import('../public/js/scoring.js');
+  const seq = addRepeat(['tabu', 'bomba'], 0);
+  assert.deepEqual(seq, ['tabu', 'tabu#2', 'bomba']);
+  assert.deepEqual(addRepeat(seq, 1), ['tabu', 'tabu#2', 'tabu#3', 'bomba']);
+  assert.equal(baseId('tabu#2'), 'tabu');
+  assert.equal(gameInfo('tabu#2').title, 'Tabu (2. kez)');
+  assert.equal(gameInfo('tabu#2').scored, true);
+  const t = { players: [{ id: 'a' }, { id: 'b' }], sequence: seq, wordScore: {},
+    results: { tabu: { raw: { a: 2, b: 1 }, joker: [] }, 'tabu#2': { raw: { a: 0, b: 5 }, joker: [] } } };
+  assert.deepEqual(totals(t), { a: 3, b: 3 });
+});

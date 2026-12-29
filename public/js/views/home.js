@@ -1,5 +1,5 @@
 import { h, foot, rulesSheet, confirmSheet } from '../ui.js';
-import { CATALOG, MINI_GAMES, NIGHT } from '../catalog.js';
+import { CATALOG, MINI_GAMES, NIGHT, gameInfo } from '../catalog.js';
 import { setupStatus } from '../setup-validate.js';
 import { isIOS, isStandalone } from './guide.js';
 
@@ -46,7 +46,7 @@ function tournamentCard({ store, go }) {
       h('button', { class: 'pine', disabled: !s.ready, onclick: () => go('turnuva') }, 'Başlat'),
     );
   } else if (t.status === 'running') {
-    const cur = CATALOG[t.sequence[t.index]];
+    const cur = gameInfo(t.sequence[t.index]);
     card.append(
       h('p', {}, cur ? `${t.phase === 'playing' ? 'Şu an oynanan' : 'Sıradaki'}: ${cur.emoji} ${cur.title} (${t.index + 1}/${t.sequence.length})` : 'Gün sonu: gizli kelime puanları'),
       h('p', { class: 'muted' }, '💾 Turnuva kayıtlı. Mini oyun oynasanız ya da uygulamayı kapatsanız da “Devam et” ile kaldığınız yerden sürer.'),

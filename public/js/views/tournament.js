@@ -1,5 +1,5 @@
 import { h, header, foot, clear, sheet, pickPlayer, confirmSheet, confetti, toast, rulesSheet, nameOf } from '../ui.js';
-import { CATALOG, NIGHT } from '../catalog.js';
+import { CATALOG, NIGHT, gameInfo, baseId, addRepeat } from '../catalog.js';
 import { setupStatus } from '../setup-validate.js';
 import { updateT } from '../tstate.js';
 import { standings, activityPoints, finalResult, rankingPoints, totals } from '../scoring.js';
@@ -27,7 +27,7 @@ export function liveStandings(t, id, raw) {
   const plus = {};
   const full = Object.fromEntries(t.players.map((p) => [p.id, raw?.[p.id] || 0]));
   const differs = new Set(Object.values(full)).size > 1; // nothing to show before anyone pulls ahead
-  if (raw && id && CATALOG[id]?.scored && differs) {
+  if (raw && id && gameInfo(id)?.scored && differs) {
     const pts = rankingPoints(full);
     for (const pid of t.results?.[id]?.joker || []) if (pid in pts) pts[pid] *= 2;
     for (const p of t.players) { plus[p.id] = pts[p.id]; tot[p.id] += pts[p.id]; }
@@ -76,9 +76,9 @@ function startScreen(root, { store, go }) {
       h('h3', {}, '📋 Bu gecenin programı'),
       h('ol', { class: 'list', style: 'padding:0' }, NIGHT.map((id, i) => h('li', {},
         h('b', { style: 'min-width:1.4em' }, `${i + 1}.`),
-        h('span', { style: 'font-size:22px' }, CATALOG[id].emoji),
-        h('div', { class: 'grow' }, h('b', {}, CATALOG[id].title), h('div', { class: 'muted' }, CATALOG[id].desc)),
-        h('span', { class: 'chip ' + (CATALOG[id].scored ? 'on' : 'off') }, CATALOG[id].scored ? 'Puanlı' : 'Puansız')))),
+        h('span', { style: 'font-size:22px' }, gameInfo(id).emoji),
+        h('div', { class: 'grow' }, h('b', {}, gameInfo(id).title), h('div', { class: 'muted' }, gameInfo(id).desc)),
+        h('span', { class: 'chip ' + (gameInfo(id).scored ? 'on' : 'off') }, gameInfo(id).scored ? 'Puanlı' : 'Puansız')))),
       h('p', { style: 'margin-top:10px' }, `${CATALOG['gizli-kelime'].emoji} Bütün gün: ${CATALOG['gizli-kelime'].title}. ${CATALOG['gizli-kelime'].desc}`)),
     h('div', { class: 'card' },
       h('h3', {}, '🏆 Puanlama'),
@@ -98,7 +98,7 @@ function startScreen(root, { store, go }) {
 function introScreen(root, { store, go }) {
   const t = store.get().tournament;
   const id = t.sequence[t.index];
-  const g = CATALOG[id];
+  const g = gameInfo(id);
   const jokers = new Set();
   const free = t.players.filter((p) => !t.jokersUsed[p.id]);
   root.append(
@@ -139,9 +139,9 @@ function playScreen(root, { store, go }) {
   const id = t.sequence[t.index];
   const stage = h('div');
   root.append(topBar(store, go, { live: true }), h('div', { class: 'row', style: 'margin-top:10px' },
-    h('h2', { style: 'flex:1' }, `${CATALOG[id].emoji} ${CATALOG[id].title}`),
+    h('h2', { style: 'flex:1' }, `${gameInfo(id).emoji} ${gameInfo(id).title}`),
     h('button', { class: 'icon sun', 'aria-label': 'Nasıl oynanır', onclick: () => rulesSheet(id) }, '?')), stage);
-  GAMES[id].mount(stage, {
+  GAMES[baseId(id)].mount(stage, {
     mode: 'tournament',
     onLeave: (fn) => { window.__leave = fn; },
     players: t.players,
@@ -166,7 +166,7 @@ function resultScreen(root, { store, go }) {
   root.append(
     topBar(store, go),
     h('div', { class: 'card' },
-      h('h2', {}, `${CATALOG[id].emoji} ${CATALOG[id].title} bitti`),
+      h('h2', {}, `${gameInfo(id).emoji} ${gameInfo(id).title} bitti`),
       pts ? h('ul', { class: 'list' }, [...t.players].sort((a, b) => pts[b.id] - pts[a.id]).map((p) => h('li', {},
         h('b', { class: 'grow' }, p.name, r.joker.includes(p.id) ? ' 🃏' : ''),
         h('span', { class: 'muted' }, `ham ${Math.round((r.raw[p.id] || 0) * 10) / 10}`),
@@ -176,6 +176,15 @@ function resultScreen(root, { store, go }) {
       updateT(store, (x) => { x.index++; x.phase = 'intro'; });
       go('turnuva');
     } }, t.index + 1 < t.sequence.length ? 'Sonraki etkinlik' : 'Gün sonuna geç'),
+    h('button', { class: 'block cream', onclick: async () => {
+      const g = gameInfo(baseId(id));
+      const msg = g.scored
+        ? `${g.emoji} ${g.title} aynı uzunlukta bir kez daha oynansın mı? Ayrı bir etkinlik sayılır, ayrıca sıralama puanı verir.`
+        : `${g.emoji} ${g.title} bir kez daha oynansın mı?`;
+      if (!(await confirmSheet(msg, 'Bir kez daha'))) return;
+      updateT(store, (x) => { x.sequence = addRepeat(x.sequence, x.index); x.index++; x.phase = 'intro'; });
+      go('turnuva');
+    } }, `🔁 ${gameInfo(baseId(id)).title} bir kez daha`),
     foot(),
   );
 }
@@ -258,7 +267,7 @@ export function scoreboardView(root, { store, go }) {
   const t = store.get().tournament;
   if (!t || t.status === 'setup') { go('ana'); return; }
   const rows = standings(t);
-  const done = t.sequence.filter((id) => CATALOG[id].scored && t.results[id]?.raw);
+  const done = t.sequence.filter((id) => gameInfo(id).scored && t.results[id]?.raw);
   root.append(
     header('📊 Puan tablosu', { back: () => go('turnuva') }),
     h('div', { class: 'card' }, h('ul', { class: 'list' }, rows.map((r) => h('li', {},
@@ -267,7 +276,7 @@ export function scoreboardView(root, { store, go }) {
     done.length ? h('div', { class: 'card' }, h('h3', {}, 'Etkinlik puanları'),
       h('ul', { class: 'list' }, done.map((id) => {
         const pts = activityPoints(t, id);
-        return h('li', {}, h('span', {}, CATALOG[id].emoji), h('span', { class: 'grow' },
+        return h('li', {}, h('span', {}, gameInfo(id).emoji), h('span', { class: 'grow' },
           t.players.map((p) => `${p.name} ${pts[p.id]}`).join(' · ')));
       }))) : null,
     h('div', { class: 'card' }, h('h3', {}, '🤫 Gizli kelime'),
