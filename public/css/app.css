@@ -10,70 +10,75 @@
 /* VOICE: yılbaşı partisi, oyun gecesi, gürültülü ama okunur
    IDEA: masaya yapıştırılmış parti çıkartmaları ve tavandan sarkan ışık zinciri
    PICTURE: ağaçlı simge ve ana sayfa üstündeki ışık zinciri
-   COLOUR/TYPE: sarı zemin, kırmızı aksiyon, çam yeşili puan; Lilita One + Nunito
+   COLOUR/TYPE: gece mavisi/mor zemin, yıldızlar, altın ışıklar, pembe aksiyon, yeşil puan; Lilita One + Nunito
    LAYOUT: tek sütun, telefon için, büyük düğmeler */
-:root{--sun:#FFC928;--red:#D7262E;--pine:#17804A;--ink:#2A1A0C;--cream:#FFF8E6;--sun-deep:#F2B300;--r:18px;--shadow:3px 3px 0 var(--ink)}
+:root{--sun:#FFC94A;--red:#E23A63;--pine:#1FA874;--ink:#05071C;--cream:#FFF3DC;--sun-deep:#F2A900;--night:#0B0F2E;--panel:#1B1F55;--panel2:#2A2F72;--violet:#8B5CF6;--cyan:#5CE1FF;--r:18px;--shadow:3px 3px 0 var(--ink)}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;background:var(--sun);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-body{min-height:100dvh;overflow-x:clip}
+html,body{margin:0;background:var(--night);color:var(--cream);font:17px/1.5 Nunito,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{min-height:100dvh;overflow-x:clip;background:
+  radial-gradient(1.5px 1.5px at 12% 18%,#fff8 50%,#0000 51%),radial-gradient(1px 1px at 78% 9%,#fff9 50%,#0000 51%),
+  radial-gradient(1.5px 1.5px at 64% 31%,#fff6 50%,#0000 51%),radial-gradient(1px 1px at 33% 47%,#fff7 50%,#0000 51%),
+  radial-gradient(1.5px 1.5px at 88% 58%,#fff6 50%,#0000 51%),radial-gradient(1px 1px at 6% 72%,#fff7 50%,#0000 51%),
+  radial-gradient(1px 1px at 52% 86%,#fff6 50%,#0000 51%),radial-gradient(120% 70% at 50% 0%,#2A1B6B 0%,#0B0F2E 60%) fixed,var(--night)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #app{max-width:560px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom))}
 h1,h2,h3,.disp{font-family:'Lilita One',system-ui,sans-serif;font-weight:400;line-height:1.08;margin:0}
-h1{font-size:38px;color:var(--red);-webkit-text-stroke:1.2px var(--ink);paint-order:stroke fill;text-wrap:balance}
+h1{font-size:38px;color:var(--sun);-webkit-text-stroke:1.2px var(--ink);paint-order:stroke fill;text-wrap:balance;text-shadow:0 0 18px #FFC94A88}
 h2{font-size:26px;text-wrap:balance}
 h3{font-size:20px}
 p{margin:.4em 0}
 .muted{opacity:.75;font-size:15px}
-.card{background:var(--cream);border:2.5px solid var(--ink);border-radius:var(--r);box-shadow:var(--shadow);padding:14px 16px;margin:14px 0}
+.card{background:var(--panel);border:2.5px solid var(--ink);border-radius:var(--r);box-shadow:var(--shadow);padding:14px 16px;margin:14px 0}
 .card.red{background:var(--red);color:var(--cream)}
 .card.pine{background:var(--pine);color:var(--cream)}
 .card.ghost{opacity:.5;box-shadow:none;border-style:dashed}
 button,.btn{font:inherit;font-family:'Lilita One',system-ui,sans-serif;font-size:18px;min-height:48px;padding:6px 20px;border:2.5px solid var(--ink);border-radius:999px;background:var(--red);color:var(--cream);box-shadow:var(--shadow);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;margin:6px 6px 0 0}
 button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
-button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-button.pine{background:var(--pine)}button.cream{background:var(--cream);color:var(--ink)}button.sun{background:var(--sun);color:var(--ink)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+button.pine{background:var(--pine)}button.cream{background:var(--panel2);color:var(--cream)}button.sun{background:var(--sun);color:var(--ink)}
 button.small{font-size:15px;min-height:44px;padding:4px 14px}
 button.block{display:flex;width:100%;margin:10px 0 0}
 button:disabled{opacity:.45;box-shadow:none;cursor:default;transform:none}
 button.icon{width:44px;padding:0;min-height:44px;font-size:20px}
-input,textarea,select{font:inherit;font-size:16px;width:100%;padding:12px 14px;border:2.5px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink)}
+input,textarea,select{font:inherit;font-size:16px;width:100%;padding:12px 14px;border:2.5px solid var(--ink);border-radius:14px;background:#0F1340;color:var(--cream)}
+::placeholder{color:#FFF3DC80}
 textarea{min-height:90px;resize:vertical}
 label{display:block;font-weight:700;margin:10px 0 4px}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .row>input{flex:1}
-.err{color:var(--red);font-weight:700;font-size:15px;margin-top:6px}
+.err{color:#FF7A9A;font-weight:700;font-size:15px;margin-top:6px}
 .top{display:flex;align-items:center;gap:8px;margin-bottom:6px}
 .top h2{flex:1}
 .foot{text-align:center;font-size:13px;opacity:.7;margin-top:28px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.chip{font-size:14px;font-weight:700;padding:3px 10px;border:2px solid var(--ink);border-radius:999px;background:var(--sun)}
-.chip.on{background:var(--pine);color:var(--cream)}.chip.off{background:var(--cream)}
+.chip{font-size:14px;font-weight:700;padding:3px 10px;border:2px solid var(--ink);border-radius:999px;background:var(--sun);color:var(--ink)}
+.chip.on{background:var(--pine);color:var(--cream)}.chip.off{background:var(--panel2);color:var(--cream)}
 .list{list-style:none;margin:8px 0 0;padding:0}
-.list li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:2px dashed rgba(42,26,12,.25)}
+.list li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:2px dashed rgba(255,243,220,.18)}
 .list li:last-child{border-bottom:0}
 .list .grow{flex:1}
-.score{font-family:'Lilita One',sans-serif;font-size:22px;color:var(--pine);font-variant-numeric:tabular-nums}
+.score{font-family:'Lilita One',sans-serif;font-size:22px;color:#3DDC97;font-variant-numeric:tabular-nums}
 .big{font-family:'Lilita One',sans-serif;font-size:44px;line-height:1.05;text-align:center;margin:12px 0}
 .center{text-align:center}
 .lights{height:34px;margin:-6px -16px 6px;background:no-repeat center/100% 100%}
 .tree-hero{display:flex;align-items:center;gap:14px}
 .tree-hero svg{flex:none;width:92px;height:92px}
 .overlay{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
-.overlay.curtain{background:var(--red);color:var(--cream)}
+.overlay.curtain{background:radial-gradient(90% 60% at 50% 30%,#4B2A9E,#160F45);color:var(--cream)}
 .overlay.curtain h2{font-size:34px;color:var(--cream)}
-.sheet-bg{position:fixed;inset:0;z-index:40;background:rgba(42,26,12,.55);display:flex;align-items:flex-end;justify-content:center}
-.sheet{background:var(--cream);border:2.5px solid var(--ink);border-bottom:0;border-radius:24px 24px 0 0;width:100%;max-width:560px;max-height:88dvh;overflow:auto;padding:18px 18px max(22px,env(safe-area-inset-bottom))}
+.sheet-bg{position:fixed;inset:0;z-index:40;background:rgba(3,5,20,.72);display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--panel);border:2.5px solid var(--ink);border-bottom:0;border-radius:24px 24px 0 0;width:100%;max-width:560px;max-height:88dvh;overflow:auto;padding:18px 18px max(22px,env(safe-area-inset-bottom))}
 .sheet ul{padding-left:20px}
 .playing{background:var(--pine);color:var(--cream);border:2.5px solid var(--ink);border-radius:var(--r);padding:26px;text-align:center;box-shadow:var(--shadow)}
 .bars{display:flex;justify-content:center;gap:6px;height:44px;align-items:flex-end;margin-top:12px}
 .bars i{width:9px;background:var(--sun);border-radius:4px;animation:bar 1s ease-in-out infinite}
 .bars i:nth-child(2){animation-delay:.15s}.bars i:nth-child(3){animation-delay:.3s}.bars i:nth-child(4){animation-delay:.45s}.bars i:nth-child(5){animation-delay:.6s}
 @keyframes bar{0%,100%{height:10px}50%{height:44px}}
-.tabu-word{font-family:'Lilita One',sans-serif;font-size:40px;text-align:center;color:var(--red);margin:6px 0}
+.tabu-word{font-family:'Lilita One',sans-serif;font-size:40px;text-align:center;color:var(--sun);text-shadow:0 0 14px #FFC94A66;margin:6px 0}
 .tabu-ban{list-style:none;padding:0;margin:8px 0;text-align:center;font-weight:800;font-size:19px}
 .tabu-ban li{padding:3px 0}
 .timer{font-family:'Lilita One',sans-serif;font-size:30px;text-align:center;font-variant-numeric:tabular-nums}
-.timer.low{color:var(--red)}
+.timer.low{color:#FF7A9A}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
 .confetti i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:fall 1.4s ease-in forwards}
 @keyframes fall{to{transform:translateY(105dvh) rotate(540deg)}}
@@ -87,10 +92,15 @@ label{display:block;font-weight:700;margin:10px 0 4px}
 .seg button{margin:0}
 .pill-pick button{margin:4px 4px 0 0}
 .pill-pick button.sel{background:var(--pine)}
-.livebar{position:sticky;top:0;z-index:5;display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;white-space:nowrap;background:var(--sun);padding:6px 0;margin:2px 0 4px;font-size:12px}
+.livebar{position:sticky;top:0;z-index:5;display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;white-space:nowrap;background:#0B0F2Ee6;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:6px 0;margin:2px 0 4px;font-size:12px}
 .livebar::-webkit-scrollbar{display:none}
 .livebar .chip{font-size:12px;padding:2px 9px;border-width:1.5px;flex:none}
 .livebar .chip.lead{background:var(--pine);color:var(--cream)}
 .livebar .plus{opacity:.8;font-weight:700}
 .livebar>:first-child{margin-left:auto}.livebar>:last-child{margin-right:auto}
 [hidden]{display:none!important}
+
+/* Gece teması: ışık zinciri yanıp söner */
+.bulb{animation:twinkle 2.4s ease-in-out infinite}
+.bulb:nth-of-type(2n){animation-delay:.8s}.bulb:nth-of-type(3n){animation-delay:1.6s}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.45}}

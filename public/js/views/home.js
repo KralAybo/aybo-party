@@ -4,23 +4,24 @@ import { setupStatus } from '../setup-validate.js';
 import { isIOS, isStandalone } from './guide.js';
 
 function lights() {
-  const colors = ['#D7262E', '#17804A', '#FFF8E6', '#D7262E', '#17804A', '#FFF8E6', '#D7262E', '#17804A', '#FFF8E6'];
+  const colors = ['#FFC94A', '#E23A63', '#5CE1FF', '#1FA874', '#8B5CF6', '#FFC94A', '#E23A63', '#5CE1FF', '#1FA874'];
   const ns = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(ns, 'svg');
   svg.setAttribute('viewBox', '0 0 360 40');
   svg.setAttribute('preserveAspectRatio', 'none');
   svg.setAttribute('aria-hidden', 'true');
-  svg.setAttribute('style', 'display:block;width:calc(100% + 32px);height:40px;margin:-4px -16px 4px');
+  svg.setAttribute('style', 'display:block;width:calc(100% + 32px);height:40px;margin:-4px -16px 4px;overflow:visible');
   const wire = document.createElementNS(ns, 'path');
   wire.setAttribute('d', 'M0 6 Q90 30 180 8 T360 6');
-  wire.setAttribute('fill', 'none'); wire.setAttribute('stroke', '#2A1A0C'); wire.setAttribute('stroke-width', '2');
+  wire.setAttribute('fill', 'none'); wire.setAttribute('stroke', '#6B6FA8'); wire.setAttribute('stroke-width', '2');
   svg.append(wire);
   colors.forEach((c, i) => {
     const x = 20 + i * 40;
     const y = 6 + Math.abs(Math.sin((x / 360) * Math.PI * 2)) * 14 + 6;
     const b = document.createElementNS(ns, 'ellipse');
     b.setAttribute('cx', x); b.setAttribute('cy', y + 6); b.setAttribute('rx', 6); b.setAttribute('ry', 9);
-    b.setAttribute('fill', c); b.setAttribute('stroke', '#2A1A0C'); b.setAttribute('stroke-width', '2');
+    b.setAttribute('fill', c); b.setAttribute('class', 'bulb');
+    b.setAttribute('style', `filter:drop-shadow(0 0 5px ${c}) drop-shadow(0 0 10px ${c})`);
     svg.append(b);
   });
   return svg;

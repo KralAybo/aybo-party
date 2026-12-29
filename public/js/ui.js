@@ -95,7 +95,7 @@ export function toast(msg) {
 
 export function confetti() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const colors = ['#D7262E', '#17804A', '#FFF8E6', '#2A1A0C'];
+  const colors = ['#FFC94A', '#E23A63', '#1FA874', '#5CE1FF', '#8B5CF6', '#FFF3DC'];
   const box = h('div', { class: 'confetti', 'aria-hidden': 'true' });
   for (let i = 0; i < 46; i++) {
     box.append(h('i', { style: `left:${Math.random() * 100}%;background:${colors[i % 4]};animation-delay:${Math.random() * 0.4}s;transform:rotate(${Math.random() * 180}deg)` }));

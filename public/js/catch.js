@@ -25,7 +25,7 @@ export async function catchFlow(players, words, caughtList = []) {
   if (!ok) return null;
   await curtain(nameOf(players, caught), 'Kelimeni sadece sen göreceksin.');
   const right = await new Promise((res) => {
-    const box = h('div', { class: 'overlay', style: 'background:var(--cream)' },
+    const box = h('div', { class: 'overlay', style: 'background:var(--panel)' },
       h('p', {}, 'Senin kelimen:'),
       h('p', { class: 'big' }, words[caught]?.word ?? '?'),
       h('p', {}, `${nameOf(players, catcher)} bu kelimeyi mi söyledi?`),
