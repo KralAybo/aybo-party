@@ -82,3 +82,22 @@ test('Gizli kelime: 5 kez söyleyen en fazla +1, yakalanan alamaz', async () => 
   const ps = [{ id: 'a' }, { id: 'b' }, { id: 'c' }];
   assert.deepEqual(wordBonus(ps, { a: true, b: true }, ['b']), { a: 1, b: 0, c: 0 });
 });
+
+test('Casus kim?: herkes bir kez casus, puanlama', async () => {
+  const { casusRounds, casusScore } = await import('../public/js/games/casus.js');
+  const { YERLER } = await import('../public/js/data/casus-bomba.js');
+  const r = casusRounds(['a', 'b', 'c', 'd'], YERLER);
+  assert.deepEqual(r.map((x) => x.spy).sort(), ['a', 'b', 'c', 'd']);
+  assert.equal(new Set(r.map((x) => x.place)).size, 4);
+  assert.deepEqual(casusScore(['a', 'b', 'c'], 'b', false), { a: 1, b: 0, c: 1 });
+  assert.deepEqual(casusScore(['a', 'b', 'c'], 'b', true), { a: 0, b: 2, c: 0 });
+  assert.equal(new Set(YERLER).size, YERLER.length);
+});
+
+test('Bomba: gizli süre 20–60 sn, 8 tur, turnuvada ve mini oyunlarda', async () => {
+  const { fuse, ROUNDS } = await import('../public/js/games/bomba.js');
+  const { KATEGORILER } = await import('../public/js/data/casus-bomba.js');
+  assert.equal(fuse(() => 0), 20); assert.equal(fuse(() => 0.9999), 60); assert.equal(ROUNDS, 8);
+  assert.ok(KATEGORILER.length >= 50); assert.equal(new Set(KATEGORILER).size, KATEGORILER.length);
+  for (const id of ['bomba', 'casus']) { assert.ok(NIGHT.includes(id)); assert.ok(MINI_GAMES.includes(id)); assert.ok(CATALOG[id].scored); assert.equal(typeof GAMES[id].mount, 'function'); }
+});

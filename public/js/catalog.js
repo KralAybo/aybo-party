@@ -1,4 +1,4 @@
-export const NIGHT = ['tabu', 'sessiz-sinema', 'ayni-kelime', 'kulaktan', 'dj', 'sarkiyi-bil', 'karaoke', 'hikaye', 'taniyoruz', 'grubun-en', 'sherlock', 'noel-baba'];
+export const NIGHT = ['tabu', 'sessiz-sinema', 'ayni-kelime', 'bomba', 'kulaktan', 'dj', 'sarkiyi-bil', 'karaoke', 'hikaye', 'taniyoruz', 'casus', 'grubun-en', 'sherlock', 'noel-baba'];
 
 export const AYBO_PENALTY = "Sonuncu, bir hafta boyunca WhatsApp, Instagram ve TikTok'ta birincinin seçtiği bir fotoğrafını profil fotoğrafı yapar. Süre dolmadan değiştirirse ceza baştan başlar.";
 
@@ -40,6 +40,27 @@ export const CATALOG = {
       'İkisi aynı kelimeyi söylerse takıma +1, farklıysa puan yok. Ekleri farklı olsa da (kar / karlar) aynı sayılır, karar telefonu tutanın.',
       '10’ar kelime sonunda puanı yüksek olan takım kazanır, eşitlikte birer kelime daha oynanır. Takımın puanı takımdaki herkese yazılır.',
       'Takımsız (2–3 kişi) oynanırsa ikililer sırayla oynar, aynı kelimeyi söyleyen ikilinin ikisi de +1 alır.',
+    ],
+  },
+  bomba: {
+    desc: 'Kategoriden bir şey söyle, telefonu yanındakine ver. Bomba kimin elinde patlarsa −1.',
+    title: 'Bomba', emoji: '💣', scored: true, phone: true,
+    rules: [
+      'Ekranda bir kategori çıkar (Futbolcu, Meyve, K ile başlayan kelime…). Bomba gizli bir sürede patlar: 20 ile 60 saniye arası, kimse bilmez.',
+      'Telefonu tutan kategoriden bir şey söyler ve telefonu hemen yanındakine verir. Söylenmiş bir şey tekrar edilmez, takılan da beklemeden telefonu tutmaya devam eder.',
+      'Bomba kimin elinde patlarsa −1. 8 tur oynanır.',
+      'Duraklat düğmesi süreyi durdurur.',
+    ],
+  },
+  casus: {
+    desc: 'Herkes aynı yeri görür, casus görmez. Sorularla casusu bulun, casus da yeri bulmaya çalışsın.',
+    title: 'Casus kim?', emoji: '🕵️‍♂️', scored: true, phone: true,
+    rules: [
+      'Telefon elden ele dolaşır, herkes perdenin arkasında aynı yeri görür (Hastane, Uçak, Berber…). Birinin ekranında ise “Casus sensin” yazar.',
+      'Sırayla birbirinize yerle ilgili sorular sorarsınız. Cevaplar ne çok açık ne çok belirsiz olmalı: casus yeri anlamasın ama siz de casus olmadığınızı gösterin.',
+      '4 dakika sonunda ya da istediğiniz an hep birlikte casusu seçersiniz.',
+      'Casus yakalanırsa son bir şansı var: yeri tahmin eder. Bilemezse casus olmayan herkes +1. Yanlış kişi seçilirse ya da casus yeri bilirse casus +2.',
+      'Casus istediği an kendini açıklayıp yeri tahmin edebilir. Herkes bir kez casus olur.',
     ],
   },
   hikaye: {
@@ -141,4 +162,4 @@ export const CATALOG = {
   },
 };
 
-export const MINI_GAMES = ['tabu', 'sessiz-sinema', 'ayni-kelime', 'sarkiyi-bil', 'karaoke', 'dj', 'taniyoruz', 'grubun-en', 'sherlock', 'hikaye', 'kulaktan', 'gizli-kelime', 'noel-baba'];
+export const MINI_GAMES = ['tabu', 'sessiz-sinema', 'ayni-kelime', 'bomba', 'casus', 'sarkiyi-bil', 'karaoke', 'dj', 'taniyoruz', 'grubun-en', 'sherlock', 'hikaye', 'kulaktan', 'gizli-kelime', 'noel-baba'];

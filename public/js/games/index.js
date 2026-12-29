@@ -11,9 +11,11 @@ import * as kulaktan from './kulaktan.js';
 import * as sherlock from './sherlock.js';
 import * as sessizSinema from './sessiz-sinema.js';
 import * as ayniKelime from './ayni-kelime.js';
+import * as bomba from './bomba.js';
+import * as casus from './casus.js';
 
 export const GAMES = {
   tabu, hikaye, dj, 'sarkiyi-bil': sarkiyiBil, karaoke, taniyoruz,
   'grubun-en': grubunEn, 'noel-baba': noelBaba, 'gizli-kelime': gizliKelime, kulaktan, sherlock,
-  'sessiz-sinema': sessizSinema, 'ayni-kelime': ayniKelime,
+  'sessiz-sinema': sessizSinema, 'ayni-kelime': ayniKelime, bomba, casus,
 };

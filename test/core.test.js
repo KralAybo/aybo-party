@@ -134,7 +134,7 @@ test('setupStatus requires 10+ pool songs (hand-added count too), 5 DJ songs eac
 });
 
 test('catalog: night order and scored flags match the spec', () => {
-  assert.deepEqual(NIGHT, ['tabu', 'sessiz-sinema', 'ayni-kelime', 'kulaktan', 'dj', 'sarkiyi-bil', 'karaoke', 'hikaye', 'taniyoruz', 'grubun-en', 'sherlock', 'noel-baba']);
+  assert.deepEqual(NIGHT, ['tabu', 'sessiz-sinema', 'ayni-kelime', 'bomba', 'kulaktan', 'dj', 'sarkiyi-bil', 'karaoke', 'hikaye', 'taniyoruz', 'casus', 'grubun-en', 'sherlock', 'noel-baba']);
   assert.ok(!('bowling' in CATALOG));
   assert.deepEqual(NIGHT.filter((id) => !CATALOG[id].scored), ['kulaktan', 'hikaye', 'grubun-en', 'sherlock', 'noel-baba']);
 });
