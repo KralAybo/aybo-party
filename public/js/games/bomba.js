@@ -2,6 +2,7 @@ import { h, clear, pickPlayer, timer, confetti } from '../ui.js';
 import { shuffle } from '../util.js';
 import { KATEGORILER } from '../data/casus-bomba.js';
 import { zeroScores, scoreStrip, finishBtn } from './common.js';
+import { newDeck, draw as drawFresh } from '../seen.js';
 
 export const ROUNDS = 8;
 export const MIN_S = 20, MAX_S = 60;
@@ -22,7 +23,7 @@ const beep = (freq, ms) => {
 
 export function mount(root, ctx) {
   const ps = ctx.players;
-  const st = ctx.progress || { sc: zeroScores(ps), round: 0, cats: shuffle(KATEGORILER) };
+  const st = ctx.progress || { sc: zeroScores(ps), round: 0, catDeck: newDeck('bomba', KATEGORILER) };
   const save = () => ctx.save(st);
 
   const lobby = () => {
@@ -44,7 +45,9 @@ export function mount(root, ctx) {
   };
 
   const play = () => {
-    const cat = st.cats[st.round % st.cats.length];
+    st.catDeck ||= newDeck('bomba', KATEGORILER);
+    const cat = st.cur?.round === st.round ? st.cur.cat : drawFresh('bomba', st.catDeck, KATEGORILER);
+    st.cur = { round: st.round, cat }; save();
     const tEl = h('div', { class: 'timer', role: 'timer' });
     const tm = timer(tEl, fuse(), boom, { hidden: true, onTick: () => beep(880, 60) });
     ctx.onLeave?.(() => tm.stop());

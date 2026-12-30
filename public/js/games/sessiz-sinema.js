@@ -5,6 +5,7 @@ import { validTeams } from '../setup-validate.js';
 import { TEAM_NAMES } from '../steps.js';
 import { teamTurns } from './tabu.js';
 import { zeroScores, scoreStrip, finishBtn, isLive, fixedTurnsWinner, teamBoard } from './common.js';
+import { newDeck, draw as drawFresh } from '../seen.js';
 
 export const ROUND = 90;
 export const PER_TEAM = 6;
@@ -24,13 +25,14 @@ export function mount(root, ctx) {
     sc: zeroScores(ps), team: { red: 0, green: 0 }, turn: 0,
     turns: teams ? teamTurns({ red: shuffle(teams.red), green: shuffle(teams.green) }, 200)
       : soloTurns(shuffle(ps.map((p) => p.id))),
-    decks: Object.fromEntries(SESSIZ_KATEGORI.map((k) => [k, shuffle(SESSIZ[k].items)])),
+    fresh: Object.fromEntries(SESSIZ_KATEGORI.map((k) => [k, newDeck('ss-' + k, SESSIZ[k].items)])),
   };
   const save = () => ctx.save(st);
   const raw = () => (teams ? Object.fromEntries(ps.map((p) => [p.id, st.team[teams.red.includes(p.id) ? 'red' : 'green']])) : st.sc);
   const suggest = (k) => {
-    if (!st.decks[k].length) st.decks[k] = shuffle(SESSIZ[k].items);
-    return st.decks[k].pop();
+    st.fresh ||= {};
+    st.fresh[k] ||= newDeck('ss-' + k, SESSIZ[k].items);
+    return drawFresh('ss-' + k, st.fresh[k], SESSIZ[k].items);
   };
 
   const board = () => {

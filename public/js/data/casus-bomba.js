@@ -127,3 +127,163 @@ Bir oyuncu
 Bir film yönetmeni ya da şarkı yazarı
 Elektronik alet
 `);
+
+// Casus kim? için ek kategoriler.
+export const MESLEKLER = list(`
+Doktor
+Hemşire
+Diş hekimi
+Pilot
+Kaptan
+Polis
+İtfaiyeci
+Asker
+Öğretmen
+Aşçı
+Garson
+Berber
+Kuaför
+Taksici
+Otobüs şoförü
+Kasap
+Fırıncı
+Manav
+Avukat
+Hakim
+Mühendis
+Mimar
+Yazılımcı
+Muhasebeci
+Futbolcu
+Hakem
+Teknik direktör
+Şarkıcı
+Oyuncu
+Ressam
+Fotoğrafçı
+Gazeteci
+Sunucu
+YouTuber
+Astronot
+Bilim insanı
+Veteriner
+Çiftçi
+Balıkçı
+Postacı
+Kurye
+Tesisatçı
+Elektrikçi
+Marangoz
+Terzi
+Güvenlik görevlisi
+Cankurtaran
+Sihirbaz
+Palyaço
+Dedektif
+`);
+
+export const YEMEKLER = list(`
+Pizza
+Hamburger
+Döner
+Lahmacun
+Pide
+Mantı
+Kebap
+İskender
+Köfte
+Kokoreç
+Midye dolma
+Balık ekmek
+Simit
+Börek
+Menemen
+Sucuklu yumurta
+Kuru fasulye
+Pilav
+Makarna
+Sushi
+Taco
+Patates kızartması
+Tost
+Mercimek çorbası
+Sarma
+Karnıyarık
+Çiğ köfte
+Kumpir
+Waffle
+Baklava
+Künefe
+Sütlaç
+Dondurma
+Çikolata
+Pasta
+Lokum
+Pamuk şeker
+Patlamış mısır
+Cips
+Karpuz
+Muz
+Çay
+Türk kahvesi
+Ayran
+Kola
+Limonata
+Salep
+Boza
+Kahvaltı tabağı
+Hot dog
+`);
+
+export const HAYVANLAR = list(`
+Kedi
+Köpek
+Aslan
+Kaplan
+Fil
+Zürafa
+Zebra
+Maymun
+Goril
+Ayı
+Panda
+Kanguru
+Koala
+Penguen
+Yunus
+Köpek balığı
+Balina
+Ahtapot
+Kaplumbağa
+Timsah
+Yılan
+Kertenkele
+Kurbağa
+Kartal
+Baykuş
+Papağan
+Güvercin
+Martı
+Tavuk
+Horoz
+Ördek
+İnek
+Koyun
+Keçi
+At
+Eşek
+Deve
+Domuz
+Tavşan
+Hamster
+Fare
+Sincap
+Kirpi
+Tilki
+Kurt
+Geyik
+Arı
+Kelebek
+Örümcek
+Karınca
+`);

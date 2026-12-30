@@ -84,12 +84,15 @@ test('Gizli kelime: 5 kez söyleyen en fazla +1, yakalanan alamaz', async () => 
 });
 
 test('Casus kim?: herkes bir kez casus, puanlama', async () => {
-  const { casusRounds, casusScore, MODES } = await import('../public/js/games/casus.js');
+  const { casusRounds, casusScore, MODES, speakOrder } = await import('../public/js/games/casus.js');
   const { YERLER } = await import('../public/js/data/casus-bomba.js');
   const r = casusRounds(['a', 'b', 'c', 'd']);
   assert.deepEqual(r.map((x) => x.spy).sort(), ['a', 'b', 'c', 'd']);
   for (const w of ['Tarkan', 'Polat Alemdar', 'Walter White']) assert.ok(MODES.unlu.items.includes(w), w);
   assert.ok(MODES.unlu.items.length >= 100);
+  for (const x of r) assert.notEqual(x.first, x.spy); // casus ilk başlamaz
+  assert.deepEqual(speakOrder(['a', 'b', 'c', 'd'], 'c'), ['c', 'd', 'a', 'b']);
+  for (const k of ['film', 'yer', 'meslek', 'yemek', 'hayvan']) { assert.ok(MODES[k].items.length >= 40, k); assert.equal(new Set(MODES[k].items).size, MODES[k].items.length, k); }
   assert.deepEqual(casusScore(['a', 'b', 'c'], 'b', false), { a: 1, b: 0, c: 1 });
   assert.deepEqual(casusScore(['a', 'b', 'c'], 'b', true), { a: 0, b: 2, c: 0 });
   assert.equal(new Set(YERLER).size, YERLER.length);
@@ -115,4 +118,24 @@ test('Turnuvada tekrar: oyun hemen arkasına ayrı etkinlik olarak eklenir, ayr�
   const t = { players: [{ id: 'a' }, { id: 'b' }], sequence: seq, wordScore: {},
     results: { tabu: { raw: { a: 2, b: 1 }, joker: [] }, 'tabu#2': { raw: { a: 0, b: 5 }, joker: [] } } };
   assert.deepEqual(totals(t), { a: 3, b: 3 });
+});
+
+test('Tekrar önleme: yeni deste önce hiç görülmemişleri verir', async () => {
+  const mem = {}; globalThis.localStorage = { getItem: (k) => mem[k] ?? null, setItem: (k, v) => { mem[k] = String(v); } };
+  const { newDeck, draw, resetSeen } = await import('../public/js/seen.js');
+  resetSeen();
+  const items = ['a', 'b', 'c', 'd', 'e', 'f'];
+  const d1 = newDeck('t', items);
+  const first = [draw('t', d1, items), draw('t', d1, items), draw('t', d1, items), draw('t', d1, items)];
+  const d2 = newDeck('t', items); // ikinci oyun
+  const next = [draw('t', d2, items), draw('t', d2, items)];
+  assert.deepEqual([...first, ...next].sort(), items); // ilk 6 kart hiç tekrar etmez
+  const third = draw('t', d2, items); // hepsi görüldü: en eski görülen gelir
+  assert.equal(third, first[0]);
+  // Aynı anda açık iki oyun: birinde görülen diğerinde atlanır
+  resetSeen();
+  const x = newDeck('u', items), y = newDeck('u', items);
+  const seenX = [draw('u', x, items), draw('u', x, items), draw('u', x, items)];
+  const seenY = [draw('u', y, items), draw('u', y, items), draw('u', y, items)];
+  assert.equal(new Set([...seenX, ...seenY]).size, 6);
 });

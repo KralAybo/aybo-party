@@ -49,6 +49,7 @@ const FILES = [/*FILES*/
   '/js/locked.js',
   '/js/main.js',
   '/js/scoring.js',
+  '/js/seen.js',
   '/js/setup-validate.js',
   '/js/steps.js',
   '/js/store.js',

@@ -3,6 +3,7 @@ import { fairOrder } from '../util.js';
 import { SHERLOCK } from '../data/sherlock.js';
 import { AYBO_LOCKED, AYBO_COUNT } from '../data/aybo-locked.js';
 import { unlockAny } from '../locked.js';
+import { newDeck, draw as drawFresh } from '../seen.js';
 
 
 export function mount(root, ctx) {
@@ -11,13 +12,11 @@ export function mount(root, ctx) {
   const save = () => ctx.save(st);
   const narrator = () => st.order[st.turn % st.order.length];
 
+  // Daha önce (bu cihazda, hangi oyunda olursa) anlatılmamış hikâye; hepsi anlatıldıysa en eskisi.
   const pick = (list, usedKey) => {
-    let free = list.map((_, i) => i).filter((i) => !st[usedKey].includes(i));
-    if (!free.length) { st[usedKey] = []; free = list.map((_, i) => i); toast('Bu bölümdeki bütün hikâyeler oynandı, baştan başlıyoruz.'); }
-    const i = free[Math.floor(Math.random() * free.length)];
-    st[usedKey].push(i);
-    save();
-    return list[i];
+    const name = usedKey === 'usedA' ? 'sherlock-aybo' : 'sherlock';
+    const key = (x) => x.title || x.q || JSON.stringify(x).slice(0, 60);
+    return drawFresh(name, newDeck(name, list, key), list, key);
   };
 
   const lobby = () => clear(root).append(

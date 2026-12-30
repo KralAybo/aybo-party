@@ -4,6 +4,7 @@ import { TABU } from '../data/tabu.js';
 import { validTeams } from '../setup-validate.js';
 import { TEAM_NAMES } from '../steps.js';
 import { zeroScores, scoreStrip, finishBtn, isLive } from './common.js';
+import { newDeck, draw as drawFresh } from '../seen.js';
 
 const ROUND = 60;
 export const TARGET = 20;
@@ -41,12 +42,12 @@ export function mount(root, ctx) {
     sc: zeroScores(ps), team: { red: 0, green: 0 },
     order: teams ? null : fairOrder(ps.map((p) => p.id), 30),
     turns: teams ? teamTurns({ red: shuffle(teams.red), green: shuffle(teams.green) }, 200) : null,
-    turn: 0, deck: shuffle(TABU.map((_, i) => i)), pos: 0,
+    turn: 0, cards: newDeck('tabu', TABU, (c) => c.word),
   };
   const save = () => ctx.save(st);
   const nextCard = () => {
-    if (st.pos >= st.deck.length) { st.deck = shuffle(TABU.map((_, i) => i)); st.pos = 0; }
-    return TABU[st.deck[st.pos++]];
+    st.cards ||= newDeck('tabu', TABU, (c) => c.word);
+    return drawFresh('tabu', st.cards, TABU, (c) => c.word);
   };
   // Raw score per player: in team mode everyone gets their team's total.
   const raw = () => (teams ? Object.fromEntries(ps.map((p) => [p.id, st.team[teams.red.includes(p.id) ? 'red' : 'green']])) : st.sc);

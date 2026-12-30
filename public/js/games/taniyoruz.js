@@ -2,6 +2,7 @@ import { h, clear, curtain, nameOf, confetti } from '../ui.js';
 import { fairOrder, shuffle, closest, targetBonus, addScores } from '../util.js';
 import { SORULAR, TYPE_LABEL } from '../data/sorular.js';
 import { zeroScores, scoreStrip, finishBtn } from './common.js';
+import { newDeck, draw as drawFresh } from '../seen.js';
 
 const NUMERIC = new Set(['sayi', 'kanitli', 'kendine']);
 const MANUAL = new Set(['acik', 'senaryo']);
@@ -116,14 +117,14 @@ export function mount(root, ctx) {
   const ps = ctx.players;
   const st = ctx.progress || (() => {
     const plan = buildPlan(ps);
-    return { sc: zeroScores(ps), targets: plan.targets, script: plan.script, scriptDone: [], turn: 0, deck: shuffle(SORULAR.map((_, i) => i)), pos: 0 };
+    return { sc: zeroScores(ps), targets: plan.targets, script: plan.script, scriptDone: [], turn: 0, qs: newDeck('soru', SORULAR) };
   })();
   st.script ||= {};
   st.scriptDone ||= [];
   const save = () => ctx.save(st);
   const draw = () => {
-    if (st.pos >= st.deck.length) { st.deck = shuffle(SORULAR.map((_, i) => i)); st.pos = 0; }
-    return SORULAR[st.deck[st.pos++]];
+    st.qs ||= newDeck('soru', SORULAR);
+    return drawFresh('soru', st.qs, SORULAR);
   };
 
   const lobby = () => {

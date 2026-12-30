@@ -1,6 +1,8 @@
 import { h, clear } from '../ui.js';
 import { KULAKTAN } from '../data/cumleler.js';
+import { newDeck, draw as drawFresh } from '../seen.js';
 
+let deck;
 export function mount(root, ctx) {
   const start = () => {
     const ta = h('textarea', { placeholder: 'Fısıldanacak cümle', maxlength: 200 });
@@ -10,7 +12,7 @@ export function mount(root, ctx) {
         h('h3', {}, 'İlk kişi cümleyi yazsın'),
         h('p', { class: 'muted' }, 'Diğerleri ekrana bakmasın.'),
         ta,
-        h('button', { class: 'sun small', onclick: () => { ta.value = KULAKTAN[Math.floor(Math.random() * KULAKTAN.length)]; } }, '🎲 Rastgele cümle'),
+        h('button', { class: 'sun small', onclick: () => { ta.value = drawFresh('kulaktan', (deck ||= newDeck('kulaktan', KULAKTAN)), KULAKTAN); } }, '🎲 Rastgele cümle'),
         err),
       h('button', { class: 'block pine', onclick: () => {
         const s = ta.value.trim();

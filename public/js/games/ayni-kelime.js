@@ -4,6 +4,7 @@ import { UYUM } from '../data/uyum.js';
 import { validTeams } from '../setup-validate.js';
 import { TEAM_NAMES } from '../steps.js';
 import { zeroScores, scoreStrip, finishBtn, isLive, fixedTurnsWinner, teamBoard } from './common.js';
+import { newDeck, draw as drawFresh } from '../seen.js';
 
 export const PER_TEAM = 10;
 
@@ -38,11 +39,11 @@ export function mount(root, ctx) {
   const st = ctx.progress || {
     sc: zeroScores(ps), team: { red: 0, green: 0 }, turn: 0,
     turns: teams ? teamPairTurns({ red: shuffle(teams.red), green: shuffle(teams.green) }, 200) : soloPairTurns(shuffle(ps.map((p) => p.id))),
-    deck: shuffle(UYUM),
+    words: newDeck('uyum', UYUM),
   };
   const save = () => ctx.save(st);
   const raw = () => (teams ? Object.fromEntries(ps.map((p) => [p.id, st.team[teams.red.includes(p.id) ? 'red' : 'green']])) : st.sc);
-  const nextWord = () => { if (!st.deck.length) st.deck = shuffle(UYUM); return st.deck.pop(); };
+  const nextWord = () => { st.words ||= newDeck('uyum', UYUM); return drawFresh('uyum', st.words, UYUM); };
   const pairName = (pair) => `${nameOf(ps, pair[0])} ve ${nameOf(ps, pair[1])}`;
 
   const board = () => {

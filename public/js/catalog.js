@@ -53,16 +53,19 @@ export const CATALOG = {
     ],
   },
   casus: {
-    desc: 'Herkes aynı ünlüyü ya da karakteri görür, casus görmez. Sorularla casusu bulun, casus da kim olduğunu bulmaya çalışsın.',
+    desc: 'Herkes aynı gizli kelimeyi görür, casus görmez. Sırayla birer kelime söyleyin, sonra casusu bulun.',
     title: 'Casus kim?', emoji: '🕵️‍♂️', scored: true, phone: true,
     rules: [
-      'Telefon elden ele dolaşır, herkes perdenin arkasında aynı ünlüyü ya da dizi/film karakterini görür (Tarkan, Polat Alemdar, Walter White…). Birinin ekranında ise “Casus sensin” yazar. İsterseniz bir turu yerle de oynayabilirsiniz (Hastane, Berber…).',
-      'Sırayla birbirinize sorular sorarsınız (“Onunla tatile gider miydin?”, “Evinde ne bulunur?”). Cevaplar ne çok açık ne çok belirsiz olmalı: casus anlamasın ama siz de casus olmadığınızı gösterin.',
-      '4 dakika sonunda ya da istediğiniz an hep birlikte casusu seçersiniz.',
-      'Casus yakalanırsa son bir şansı var: kim olduğunu tahmin eder. Bilemezse casus olmayan herkes +1. Yanlış kişi seçilirse ya da casus doğru tahmin ederse casus +2.',
+      'Her turun başında kategori seçilir: Ünlü kişi ve karakter, Film ve dizi, Yer, Meslek, Yemek ve içecek, Hayvan ya da Rastgele.',
+      'Telefon elden ele dolaşır, herkes perdenin arkasında aynı gizli kelimeyi görür. Birinin ekranında ise “Casus sensin” yazar. Casus kategoriyi bilir ama kelimeyi bilmez.',
+      'Kimin başlayacağını oyun seçer (casus hiç ilk başlamaz). Oturma sırasıyla herkes gizli kelimeyle ilgili tek bir kelime söyler. Söylenen tekrar edilmez.',
+      'Ne çok açık ne çok uzak söyleyin: casus anlamasın ama siz de casus olmadığınızı gösterin. Casus da duyduklarına uyan bir kelime bulmaya çalışır.',
+      'Tur bitince ya hep birlikte casusu seçersiniz ya da bir tur daha çevirirsiniz.',
+      'Casus yakalanırsa son bir şansı var: gizli kelimeyi tahmin eder. Bilemezse casus olmayan herkes +1. Yanlış kişi seçilirse ya da casus kelimeyi bilirse casus +2.',
       'Casus istediği an kendini açıklayıp tahmin edebilir. Herkes bir kez casus olur.',
     ],
   },
+
   hikaye: {
     desc: 'Herkes sırayla tek kelime söyler, birlikte saçma bir hikâye kurulur.',
     title: 'Tek kelime hikâye', emoji: '📖', scored: false, phone: true,
