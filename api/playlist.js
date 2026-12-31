@@ -18,7 +18,7 @@ async function youtube(id) {
   let data;
   try { data = extractYtTracks(html); } catch { return json(502, { error: 'NO_TRACKS' }); }
   const tracks = data.tracks.slice(0, MAX_YT);
-  const found = await mapLimit(tracks, 8, (t) => findPreview(t));
+  const found = await mapLimit(tracks, 6, (t) => findPreview(t));
   data.tracks = tracks.map((t, i) => (found[i] ? { ...t, dz: found[i].dz, previewUrl: found[i].previewUrl } : t));
   data.source = 'youtube';
   return json(200, data);
