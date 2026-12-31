@@ -3,6 +3,7 @@ import { shuffle, djRoundScore, addScores } from '../util.js';
 import { zeroScores, scoreStrip, finishBtn } from './common.js';
 
 const spotifySearch = (s) => 'https://open.spotify.com/search/' + encodeURIComponent(`${s.title} ${s.artist}`);
+const ytmSearch = (s) => 'https://music.youtube.com/search?q=' + encodeURIComponent(`${s.title} ${s.artist}`);
 
 export function mount(root, ctx) {
   const ps = ctx.players;
@@ -15,7 +16,9 @@ export function mount(root, ctx) {
     h('p', { class: 'muted' }, `Şarkı ${st.idx + 1}/${st.order.length}`),
     h('p', { class: 'disp', style: 'font-size:28px' }, s.title),
     h('p', { style: 'font-weight:800' }, s.artist),
-    h('a', { class: 'btn pine', href: spotifySearch(s), target: '_blank', rel: 'noopener' }, '🎧 Spotify\'da aç'));
+    h('div', { class: 'row', style: 'justify-content:center' },
+      h('a', { class: 'btn pine', href: spotifySearch(s), target: '_blank', rel: 'noopener' }, '🎧 Spotify\'da aç'),
+      h('a', { class: 'btn', href: ytmSearch(s), target: '_blank', rel: 'noopener' }, '▶️ YouTube Music\'te aç')));
 
   const lobby = () => {
     if (st.idx >= st.order.length) {
@@ -67,7 +70,7 @@ export function mount(root, ctx) {
     if (!who) return;
     const proof = await sheet(
       h('h3', {}, `${nameOf(ps, s.ownerId)}, bu şarkıyı dinlediğini kanıtla`),
-      h('p', {}, 'Spotify geçmişi, Wrapped ya da kendi listelerinden göster.'),
+      h('p', {}, 'Spotify ya da YouTube Music geçmişi, Wrapped / Recap ya da kendi listelerinden göster.'),
       (close) => h('div', { class: 'row' },
         h('button', { class: 'pine', onclick: () => close('yes') }, 'Kanıt var'),
         h('button', { onclick: () => close('no') }, 'Kanıt yok')),

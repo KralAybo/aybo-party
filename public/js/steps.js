@@ -85,7 +85,7 @@ export function poolEntry(root, initial = { pool: [], playlists: [] }) {
   return new Promise((resolve) => {
     let pool = [...initial.pool];
     let playlists = [...initial.playlists];
-    const linkIn = h('input', { placeholder: 'https://open.spotify.com/playlist/...', inputmode: 'url' });
+    const linkIn = h('input', { placeholder: 'Spotify ya da YouTube Music playlist linki', inputmode: 'url' });
     const msg = h('p', { role: 'status' });
     const listBox = h('ul', { class: 'list' });
     const count = h('p', { class: 'score' });
@@ -106,18 +106,19 @@ export function poolEntry(root, initial = { pool: [], playlists: [] }) {
       e.preventDefault();
       const link = linkIn.value.trim();
       if (!link) return;
-      msg.textContent = 'Şarkılar çekiliyor...';
+      msg.textContent = /youtu/.test(link) ? 'YouTube playlist okunuyor, şarkılar eşleştiriliyor (10 saniye kadar sürebilir)...' : 'Şarkılar çekiliyor...';
       try {
         const data = await fetchPlaylist(link);
         const key = uid();
         pool = mergePool([pool, data.tracks.map((t) => ({ ...t, from: key }))]);
         playlists.push({ key, name: data.name || 'Playlist', count: data.tracks.length });
-        msg.textContent = `"${data.name}" eklendi.`;
+        const n = data.tracks.filter((t) => t.previewUrl).length;
+        msg.textContent = data.source === 'youtube' ? `"${data.name}" eklendi: ${data.tracks.length} şarkı, ${n} tanesi Şarkıyı Bil'de çalabilir.` : `"${data.name}" eklendi.`;
         linkIn.value = '';
         draw();
       } catch (err) {
         msg.textContent = err.message === 'BAD_ID'
-          ? 'Bu bir Spotify playlist linki değil. Spotify\'da playlist\'te Paylaş > Linki kopyala de.'
+          ? 'Bu bir Spotify ya da YouTube Music playlist linki değil. Uygulamada playlist\'te Paylaş > Linki kopyala de.'
           : 'Bu playlist okunamadı. Herkese açık olduğundan emin ol ya da şarkıları elle ekle.';
       }
     };
@@ -126,7 +127,7 @@ export function poolEntry(root, initial = { pool: [], playlists: [] }) {
     clear(root).append(
       h('form', { class: 'card', onsubmit: add },
         h('h3', {}, 'Şarkı havuzu'),
-        h('p', { class: 'muted' }, 'Herkes Spotify\'dan bir playlist linki yapıştırsın. Şarkıyı Bil ve Karaoke bu havuzu kullanır. Playlist herkese açık olmalı.'),
+        h('p', { class: 'muted' }, 'Herkes Spotify ya da YouTube Music\'ten bir playlist linki yapıştırsın (ikisi karışık olabilir). Şarkıyı Bil ve Karaoke bu havuzu kullanır. Playlist herkese açık ya da liste dışı olmalı, gizli olmamalı.'),
         linkIn,
         h('button', { class: 'pine small', type: 'submit' }, 'Playlist ekle'),
         msg, listBox, count),

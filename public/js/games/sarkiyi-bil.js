@@ -32,8 +32,18 @@ export function mount(root, ctx) {
     const r = st.cur;
     const panel = h('div', { class: 'playing' }, h('p', { class: 'disp', style: 'font-size:26px' }, '🎵 Hazır'), h('p', {}, 'Çal\'a basınca şarkı başlar.'));
     const answer = h('div');
+    // YouTube playlistinden gelen şarkıların Deezer ön dinlemesi ~15 dk geçerli:
+    // ekran açılınca (ve açık kaldıkça 10 dk'da bir) taze link alınır, Çal'a basınca hazır olur.
+    let src = tr.previewUrl;
+    const refresh = () => {
+      if (!tr.dz) return;
+      fetch('/api/preview?dz=' + encodeURIComponent(tr.dz)).then((r) => r.json()).then((d) => { if (d.previewUrl) src = d.previewUrl; }).catch(() => {});
+    };
+    refresh();
+    const refreshId = tr.dz ? setInterval(refresh, 10 * 60 * 1000) : null;
+    ctx.onLeave?.(() => clearInterval(refreshId));
     const play = () => {
-      audio.src = tr.previewUrl;
+      audio.src = src;
       audio.currentTime = 0;
       audio.play().then(() => {
         clear(panel).append(h('p', { class: 'disp', style: 'font-size:28px' }, '🎵 Çalıyor...'), h('div', { class: 'bars', 'aria-hidden': 'true' }, h('i'), h('i'), h('i'), h('i'), h('i')));
@@ -81,7 +91,7 @@ export function mount(root, ctx) {
         pauseBtn),
       r.revealed ? null : h('button', { class: 'block sun', onclick: () => { r.revealed = true; save(); btns(); drawMarks(); } }, 'Cevabı göster'),
       marksBox,
-      h('button', { class: 'block pine', onclick: () => { st.idx++; save(); round(); } }, 'Sonraki şarkı'),
+      h('button', { class: 'block pine', onclick: () => { clearInterval(refreshId); st.idx++; save(); round(); } }, 'Sonraki şarkı'),
     );
     let scores = scoreStrip(ps, st.sc);
     btns();

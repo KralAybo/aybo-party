@@ -2,5 +2,12 @@
   "outputDirectory": "public",
   "buildCommand": "",
   "framework": null,
-  "github": { "silent": true }
+  "github": {
+    "silent": true
+  },
+  "functions": {
+    "api/playlist.js": {
+      "maxDuration": 60
+    }
+  }
 }
