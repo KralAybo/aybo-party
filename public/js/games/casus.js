@@ -16,12 +16,10 @@ export const MODES = {
 };
 export const MODE_KEYS = Object.keys(MODES);
 
-// Her oyuncu bir kez casus olur. İlk kelimeyi söyleyeni oyun seçer (casus değil).
+// Her oyuncu bir kez casus olur. İlk kelimeyi söyleyeni oyun tamamen rastgele seçer:
+// casus da başlayabilir, yoksa "başlayan casus değildir" diye ipucu çıkardı.
 export function casusRounds(ids, rand = Math.random) {
-  return shuffle(ids).map((spy) => {
-    const others = ids.filter((x) => x !== spy);
-    return { spy, first: others[Math.floor(rand() * others.length)] };
-  });
+  return shuffle(ids).map((spy) => ({ spy, first: ids[Math.floor(rand() * ids.length)] }));
 }
 
 // Oturma sırasıyla, ilk konuşandan başlayarak.
@@ -61,7 +59,8 @@ export function mount(root, ctx) {
       await new Promise((res) => clear(root).append(h('div', { class: 'card center' },
         spy ? h('p', { style: 'font-size:56px;margin:0' }, '🕵️‍♂️') : h('p', {}, `${m.emoji} ${m.label}`),
         h('p', { class: 'big' }, spy ? 'Casus sensin!' : r.place),
-        h('p', { class: 'muted' }, spy ? `Kategori: ${m.emoji} ${m.label}. Kelimeyi bilmiyorsun: başkalarının söylediklerini dinle, sıran gelince uyan bir kelime söyle, belli etme.` : 'Casus bunu bilmiyor. Sıran gelince bununla ilgili tek bir kelime söyle: ne çok açık ne çok uzak.'),
+        spy ? h('p', { class: 'disp', style: 'font-size:22px;color:var(--sun)' }, `Kategori: ${m.emoji} ${m.label}`) : null,
+        h('p', { class: 'muted' }, spy ? (r.first === p.id ? 'Kelimeyi bilmiyorsun ve ilk sen başlıyorsun: kategoriye uyan, her şeye olabilecek genel bir kelime söyle, belli etme.' : 'Kelimeyi bilmiyorsun: başkalarının söylediklerini dinle, sıran gelince uyan bir kelime söyle, belli etme.') : 'Casus bunu bilmiyor. Sıran gelince bununla ilgili tek bir kelime söyle: ne çok açık ne çok uzak.'),
         h('button', { class: 'block pine', onclick: res }, 'Gördüm, gizle'))));
       st.seen++; save();
     }

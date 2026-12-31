@@ -57,8 +57,8 @@ export const CATALOG = {
     title: 'Casus kim?', emoji: '🕵️‍♂️', scored: true, phone: true,
     rules: [
       'Her turun başında kategori seçilir: Ünlü kişi ve karakter, Film ve dizi, Yer, Meslek, Yemek ve içecek, Hayvan ya da Rastgele.',
-      'Telefon elden ele dolaşır, herkes perdenin arkasında aynı gizli kelimeyi görür. Birinin ekranında ise “Casus sensin” yazar. Casus kategoriyi bilir ama kelimeyi bilmez.',
-      'Kimin başlayacağını oyun seçer (casus hiç ilk başlamaz). Oturma sırasıyla herkes gizli kelimeyle ilgili tek bir kelime söyler. Söylenen tekrar edilmez.',
+      'Telefon elden ele dolaşır, herkes perdenin arkasında aynı gizli kelimeyi görür. Birinin ekranında ise “Casus sensin” yazar. Casus kategoriyi görür (ekranında büyük yazar) ama kelimeyi bilmez. Kategori konuşma ekranında herkese de görünür.',
+      'Kimin başlayacağını oyun rastgele seçer, casus da başlayabilir. Oturma sırasıyla herkes gizli kelimeyle ilgili tek bir kelime söyler. Söylenen tekrar edilmez.',
       'Ne çok açık ne çok uzak söyleyin: casus anlamasın ama siz de casus olmadığınızı gösterin. Casus da duyduklarına uyan bir kelime bulmaya çalışır.',
       'Tur bitince ya hep birlikte casusu seçersiniz ya da bir tur daha çevirirsiniz.',
       'Casus yakalanırsa son bir şansı var: gizli kelimeyi tahmin eder. Bilemezse casus olmayan herkes +1. Yanlış kişi seçilirse ya da casus kelimeyi bilirse casus +2.',

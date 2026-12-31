@@ -90,7 +90,8 @@ test('Casus kim?: herkes bir kez casus, puanlama', async () => {
   assert.deepEqual(r.map((x) => x.spy).sort(), ['a', 'b', 'c', 'd']);
   for (const w of ['Tarkan', 'Polat Alemdar', 'Walter White']) assert.ok(MODES.unlu.items.includes(w), w);
   assert.ok(MODES.unlu.items.length >= 100);
-  for (const x of r) assert.notEqual(x.first, x.spy); // casus ilk başlamaz
+  for (const x of r) assert.ok(['a', 'b', 'c', 'd'].includes(x.first));
+  assert.ok(casusRounds(['a', 'b'], () => 0).some((x) => x.first === x.spy)); // casus da başlayabilir
   assert.deepEqual(speakOrder(['a', 'b', 'c', 'd'], 'c'), ['c', 'd', 'a', 'b']);
   for (const k of ['film', 'yer', 'meslek', 'yemek', 'hayvan']) { assert.ok(MODES[k].items.length >= 40, k); assert.equal(new Set(MODES[k].items).size, MODES[k].items.length, k); }
   assert.deepEqual(casusScore(['a', 'b', 'c'], 'b', false), { a: 1, b: 0, c: 1 });
